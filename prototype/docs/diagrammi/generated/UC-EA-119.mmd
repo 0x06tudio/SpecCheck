@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_119(UC-EA-119<br/>CalcolaImportoNonRiuscito)
+    UC_EA_118(UC-EA-118)
+  end
+  ACT_CITTADINO --> UC_EA_119
+  UC_EA_119 -.->|extend| UC_EA_118

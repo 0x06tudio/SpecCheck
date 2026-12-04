@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_100(UC-EA-100<br/>ComeDiventareVolontari)
+    UC_EA_103(UC-EA-103)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_100
+  UC_EA_100 -.->|include| UC_EA_103
+  UC_EA_100 -.->|extend| UC_EA_139

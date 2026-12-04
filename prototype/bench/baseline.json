@@ -1,0 +1,14 @@
+{
+  "config": {
+    "model": "bm25",
+    "k1": 1.5,
+    "b": 0.75,
+    "k": 5
+  },
+  "evaluated_uc": 39,
+  "precision_at_k": 0.5641,
+  "recall_at_k": 0.2204,
+  "mrr": 0.7128,
+  "hit_at_1": 0.5897,
+  "hit_at_k": 0.8974
+}

@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_117(UC-EA-117<br/>Vulcanico)
+    UC_EA_107(UC-EA-107)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_117
+  UC_EA_117 -.->|include| UC_EA_107
+  UC_EA_117 -.->|extend| UC_EA_139

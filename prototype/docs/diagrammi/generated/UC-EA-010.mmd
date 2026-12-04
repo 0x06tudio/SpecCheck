@@ -1,0 +1,6 @@
+flowchart LR
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_010(UC-EA-010<br/>LogoutImpiegato)
+  end
+  ACT_IMPIEGATO --> UC_EA_010

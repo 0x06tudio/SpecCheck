@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_095(UC-EA-095<br/>AggiornaCondizioniAtmosferiche)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_IMPIEGATO --> UC_EA_095
+  UC_EA_095 -.->|include| UC_EA_139

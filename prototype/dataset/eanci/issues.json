@@ -1,0 +1,198 @@
+[
+  {
+    "artifact_id": "EA103",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA11",
+    "warnings": [
+      "relazione non risolta: RicercaCittadino"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA113",
+    "warnings": [
+      "relazione risolta da mappa manuale: SerivizioNonDisponibile"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA114",
+    "warnings": [
+      "relazione risolta da mappa manuale: SerivizioNonDisponibile"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA115",
+    "warnings": [
+      "relazione risolta da mappa manuale: SerivizioNonDisponibile"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA124",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA126",
+    "warnings": [
+      "S05 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 3, 4, 6]",
+      "relazione risolta da mappa manuale: PagamentoMulta"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA127",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA13",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA136",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA24",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]",
+      "relazione risolta da mappa manuale: CancellaImpiegato"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA28",
+    "warnings": [
+      "relazione risolta da mappa manuale: VisualizzaPratica"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA29",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]",
+      "relazione risolta da mappa manuale: VisualizzaPratica"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA36",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA4",
+    "warnings": [
+      "relazione non risolta: RicercaCittadino"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA53",
+    "warnings": [
+      "relazione non risolta: RichiestaCertificato"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA62",
+    "warnings": [
+      "relazione risolta per prefisso: VisualizzazionePrenotazioneConsultor -> VisualizzazionePrenotazioneConsultorio"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA63",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA64",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]",
+      "relazione risolta da mappa manuale: SevizioNonDisponibile"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA67",
+    "warnings": [
+      "relazione risolta per prefisso: VisualizzazionePrenotazioneConsultor -> VisualizzazionePrenotazioneConsultorio"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA73",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA74",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA75",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA76",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4]"
+    ],
+    "errors": []
+  },
+  {
+    "artifact_id": "EA89",
+    "warnings": [
+      "S03 vuoto, saltato",
+      "S05 vuoto, saltato",
+      "numerazione con buchi: [1, 2, 4, 6, 7]"
+    ],
+    "errors": []
+  }
+]

@@ -1,0 +1,12 @@
+flowchart LR
+  ACT_UTENTE([ACT-UTENTE])
+  ACT_UFFICIO_SERVIZI_SOCIALI([ACT-UFFICIO-SERVIZI-SOCIALI])
+  subgraph SYS["eANCI"]
+    UC_EA_045(UC-EA-045<br/>AccoglienzaNotturna)
+    UC_EA_138(UC-EA-138)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_UTENTE --> UC_EA_045
+  ACT_UFFICIO_SERVIZI_SOCIALI --> UC_EA_045
+  UC_EA_045 -.->|include| UC_EA_138
+  UC_EA_045 -.->|include| UC_EA_139

@@ -1,0 +1,34 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino accede all'area di ricerca"
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema visualizza la form per l'inserimento della chiave di ricerca"
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino inserisce la chiave di ricerca"
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema mostra i risultati della ricerca"
+    },
+    {
+      "step": 5,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino seleziona il fascicolo"
+    },
+    {
+      "step": 6,
+      "subject": "SISTEMA",
+      "action": "Il sistema visualizza il fascicolo"
+    }
+  ]
+}

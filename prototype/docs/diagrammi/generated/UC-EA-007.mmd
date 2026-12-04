@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_AMMINISTRATORE([ACT-AMMINISTRATORE])
+  subgraph SYS["eANCI"]
+    UC_EA_007(UC-EA-007<br/>InserimentoImpiegato)
+    UC_EA_138(UC-EA-138)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_AMMINISTRATORE --> UC_EA_007
+  UC_EA_007 -.->|include| UC_EA_138
+  UC_EA_007 -.->|include| UC_EA_139

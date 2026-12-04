@@ -1,0 +1,12 @@
+flowchart LR
+  ACT_UTENTE([ACT-UTENTE])
+  ACT_ASL([ACT-ASL])
+  subgraph SYS["eANCI"]
+    UC_EA_051(UC-EA-051<br/>AssistenzaResidenziale)
+    UC_EA_138(UC-EA-138)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_UTENTE --> UC_EA_051
+  ACT_ASL --> UC_EA_051
+  UC_EA_051 -.->|include| UC_EA_138
+  UC_EA_051 -.->|include| UC_EA_139

@@ -1,0 +1,1376 @@
+{
+  "source": "C:\\Users\\Davide\\Desktop\\SpecCheck\\eANCI",
+  "counts": {
+    "uc": 139,
+    "intro": 1,
+    "cc": 55,
+    "links": 567
+  },
+  "artifacts": [
+    {
+      "artifact_id": "EA1",
+      "kind": "uc",
+      "path": "uc/EA1.txt",
+      "sha256": "e14458fd8492b896f508186378a3f5c4ff4905d8401cd0abd2ee3cc4d7e4d605",
+      "bytes": 1945
+    },
+    {
+      "artifact_id": "EA10",
+      "kind": "uc",
+      "path": "uc/EA10.txt",
+      "sha256": "93bcd1f0f8ea6f47a5a4d328668ac9869c4a66816f633a008ad6e6de0d80431b",
+      "bytes": 1058
+    },
+    {
+      "artifact_id": "EA100",
+      "kind": "uc",
+      "path": "uc/EA100.txt",
+      "sha256": "2b2e3be51f73f955b92b51485d50647fa3c349c6e5f6eb0fd7b216d315bab6cd",
+      "bytes": 2051
+    },
+    {
+      "artifact_id": "EA101",
+      "kind": "uc",
+      "path": "uc/EA101.txt",
+      "sha256": "30f7a1e9af9541c8edc8a22bfd8a07d6b16b342f5a07393a61172bac9a42e67f",
+      "bytes": 1828
+    },
+    {
+      "artifact_id": "EA102",
+      "kind": "uc",
+      "path": "uc/EA102.txt",
+      "sha256": "16f5d1b0994e9899b30074dbc6bfe7373988a981294453d4dd31f7d832bc9a6e",
+      "bytes": 1761
+    },
+    {
+      "artifact_id": "EA103",
+      "kind": "uc",
+      "path": "uc/EA103.txt",
+      "sha256": "c9d9365b2aeba71fd47cb1dc9768f85a8988cb5070ac4686084948540d035430",
+      "bytes": 1939
+    },
+    {
+      "artifact_id": "EA104",
+      "kind": "uc",
+      "path": "uc/EA104.txt",
+      "sha256": "51621494db0aab7cfb4a12958414a2ce3b9e30530adfe024fd3569df479f81d8",
+      "bytes": 1575
+    },
+    {
+      "artifact_id": "EA105",
+      "kind": "uc",
+      "path": "uc/EA105.txt",
+      "sha256": "31310d96959ac02b0ddfd40f1339d30b1c9959eb15c331b9614b4f260d28d403",
+      "bytes": 1848
+    },
+    {
+      "artifact_id": "EA106",
+      "kind": "uc",
+      "path": "uc/EA106.txt",
+      "sha256": "f49c2cc2976732e45a357935bbac9af2351a42438d8b31b6784c67eeb2ed9edf",
+      "bytes": 1825
+    },
+    {
+      "artifact_id": "EA107",
+      "kind": "uc",
+      "path": "uc/EA107.txt",
+      "sha256": "d15612b3ce42461b52e24f8d93128c243b16dd46a7588a4df5d0fcbb9796c376",
+      "bytes": 1986
+    },
+    {
+      "artifact_id": "EA108",
+      "kind": "uc",
+      "path": "uc/EA108.txt",
+      "sha256": "c45fb3a2f56edc277a870d60b2962223c71651aa8684170bf3bc6416405f8978",
+      "bytes": 2292
+    },
+    {
+      "artifact_id": "EA109",
+      "kind": "uc",
+      "path": "uc/EA109.txt",
+      "sha256": "7455179df2691379814136bcada9a6decd2b48a2d147cd88e0efc4f71ddae8d7",
+      "bytes": 1761
+    },
+    {
+      "artifact_id": "EA11",
+      "kind": "uc",
+      "path": "uc/EA11.txt",
+      "sha256": "3f742cfe54b144ca6b3c3969dfa529a77195f14b3b8de3c9a9776e25d61bdfdd",
+      "bytes": 1355
+    },
+    {
+      "artifact_id": "EA110",
+      "kind": "uc",
+      "path": "uc/EA110.txt",
+      "sha256": "c4006e649d3fe6652eafa6c7b075dd380190bf1cd3df2c4cf46599bfc3e51128",
+      "bytes": 1943
+    },
+    {
+      "artifact_id": "EA111",
+      "kind": "uc",
+      "path": "uc/EA111.txt",
+      "sha256": "fe257756f1fe12fa79b6870ed211fc7aee9a355de4d1f3ede47f7afcb8d3f88a",
+      "bytes": 2349
+    },
+    {
+      "artifact_id": "EA112",
+      "kind": "uc",
+      "path": "uc/EA112.txt",
+      "sha256": "1eb984f84b161c132f3b4dc45d4b0ecaaa7161f969d277fe28b720fed20951c7",
+      "bytes": 1761
+    },
+    {
+      "artifact_id": "EA113",
+      "kind": "uc",
+      "path": "uc/EA113.txt",
+      "sha256": "debc7fccfd3fa4fed83b7e3d378e91892ebf2378a48a9df2ed0344be1256fbac",
+      "bytes": 1766
+    },
+    {
+      "artifact_id": "EA114",
+      "kind": "uc",
+      "path": "uc/EA114.txt",
+      "sha256": "e8395ba137180907d5bac104a313707d6d4ef43e7da10d445be68c3560290f72",
+      "bytes": 1982
+    },
+    {
+      "artifact_id": "EA115",
+      "kind": "uc",
+      "path": "uc/EA115.txt",
+      "sha256": "884139be8fe55eaeb957064ffce6703304edf995540d54c8669b1937e237f2ad",
+      "bytes": 1949
+    },
+    {
+      "artifact_id": "EA116",
+      "kind": "uc",
+      "path": "uc/EA116.txt",
+      "sha256": "4f40f2e27e373b29e7a206e9aa527340cd27a8febceddaa54beeaaf0cbb029c7",
+      "bytes": 2217
+    },
+    {
+      "artifact_id": "EA117",
+      "kind": "uc",
+      "path": "uc/EA117.txt",
+      "sha256": "e3d3541ebb0d522c5d710873edc277caf14b19b78324d9e7c40bc5d2efc9bf19",
+      "bytes": 2270
+    },
+    {
+      "artifact_id": "EA118",
+      "kind": "uc",
+      "path": "uc/EA118.txt",
+      "sha256": "ebe4f6c9f9495991abc4e63f809818b1096c0df99549cc3c1da20b32d1c592b1",
+      "bytes": 1737
+    },
+    {
+      "artifact_id": "EA119",
+      "kind": "uc",
+      "path": "uc/EA119.txt",
+      "sha256": "c06a9569723a3e671d7fc4517df6d8219cbc581f2e9641e6cffc6efa63ffb76b",
+      "bytes": 1447
+    },
+    {
+      "artifact_id": "EA12",
+      "kind": "uc",
+      "path": "uc/EA12.txt",
+      "sha256": "81727c90361989c6e8675437d9feb7bdbf4defd417ef8b1960a0217021c5f80a",
+      "bytes": 1369
+    },
+    {
+      "artifact_id": "EA120",
+      "kind": "uc",
+      "path": "uc/EA120.txt",
+      "sha256": "d0d03483041bbb162645ca906d605fd5ab8fe48c103be8bc73ba97c08096e50e",
+      "bytes": 1859
+    },
+    {
+      "artifact_id": "EA121",
+      "kind": "uc",
+      "path": "uc/EA121.txt",
+      "sha256": "54a2fbae0600dc840807ad3c313ae2a437fc100add67038556145ec15b8f7432",
+      "bytes": 1822
+    },
+    {
+      "artifact_id": "EA122",
+      "kind": "uc",
+      "path": "uc/EA122.txt",
+      "sha256": "7ec4992132d190d513c183001b18a4d5ad6d9b1f5206c34c00eeba831365f580",
+      "bytes": 2021
+    },
+    {
+      "artifact_id": "EA123",
+      "kind": "uc",
+      "path": "uc/EA123.txt",
+      "sha256": "a10d86153c15bd70dc66395afd398119828929afb286e2705417dcc5cb61be51",
+      "bytes": 1813
+    },
+    {
+      "artifact_id": "EA124",
+      "kind": "uc",
+      "path": "uc/EA124.txt",
+      "sha256": "d00737ccebb99a93ba9c79a2882c7dcc40141e52efbbe3dde6fa38caa8399b1f",
+      "bytes": 1228
+    },
+    {
+      "artifact_id": "EA125",
+      "kind": "uc",
+      "path": "uc/EA125.txt",
+      "sha256": "9b4d888e622a9c3f8590276c5f72716962b1bc9ac3007c4100f725f43aa1e531",
+      "bytes": 2262
+    },
+    {
+      "artifact_id": "EA126",
+      "kind": "uc",
+      "path": "uc/EA126.txt",
+      "sha256": "732f27b3ea42293e583f21124c58fefade90e7fa9c732a8fb707eeb6bbd768c6",
+      "bytes": 1468
+    },
+    {
+      "artifact_id": "EA127",
+      "kind": "uc",
+      "path": "uc/EA127.txt",
+      "sha256": "0d25248b83f286f825c42c9b2fd0f3a12d609fdaa34171dc652d04d258085ddb",
+      "bytes": 1448
+    },
+    {
+      "artifact_id": "EA128",
+      "kind": "uc",
+      "path": "uc/EA128.txt",
+      "sha256": "4e9379d51296230276fd6c715511c838c233f74a1cf24e489bba1386b0fb7a0d",
+      "bytes": 1721
+    },
+    {
+      "artifact_id": "EA129",
+      "kind": "uc",
+      "path": "uc/EA129.txt",
+      "sha256": "aafe368de28b165e5939455de7f7755c3ce8124ad7657722f525f046607a0f9b",
+      "bytes": 1284
+    },
+    {
+      "artifact_id": "EA13",
+      "kind": "uc",
+      "path": "uc/EA13.txt",
+      "sha256": "d35233f06dac6a9e2243c690ff277fe3761c0703b0e26be7124dbc0d2cef055f",
+      "bytes": 1358
+    },
+    {
+      "artifact_id": "EA130",
+      "kind": "uc",
+      "path": "uc/EA130.txt",
+      "sha256": "b79b74e2d947fd46feaed37a1ed97dc7fe46595ff234078733c610b19ec4bb66",
+      "bytes": 1202
+    },
+    {
+      "artifact_id": "EA131",
+      "kind": "uc",
+      "path": "uc/EA131.txt",
+      "sha256": "3570038a60d7bfb96ede0c234536415922ee35e5e4824d42ad0a0d5990d7fe86",
+      "bytes": 1867
+    },
+    {
+      "artifact_id": "EA132",
+      "kind": "uc",
+      "path": "uc/EA132.txt",
+      "sha256": "c4cb8e7472591bcf0b788045b2ad2bae618ccc081212bbe47f388b6eaa68d78c",
+      "bytes": 1286
+    },
+    {
+      "artifact_id": "EA133",
+      "kind": "uc",
+      "path": "uc/EA133.txt",
+      "sha256": "31da2767c31f94e39f9abd2a963ff829f8f0b53a95ada156f34bca4ea6726322",
+      "bytes": 1205
+    },
+    {
+      "artifact_id": "EA134",
+      "kind": "uc",
+      "path": "uc/EA134.txt",
+      "sha256": "21d2613f941431670d65df09411540124382b952962061fcf04ab8fbc784ebbf",
+      "bytes": 1799
+    },
+    {
+      "artifact_id": "EA135",
+      "kind": "uc",
+      "path": "uc/EA135.txt",
+      "sha256": "715230cfacd000bb822dc598f016272dea69d52e8c7f896c558e5acc06f72bc9",
+      "bytes": 2240
+    },
+    {
+      "artifact_id": "EA136",
+      "kind": "uc",
+      "path": "uc/EA136.txt",
+      "sha256": "d00737ccebb99a93ba9c79a2882c7dcc40141e52efbbe3dde6fa38caa8399b1f",
+      "bytes": 1228
+    },
+    {
+      "artifact_id": "EA137",
+      "kind": "uc",
+      "path": "uc/EA137.txt",
+      "sha256": "9c75742cc60a45b6950c4c90c0acbcde0beac912d00cb065eb74b38982ad55a3",
+      "bytes": 1272
+    },
+    {
+      "artifact_id": "EA138",
+      "kind": "uc",
+      "path": "uc/EA138.txt",
+      "sha256": "830485b6e3e4a5c5b918e36c7ec583f8a7ff23d88b4af546d2ba7ffd030d300b",
+      "bytes": 1057
+    },
+    {
+      "artifact_id": "EA139",
+      "kind": "uc",
+      "path": "uc/EA139.txt",
+      "sha256": "05119ff1576969165389bb620676513fa90a8580f9dae78c3f7d2b594c724305",
+      "bytes": 1080
+    },
+    {
+      "artifact_id": "EA14",
+      "kind": "uc",
+      "path": "uc/EA14.txt",
+      "sha256": "a9beedfa15b7652eb5e73f2d38226142c3736d4de1c3986870dc17f0806041fc",
+      "bytes": 1349
+    },
+    {
+      "artifact_id": "EA15",
+      "kind": "uc",
+      "path": "uc/EA15.txt",
+      "sha256": "c32dc4d32e4959959f0a5c634394c08e3c2545b35b10dca880b4575095cdbaf8",
+      "bytes": 1382
+    },
+    {
+      "artifact_id": "EA16",
+      "kind": "uc",
+      "path": "uc/EA16.txt",
+      "sha256": "a9fca080d2a809daa47f45ab1b745ea4b8d94c84a10af96b16cded8b420b0d9e",
+      "bytes": 1570
+    },
+    {
+      "artifact_id": "EA17",
+      "kind": "uc",
+      "path": "uc/EA17.txt",
+      "sha256": "b2b9dfb329ef99224b61c763c3ad90c405b75b5d79434f2ac35b1b8c8e920055",
+      "bytes": 1760
+    },
+    {
+      "artifact_id": "EA18",
+      "kind": "uc",
+      "path": "uc/EA18.txt",
+      "sha256": "23fbb9d8381f5d2a026f14173fcc7ccc7dd382cee8dcef7389a9fb54fe019889",
+      "bytes": 1553
+    },
+    {
+      "artifact_id": "EA19",
+      "kind": "uc",
+      "path": "uc/EA19.txt",
+      "sha256": "6fc7407c2f9866d86ad4a8c5b1914bcbed169a3835b4ca759191d9adbaa49924",
+      "bytes": 1975
+    },
+    {
+      "artifact_id": "EA2",
+      "kind": "uc",
+      "path": "uc/EA2.txt",
+      "sha256": "3a2dbe4c5969b138368d83a064c88ca0c559987f2b00e04517d78e9956e43b2d",
+      "bytes": 1857
+    },
+    {
+      "artifact_id": "EA20",
+      "kind": "uc",
+      "path": "uc/EA20.txt",
+      "sha256": "276c8dfaf29889090a17a01d629c571f9bf65cbe8638064069f03c3aef7f1c63",
+      "bytes": 1517
+    },
+    {
+      "artifact_id": "EA21",
+      "kind": "uc",
+      "path": "uc/EA21.txt",
+      "sha256": "0cd5080c9b5343651ed029e22e78c70efe0d12b48febc82da937f187f115bf55",
+      "bytes": 1494
+    },
+    {
+      "artifact_id": "EA22",
+      "kind": "uc",
+      "path": "uc/EA22.txt",
+      "sha256": "8b2aabcdf12f51ad9329c72b27b918a865df4dcd4a5966c3b79a3b5ec322b326",
+      "bytes": 2806
+    },
+    {
+      "artifact_id": "EA23",
+      "kind": "uc",
+      "path": "uc/EA23.txt",
+      "sha256": "8b2aabcdf12f51ad9329c72b27b918a865df4dcd4a5966c3b79a3b5ec322b326",
+      "bytes": 2806
+    },
+    {
+      "artifact_id": "EA24",
+      "kind": "uc",
+      "path": "uc/EA24.txt",
+      "sha256": "16c1eb6af75c8b400085bab5fdd71d60e9415f777d342a2ebb1a7008bddececb",
+      "bytes": 1841
+    },
+    {
+      "artifact_id": "EA25",
+      "kind": "uc",
+      "path": "uc/EA25.txt",
+      "sha256": "865f40aed122f09bd1a0c1b33f20b3f33308ba45c7299d973707dba51d1546e5",
+      "bytes": 3272
+    },
+    {
+      "artifact_id": "EA26",
+      "kind": "uc",
+      "path": "uc/EA26.txt",
+      "sha256": "beb87fd45523e3a086c22baa857a14eb68ea8ac9ab5970ec0d61b13261308c7a",
+      "bytes": 3517
+    },
+    {
+      "artifact_id": "EA27",
+      "kind": "uc",
+      "path": "uc/EA27.txt",
+      "sha256": "0f90e107c9e9ee82bb2ad8290e3309c9fade69ac400ed14d181039b4b94ce740",
+      "bytes": 1335
+    },
+    {
+      "artifact_id": "EA28",
+      "kind": "uc",
+      "path": "uc/EA28.txt",
+      "sha256": "cea09a8cdd3a25db9fc43b72dfa3c84cfbc16b3b0c557b04324c7e3d4dbe6726",
+      "bytes": 1498
+    },
+    {
+      "artifact_id": "EA29",
+      "kind": "uc",
+      "path": "uc/EA29.txt",
+      "sha256": "c4d445d9bb4a5ddcc0d1585d06657ef6a1354bf2064fd7ab2f3c8711000e1ccf",
+      "bytes": 1435
+    },
+    {
+      "artifact_id": "EA3",
+      "kind": "uc",
+      "path": "uc/EA3.txt",
+      "sha256": "58f43dc668e43ded54d495cfcb3d732b45217adc41842ffaece00af808b6e572",
+      "bytes": 1864
+    },
+    {
+      "artifact_id": "EA30",
+      "kind": "uc",
+      "path": "uc/EA30.txt",
+      "sha256": "39d93d9f39cc55e701b1d71c3a65e0af2c26105b35f71735f4b9fa60e702316a",
+      "bytes": 1735
+    },
+    {
+      "artifact_id": "EA31",
+      "kind": "uc",
+      "path": "uc/EA31.txt",
+      "sha256": "bf2fa4d371e7c8bea5e05dc076245b3fb1dcc44d715ded5073fabc346e624d70",
+      "bytes": 1549
+    },
+    {
+      "artifact_id": "EA32",
+      "kind": "uc",
+      "path": "uc/EA32.txt",
+      "sha256": "c683b207e3bf61055c6c687fb2b698616b2323cbe7088c5da0dbdc77be2e838c",
+      "bytes": 1461
+    },
+    {
+      "artifact_id": "EA33",
+      "kind": "uc",
+      "path": "uc/EA33.txt",
+      "sha256": "f841a636f07b32503a3b24401621ba1b3550e394c91a1c7d8d531f114d34d861",
+      "bytes": 2933
+    },
+    {
+      "artifact_id": "EA34",
+      "kind": "uc",
+      "path": "uc/EA34.txt",
+      "sha256": "297d58b25ae0423627b17f57f55815efdfd8a92b033ab116ee549d6b783fb91b",
+      "bytes": 1730
+    },
+    {
+      "artifact_id": "EA35",
+      "kind": "uc",
+      "path": "uc/EA35.txt",
+      "sha256": "79f0890495171d2205555fe3b6864a27201f72bb456126d3de00fcf5beef1934",
+      "bytes": 1521
+    },
+    {
+      "artifact_id": "EA36",
+      "kind": "uc",
+      "path": "uc/EA36.txt",
+      "sha256": "0cce3837005ba869c8d05854cbc2cdaa2e492f4615ca9d38d966c799b0962e88",
+      "bytes": 1296
+    },
+    {
+      "artifact_id": "EA37",
+      "kind": "uc",
+      "path": "uc/EA37.txt",
+      "sha256": "abcadb140d7ee6de48f33caa5aa85bdbffcb563c227e0da4ebedeefdfdd5fb47",
+      "bytes": 1323
+    },
+    {
+      "artifact_id": "EA38",
+      "kind": "uc",
+      "path": "uc/EA38.txt",
+      "sha256": "94319322d685c711a080ee3a63900bae197b3e7a2dd699112199038a375fc91c",
+      "bytes": 1345
+    },
+    {
+      "artifact_id": "EA39",
+      "kind": "uc",
+      "path": "uc/EA39.txt",
+      "sha256": "397debb388d64e8cb4246c1f3be1f1ec4880686607407e83013a50565233b212",
+      "bytes": 1348
+    },
+    {
+      "artifact_id": "EA4",
+      "kind": "uc",
+      "path": "uc/EA4.txt",
+      "sha256": "b1c40eb1249a6715ed8d5abf1c719d661775d73cb8729e200aba704d2f31cf58",
+      "bytes": 1430
+    },
+    {
+      "artifact_id": "EA40",
+      "kind": "uc",
+      "path": "uc/EA40.txt",
+      "sha256": "da85180e8fadc827ea370c9368112958616642c23cb512914466e95b8e86e2b0",
+      "bytes": 1423
+    },
+    {
+      "artifact_id": "EA41",
+      "kind": "uc",
+      "path": "uc/EA41.txt",
+      "sha256": "0c3e38b0e1c2863e10ba62bd63be73f6b4af1dbd4e85b8351f7600bd40b1e223",
+      "bytes": 1492
+    },
+    {
+      "artifact_id": "EA42",
+      "kind": "uc",
+      "path": "uc/EA42.txt",
+      "sha256": "3d3c53c51539dc07f169bc2aecf20edc6db357933e5d5f7a01da78c215d78436",
+      "bytes": 1411
+    },
+    {
+      "artifact_id": "EA43",
+      "kind": "uc",
+      "path": "uc/EA43.txt",
+      "sha256": "3e44d76e2caac9b9bc8868ae3d2238184a80c6744b0fdd67150899e78306dfaa",
+      "bytes": 1410
+    },
+    {
+      "artifact_id": "EA44",
+      "kind": "uc",
+      "path": "uc/EA44.txt",
+      "sha256": "15c41cf139dfd9ac867272feba599979c9c68f41987c7ae39f545465487cf786",
+      "bytes": 1320
+    },
+    {
+      "artifact_id": "EA45",
+      "kind": "uc",
+      "path": "uc/EA45.txt",
+      "sha256": "d65d04bf8921043d64ba78da7c925f425d0b6fbea4e191cc242847d6e9b3f2e6",
+      "bytes": 1976
+    },
+    {
+      "artifact_id": "EA46",
+      "kind": "uc",
+      "path": "uc/EA46.txt",
+      "sha256": "4d21d6f2595d26185a7a28c8c2316878b9406df1fcfb7a0dcd5b9a48f6ccb484",
+      "bytes": 1206
+    },
+    {
+      "artifact_id": "EA47",
+      "kind": "uc",
+      "path": "uc/EA47.txt",
+      "sha256": "f9a4993e5b7b5ae11051bfbf280c5ce78904f6c95cb6c77b68c8eb7295faa39e",
+      "bytes": 2035
+    },
+    {
+      "artifact_id": "EA48",
+      "kind": "uc",
+      "path": "uc/EA48.txt",
+      "sha256": "e282eb17511b36b004aad46aeb8e3d5c0d3ff550a63452d7e75c70a57e081fa8",
+      "bytes": 2413
+    },
+    {
+      "artifact_id": "EA49",
+      "kind": "uc",
+      "path": "uc/EA49.txt",
+      "sha256": "15edf262d8dd5ecc0bb380e0ad74be02be4832946574f8d22fcb4c795c4d552b",
+      "bytes": 2427
+    },
+    {
+      "artifact_id": "EA5",
+      "kind": "uc",
+      "path": "uc/EA5.txt",
+      "sha256": "b64d0687a651dac6fab2cc2f0cda5bd19cb4dbb0561fa768569cf1b26bbf0142",
+      "bytes": 2017
+    },
+    {
+      "artifact_id": "EA50",
+      "kind": "uc",
+      "path": "uc/EA50.txt",
+      "sha256": "e16742974ced4f24d7181db4bdc5944889440c9e7f7729a000a095affdd7ac48",
+      "bytes": 1963
+    },
+    {
+      "artifact_id": "EA51",
+      "kind": "uc",
+      "path": "uc/EA51.txt",
+      "sha256": "c0796c77155a7b0d82f32f4ebcce9c493271032c9c7f9998409b936cd0a41d20",
+      "bytes": 1967
+    },
+    {
+      "artifact_id": "EA52",
+      "kind": "uc",
+      "path": "uc/EA52.txt",
+      "sha256": "9258cea9d67bccbd8fe3e88f171adb0c2e8404dcb2a2014bb99cf8915d3e4417",
+      "bytes": 1418
+    },
+    {
+      "artifact_id": "EA53",
+      "kind": "uc",
+      "path": "uc/EA53.txt",
+      "sha256": "9bc2fb2c8c824c3cc128419d10e27aad3db4e607a683446fc545d133937b9e41",
+      "bytes": 1546
+    },
+    {
+      "artifact_id": "EA54",
+      "kind": "uc",
+      "path": "uc/EA54.txt",
+      "sha256": "68dc5e2638260a7ea71aa1affaa60c85e7a2ddac7be8bffacb7c954f795d1e28",
+      "bytes": 1594
+    },
+    {
+      "artifact_id": "EA55",
+      "kind": "uc",
+      "path": "uc/EA55.txt",
+      "sha256": "609ab2a383d1d1ef4f9ee90067a5969632457335f03d1af0257569b8ee5ac218",
+      "bytes": 1150
+    },
+    {
+      "artifact_id": "EA56",
+      "kind": "uc",
+      "path": "uc/EA56.txt",
+      "sha256": "5cc02e4f5a8f3258220b8244b3502884c96dc7c58885223095b01fc2dea37161",
+      "bytes": 1629
+    },
+    {
+      "artifact_id": "EA57",
+      "kind": "uc",
+      "path": "uc/EA57.txt",
+      "sha256": "ca9df12d5e77b2d6c2fa09d0c325bc65718d34089971423f77a089c3f769d7dc",
+      "bytes": 1916
+    },
+    {
+      "artifact_id": "EA58",
+      "kind": "uc",
+      "path": "uc/EA58.txt",
+      "sha256": "6d091800a5f38c1ee442278312f1ca0ccaa730754cec0ba754ebbcbfc404b37f",
+      "bytes": 2297
+    },
+    {
+      "artifact_id": "EA59",
+      "kind": "uc",
+      "path": "uc/EA59.txt",
+      "sha256": "2bbfd8c5ff66249932323c18be5e3f7fd2b081bdcea5f87a70cba5148872e3be",
+      "bytes": 1360
+    },
+    {
+      "artifact_id": "EA6",
+      "kind": "uc",
+      "path": "uc/EA6.txt",
+      "sha256": "7e435a261c29391950026069c7604192059f4be35769590c96a1a7716364892e",
+      "bytes": 2677
+    },
+    {
+      "artifact_id": "EA60",
+      "kind": "uc",
+      "path": "uc/EA60.txt",
+      "sha256": "0f19fba62398fae7d0b37683b6b25d590ad9d1458c053565a21de341445be7f8",
+      "bytes": 1660
+    },
+    {
+      "artifact_id": "EA61",
+      "kind": "uc",
+      "path": "uc/EA61.txt",
+      "sha256": "eda9e7c17a5582e13c9ebdeffe2ec415438f32d0e7a021c87f8d482824e849e5",
+      "bytes": 1088
+    },
+    {
+      "artifact_id": "EA62",
+      "kind": "uc",
+      "path": "uc/EA62.txt",
+      "sha256": "456243ccd088482461201445a0452f51acf8e3201efc81b221d1adf33c31a18a",
+      "bytes": 1223
+    },
+    {
+      "artifact_id": "EA63",
+      "kind": "uc",
+      "path": "uc/EA63.txt",
+      "sha256": "2abf10fafbe13c3d70b9bb4e5f4969060284404af7090ce59dadfbfb673b6604",
+      "bytes": 1531
+    },
+    {
+      "artifact_id": "EA64",
+      "kind": "uc",
+      "path": "uc/EA64.txt",
+      "sha256": "e3fa3136a50c6d2a063b8459894989438cff1b6ae5fccc5b9fc782ef02405cc3",
+      "bytes": 1532
+    },
+    {
+      "artifact_id": "EA65",
+      "kind": "uc",
+      "path": "uc/EA65.txt",
+      "sha256": "e9ad9ba0d613db20c7dcf3264be3e1402b34be35fc5c08864797601aef334a3a",
+      "bytes": 1746
+    },
+    {
+      "artifact_id": "EA66",
+      "kind": "uc",
+      "path": "uc/EA66.txt",
+      "sha256": "0bd4d51b32d74f781d665165f5e986bd94ab8ba2c391a0e1cfac246e19adeaa3",
+      "bytes": 1529
+    },
+    {
+      "artifact_id": "EA67",
+      "kind": "uc",
+      "path": "uc/EA67.txt",
+      "sha256": "4f3050c9f74b116352d723dae21a30822f2dd87d979451a6298bdf26e0c8aad8",
+      "bytes": 1237
+    },
+    {
+      "artifact_id": "EA68",
+      "kind": "uc",
+      "path": "uc/EA68.txt",
+      "sha256": "c822135ceb22387adba97e381654a0cd3db473c6f975b8b0c02e8149a34729fa",
+      "bytes": 1117
+    },
+    {
+      "artifact_id": "EA69",
+      "kind": "uc",
+      "path": "uc/EA69.txt",
+      "sha256": "0abce49ecebaf72a93d9cb154848a2f19dd2a9a36559d8be921e863c26af74dc",
+      "bytes": 1818
+    },
+    {
+      "artifact_id": "EA7",
+      "kind": "uc",
+      "path": "uc/EA7.txt",
+      "sha256": "2f3a4f30f5f89dbe4a987b8c2b07d6d35d47096119ffc584d6969f60a91bfe38",
+      "bytes": 2831
+    },
+    {
+      "artifact_id": "EA70",
+      "kind": "uc",
+      "path": "uc/EA70.txt",
+      "sha256": "7b6962dcfbb6b6e8eb72f6334c09d416f87e503fd74be5c3df581ef168394080",
+      "bytes": 1155
+    },
+    {
+      "artifact_id": "EA71",
+      "kind": "uc",
+      "path": "uc/EA71.txt",
+      "sha256": "4d34668c773461ecad388560f86329be552c567a0370ac2394d6b1437788f392",
+      "bytes": 1396
+    },
+    {
+      "artifact_id": "EA72",
+      "kind": "uc",
+      "path": "uc/EA72.txt",
+      "sha256": "e3fb7ce43e592dabb108663116112b9b8f4c4135004853e2f5eeb0b90f63d762",
+      "bytes": 1357
+    },
+    {
+      "artifact_id": "EA73",
+      "kind": "uc",
+      "path": "uc/EA73.txt",
+      "sha256": "f75c80b9699183cb54d692e9a971ebbf67f3d5903158c246b43677753a96fb76",
+      "bytes": 1403
+    },
+    {
+      "artifact_id": "EA74",
+      "kind": "uc",
+      "path": "uc/EA74.txt",
+      "sha256": "412a2c3160d0ef8d8da655a682ad859030599db5414f92fea39b3fe392210e87",
+      "bytes": 1374
+    },
+    {
+      "artifact_id": "EA75",
+      "kind": "uc",
+      "path": "uc/EA75.txt",
+      "sha256": "86c65fde39dd0521c03102fd6e39fb5464762e6dff43f40f4dfa62e96e0a9c88",
+      "bytes": 1351
+    },
+    {
+      "artifact_id": "EA76",
+      "kind": "uc",
+      "path": "uc/EA76.txt",
+      "sha256": "5dde08acfb238dd3ab80dc41f9303dddb827e9b7796f6c2f2f0f0f94549bf4b8",
+      "bytes": 1289
+    },
+    {
+      "artifact_id": "EA77",
+      "kind": "uc",
+      "path": "uc/EA77.txt",
+      "sha256": "748537ab82c313e067541f513caba79262a2818ade7edd9e3c9cafcb46d7b938",
+      "bytes": 1279
+    },
+    {
+      "artifact_id": "EA78",
+      "kind": "uc",
+      "path": "uc/EA78.txt",
+      "sha256": "2515a6286f0a7eba4648a7446766478b1ac0488eba5dc67d8494baf24169b842",
+      "bytes": 1347
+    },
+    {
+      "artifact_id": "EA79",
+      "kind": "uc",
+      "path": "uc/EA79.txt",
+      "sha256": "c21cbd8ad8ee8cc4a24c86c69a8c1b80bb2190944cb79d3dbc9c16fbbc38fd00",
+      "bytes": 1321
+    },
+    {
+      "artifact_id": "EA8",
+      "kind": "uc",
+      "path": "uc/EA8.txt",
+      "sha256": "dbdef3e5f6192b9799595d187a81e44f7075ea455db6a37f6820bc9c19697e31",
+      "bytes": 1217
+    },
+    {
+      "artifact_id": "EA80",
+      "kind": "uc",
+      "path": "uc/EA80.txt",
+      "sha256": "01cb5f000d0f6e90c1734aa55ed48d9d1ef3dc77c7237df651e66e1325ecd6ec",
+      "bytes": 1909
+    },
+    {
+      "artifact_id": "EA81",
+      "kind": "uc",
+      "path": "uc/EA81.txt",
+      "sha256": "e63212e0d9d4bdfe0b37192d989f762e09b44dcda4e17e52c6b20fd9ab4ccad0",
+      "bytes": 1797
+    },
+    {
+      "artifact_id": "EA82",
+      "kind": "uc",
+      "path": "uc/EA82.txt",
+      "sha256": "4a7a4332d46f156f92065cfd6f54af2f1ab981ee6277c13f8d29746316e9625d",
+      "bytes": 1803
+    },
+    {
+      "artifact_id": "EA83",
+      "kind": "uc",
+      "path": "uc/EA83.txt",
+      "sha256": "c81ec4cb1b81d540305037b7240769f83715a6a0a5a916df5b4baabe191fd7d0",
+      "bytes": 1046
+    },
+    {
+      "artifact_id": "EA84",
+      "kind": "uc",
+      "path": "uc/EA84.txt",
+      "sha256": "cf7a5226daf71da351e30d4804da2a87fb826d98157f3c8219ee3025cc7ff73b",
+      "bytes": 1894
+    },
+    {
+      "artifact_id": "EA85",
+      "kind": "uc",
+      "path": "uc/EA85.txt",
+      "sha256": "edec30f732a4e31ea3016b0a490b840b91d9efc30a0d1a0393f71707afcc5c88",
+      "bytes": 1572
+    },
+    {
+      "artifact_id": "EA86",
+      "kind": "uc",
+      "path": "uc/EA86.txt",
+      "sha256": "ce4502157c73c34bedcbbd2b0b20b74bddd6710875541639a7ed917effdd8b13",
+      "bytes": 1997
+    },
+    {
+      "artifact_id": "EA87",
+      "kind": "uc",
+      "path": "uc/EA87.txt",
+      "sha256": "492ce62746dd925be7de670189dff7d22487b7a902ca2406062784869811d9d3",
+      "bytes": 1349
+    },
+    {
+      "artifact_id": "EA88",
+      "kind": "uc",
+      "path": "uc/EA88.txt",
+      "sha256": "5518f1ee91d9ae25baf062b97e6912ab3a345b5d37c5a525abe1ee2c383911e4",
+      "bytes": 1791
+    },
+    {
+      "artifact_id": "EA89",
+      "kind": "uc",
+      "path": "uc/EA89.txt",
+      "sha256": "f571ea77750b6665d9f817435ed8b6d7f660979ba35bb5a900689818bd597cc5",
+      "bytes": 1779
+    },
+    {
+      "artifact_id": "EA9",
+      "kind": "uc",
+      "path": "uc/EA9.txt",
+      "sha256": "c8277eb84a6d97b2095e5570a930ba419a55570f80767de9b012f2f76d228596",
+      "bytes": 1061
+    },
+    {
+      "artifact_id": "EA90",
+      "kind": "uc",
+      "path": "uc/EA90.txt",
+      "sha256": "fb26c183758d515571f1232b97ba575f715715d820e57cfa1e8c6c89f18a43e6",
+      "bytes": 1943
+    },
+    {
+      "artifact_id": "EA91",
+      "kind": "uc",
+      "path": "uc/EA91.txt",
+      "sha256": "6642dbd6467f55a3f36f2709ad0e9c0f15644bbfd1d21d65389518a024a9be18",
+      "bytes": 1946
+    },
+    {
+      "artifact_id": "EA92",
+      "kind": "uc",
+      "path": "uc/EA92.txt",
+      "sha256": "1df72334bf65a4fca27903dcb7858f5210bc4905e65001233a9cea5de166e752",
+      "bytes": 1141
+    },
+    {
+      "artifact_id": "EA93",
+      "kind": "uc",
+      "path": "uc/EA93.txt",
+      "sha256": "043897b438ad53f2b01ce47dbb6d6a96c327ec36c681ece292b481db2cd0222b",
+      "bytes": 1482
+    },
+    {
+      "artifact_id": "EA94",
+      "kind": "uc",
+      "path": "uc/EA94.txt",
+      "sha256": "fad3af39af86c7799940a1535acf5829170e0a2a9125aa64f8b3a1688ec6d0e4",
+      "bytes": 1471
+    },
+    {
+      "artifact_id": "EA95",
+      "kind": "uc",
+      "path": "uc/EA95.txt",
+      "sha256": "0164ad5546f872ccc2df86257a8fbe2707a4c1ddb6f3fcb002d1306949e336fb",
+      "bytes": 1465
+    },
+    {
+      "artifact_id": "EA96",
+      "kind": "uc",
+      "path": "uc/EA96.txt",
+      "sha256": "a61c38d594f38310c0fcb4ee844054152f245178b22917cb36a31eef46d6c807",
+      "bytes": 2156
+    },
+    {
+      "artifact_id": "EA97",
+      "kind": "uc",
+      "path": "uc/EA97.txt",
+      "sha256": "e80b6e9a344214bb52b7eacca4b4b58dcba6d925725b81a468aee71ba0f5d619",
+      "bytes": 2429
+    },
+    {
+      "artifact_id": "EA98",
+      "kind": "uc",
+      "path": "uc/EA98.txt",
+      "sha256": "5a1af7a157d040860e31f2d8cfa94800e08e29b0dd0b42eab06661d5e9d15d42",
+      "bytes": 1832
+    },
+    {
+      "artifact_id": "EA99",
+      "kind": "uc",
+      "path": "uc/EA99.txt",
+      "sha256": "685f6bec52fd1b142fdbf2557f94aad9bb4ecf7c3d76d30e4949686baa1af420",
+      "bytes": 1967
+    },
+    {
+      "artifact_id": "EAnic-first",
+      "kind": "intro",
+      "path": "uc/EAnic-first.txt",
+      "sha256": "0410ce68691af1a2a12686361cff83d7c573ae9d62e3ea6f74c74830da31df21",
+      "bytes": 1298
+    },
+    {
+      "artifact_id": "EA140",
+      "kind": "cc",
+      "path": "cc/EA140.txt",
+      "sha256": "3c45fea9ae2d64c08435e5491057ff5f4a0293484bd71c2fde4c51fe017c2aca",
+      "bytes": 2790
+    },
+    {
+      "artifact_id": "EA141",
+      "kind": "cc",
+      "path": "cc/EA141.txt",
+      "sha256": "fb540ab54d76d4637e3d05baae392f14a7b65c6a4c20f35e055d4b2bed3ba4e9",
+      "bytes": 1617
+    },
+    {
+      "artifact_id": "EA142",
+      "kind": "cc",
+      "path": "cc/EA142.txt",
+      "sha256": "6da31b13f0deaa062745f3cf04544c2bae9cc6c54a3c5dc6341afbb3219a5837",
+      "bytes": 3623
+    },
+    {
+      "artifact_id": "EA143",
+      "kind": "cc",
+      "path": "cc/EA143.txt",
+      "sha256": "19e013d98c5915996335ffe59088cdf067332ee2c06da136fac9cfa255d66c0e",
+      "bytes": 2535
+    },
+    {
+      "artifact_id": "EA144",
+      "kind": "cc",
+      "path": "cc/EA144.txt",
+      "sha256": "2068cf9fa1bbf81d4c709a54b81910050655b2cd2b677a388437d2a07a297d09",
+      "bytes": 6131
+    },
+    {
+      "artifact_id": "EA145",
+      "kind": "cc",
+      "path": "cc/EA145.txt",
+      "sha256": "dec8ebf26cecaf5cb20a9b92ac03042b5d305acf63981f632172b831c30ed7a2",
+      "bytes": 990
+    },
+    {
+      "artifact_id": "EA146",
+      "kind": "cc",
+      "path": "cc/EA146.txt",
+      "sha256": "08d91d7fa20fdcdddcad392bdc8733821391ec33c0cac6ffd44bdf47b0c18377",
+      "bytes": 3304
+    },
+    {
+      "artifact_id": "EA147",
+      "kind": "cc",
+      "path": "cc/EA147.txt",
+      "sha256": "b6e22ec523d828480f87b401574ec6fe9209c86d33081a351dab4872c853ecce",
+      "bytes": 4937
+    },
+    {
+      "artifact_id": "EA148",
+      "kind": "cc",
+      "path": "cc/EA148.txt",
+      "sha256": "a0441514a9d3d5d4b19fc80459334541deed7d2f6482f7736fb30f8cc952766c",
+      "bytes": 1375
+    },
+    {
+      "artifact_id": "EA149",
+      "kind": "cc",
+      "path": "cc/EA149.txt",
+      "sha256": "026fbd176e9097d9e9a251f956caa740c6b0d88897e057ab68400447a8b3f587",
+      "bytes": 2109
+    },
+    {
+      "artifact_id": "EA150",
+      "kind": "cc",
+      "path": "cc/EA150.txt",
+      "sha256": "9c7e5bf39eef64ff9fc6bd4ef8ee7e159e3a5c91c6add4abec24434425f6e7ed",
+      "bytes": 7788
+    },
+    {
+      "artifact_id": "EA151",
+      "kind": "cc",
+      "path": "cc/EA151.txt",
+      "sha256": "1e2da26faa0d8b2dd895511b2d3ced2b029dd0d5caab22eeadd403e3bd01c041",
+      "bytes": 9261
+    },
+    {
+      "artifact_id": "EA152",
+      "kind": "cc",
+      "path": "cc/EA152.txt",
+      "sha256": "686254664de91fda9f650270beba841b3399812c30431fba1001525906bf321d",
+      "bytes": 1865
+    },
+    {
+      "artifact_id": "EA153",
+      "kind": "cc",
+      "path": "cc/EA153.txt",
+      "sha256": "56e7d0e46a60beedb9bedf2eb7b41c90801506167de112cda2638fe5f2de312d",
+      "bytes": 13407
+    },
+    {
+      "artifact_id": "EA154",
+      "kind": "cc",
+      "path": "cc/EA154.txt",
+      "sha256": "f544ba38f3197263de5781d424385bd18bd9eed09a5e3ebdd095b0171a00b4eb",
+      "bytes": 17523
+    },
+    {
+      "artifact_id": "EA155",
+      "kind": "cc",
+      "path": "cc/EA155.txt",
+      "sha256": "33fa739cf4f0e214005dc3817006c53693d8cac55c872333c49569bbf4b16156",
+      "bytes": 3369
+    },
+    {
+      "artifact_id": "EA156",
+      "kind": "cc",
+      "path": "cc/EA156.txt",
+      "sha256": "1cf0c9b2c88d9b74554f96050c0b38dc59205cb594c24196cebfd2ac12380b9d",
+      "bytes": 2221
+    },
+    {
+      "artifact_id": "EA157",
+      "kind": "cc",
+      "path": "cc/EA157.txt",
+      "sha256": "26f4dda83d39020d8dff4ff19eff6b6f6a1c6c6dceefc37ab5c203a49d8133ef",
+      "bytes": 389
+    },
+    {
+      "artifact_id": "EA158",
+      "kind": "cc",
+      "path": "cc/EA158.txt",
+      "sha256": "7a611306eadf744e136c49f0bd0ef989a102d8eb069a5736010840ec01119597",
+      "bytes": 8938
+    },
+    {
+      "artifact_id": "EA159",
+      "kind": "cc",
+      "path": "cc/EA159.txt",
+      "sha256": "846f2eb1654d7e4471e7a7b3fd911e04c48c32ea36742d0421ebdce5fb73bf93",
+      "bytes": 10128
+    },
+    {
+      "artifact_id": "EA160",
+      "kind": "cc",
+      "path": "cc/EA160.txt",
+      "sha256": "21334ac9b55844f52b4a81a68140f23219e35607cae09d9c69b383d1c22c2d52",
+      "bytes": 10879
+    },
+    {
+      "artifact_id": "EA161",
+      "kind": "cc",
+      "path": "cc/EA161.txt",
+      "sha256": "8dbcc19a473eca740caa9593cec36785a4c3d53ecad1dbed70d47fcbd9f164b7",
+      "bytes": 2524
+    },
+    {
+      "artifact_id": "EA162",
+      "kind": "cc",
+      "path": "cc/EA162.txt",
+      "sha256": "fab7a7dc5eb0ec52ac54e442f47b10ed13f99515ac014fcbaab4db381f51c719",
+      "bytes": 3304
+    },
+    {
+      "artifact_id": "EA163",
+      "kind": "cc",
+      "path": "cc/EA163.txt",
+      "sha256": "c7a1375bcd0d72caad3d058f1767bd73e5c5c2fb1f73ebc31588b0aef524c784",
+      "bytes": 2390
+    },
+    {
+      "artifact_id": "EA164",
+      "kind": "cc",
+      "path": "cc/EA164.txt",
+      "sha256": "579510b649185d028501c320626626f0ea1b16ab39d858dba95f8a3fc0c9e074",
+      "bytes": 2939
+    },
+    {
+      "artifact_id": "EA165",
+      "kind": "cc",
+      "path": "cc/EA165.txt",
+      "sha256": "822acac4d3c9e4191510ae8f4e1d28daeac1228a4dc30f6dab23c67044b74f7d",
+      "bytes": 4644
+    },
+    {
+      "artifact_id": "EA166",
+      "kind": "cc",
+      "path": "cc/EA166.txt",
+      "sha256": "81c079b2ba51f7648bf1418f3f790626cab1c48538d00844e3bb1016248e727e",
+      "bytes": 881
+    },
+    {
+      "artifact_id": "EA167",
+      "kind": "cc",
+      "path": "cc/EA167.txt",
+      "sha256": "dc45cb1fc39123465b41acfddb068eb9a996964707194ee324698c9e65184606",
+      "bytes": 1176
+    },
+    {
+      "artifact_id": "EA168",
+      "kind": "cc",
+      "path": "cc/EA168.txt",
+      "sha256": "bbb2adbac1ef1ed0e0ed1cb515bf914c5c2e7bc030ab9debd6b7c59303660f57",
+      "bytes": 22087
+    },
+    {
+      "artifact_id": "EA169",
+      "kind": "cc",
+      "path": "cc/EA169.txt",
+      "sha256": "9446d090b107feb862f45b1b8b79a0a26a0fed2bd68541f2247afbd46c1e3bb6",
+      "bytes": 4232
+    },
+    {
+      "artifact_id": "EA170",
+      "kind": "cc",
+      "path": "cc/EA170.txt",
+      "sha256": "b17f0d78d9986e7869bf9bc00ee781be63924f0dadd9535238e375906bac26a9",
+      "bytes": 11612
+    },
+    {
+      "artifact_id": "EA171",
+      "kind": "cc",
+      "path": "cc/EA171.txt",
+      "sha256": "dae891e018d188793d2a95f4797c1c2913c4febc9a9fa00d40e03603ef3d9fb9",
+      "bytes": 3698
+    },
+    {
+      "artifact_id": "EA172",
+      "kind": "cc",
+      "path": "cc/EA172.txt",
+      "sha256": "443b97fcb4589e976ea98cbbd56661e7f115678b74505d9aee3fbe02b7ae5caa",
+      "bytes": 5511
+    },
+    {
+      "artifact_id": "EA173",
+      "kind": "cc",
+      "path": "cc/EA173.txt",
+      "sha256": "0c2912477cadd5a0b462689e949bd23e324d2c75dc8337db3978f2d7ef395db5",
+      "bytes": 3188
+    },
+    {
+      "artifact_id": "EA174",
+      "kind": "cc",
+      "path": "cc/EA174.txt",
+      "sha256": "27ceabf3b8ebbfeb7502890445c346100924e2534943e439f3d01eb50705a7d7",
+      "bytes": 2646
+    },
+    {
+      "artifact_id": "EA175",
+      "kind": "cc",
+      "path": "cc/EA175.txt",
+      "sha256": "b834d76ec65a1a0f8b11ee20e5e16f15efc5b4a3177aaf02f28ca56a65ef2693",
+      "bytes": 4675
+    },
+    {
+      "artifact_id": "EA176",
+      "kind": "cc",
+      "path": "cc/EA176.txt",
+      "sha256": "218f0b9b9a4762d5c547ba1628f09e4c286739fb83681b256697acd0600f1d25",
+      "bytes": 2572
+    },
+    {
+      "artifact_id": "EA177",
+      "kind": "cc",
+      "path": "cc/EA177.txt",
+      "sha256": "c3496294eb62c7ce116bf0df78e7567ac0f8349037565da9895295ea87c4b70b",
+      "bytes": 2817
+    },
+    {
+      "artifact_id": "EA178",
+      "kind": "cc",
+      "path": "cc/EA178.txt",
+      "sha256": "4b27f3299e1f9d60e7ea175c8055c3fb0323b549bcd4a2c9552ed6a2d3e79963",
+      "bytes": 877
+    },
+    {
+      "artifact_id": "EA179",
+      "kind": "cc",
+      "path": "cc/EA179.txt",
+      "sha256": "181b00e4835829f26312dd20e950881d68fe145940a717ae2eb441ac805d5e03",
+      "bytes": 2757
+    },
+    {
+      "artifact_id": "EA180",
+      "kind": "cc",
+      "path": "cc/EA180.txt",
+      "sha256": "7b83f9a46717a8adde94fdc35a9458a694c1b6a1ce4c6585c4e0ffd097c0793f",
+      "bytes": 3708
+    },
+    {
+      "artifact_id": "EA181",
+      "kind": "cc",
+      "path": "cc/EA181.txt",
+      "sha256": "f668651ca8dda8a84ad55d6d780bd8fb853be3923ecfcfe8d5d897bcd1973055",
+      "bytes": 9410
+    },
+    {
+      "artifact_id": "EA182",
+      "kind": "cc",
+      "path": "cc/EA182.txt",
+      "sha256": "f2fe96d4baff77b633c7b3925f23a73f0d1c9b48738c2d02c9ed26b9a5f276ab",
+      "bytes": 3677
+    },
+    {
+      "artifact_id": "EA183",
+      "kind": "cc",
+      "path": "cc/EA183.txt",
+      "sha256": "8953d17ee4d84b735fbfd155e7accdd6eec777946b746e9cf223f52db8c9f568",
+      "bytes": 7763
+    },
+    {
+      "artifact_id": "EA184",
+      "kind": "cc",
+      "path": "cc/EA184.txt",
+      "sha256": "bc3dc380b101ddd47abbd92579e456fd1da688da92c2b8f452d0155b9699f4ef",
+      "bytes": 1591
+    },
+    {
+      "artifact_id": "EA185",
+      "kind": "cc",
+      "path": "cc/EA185.txt",
+      "sha256": "f6da9b1efac4157fa811169f12020080f708aa35202c083e2eca472912ef3aae",
+      "bytes": 1650
+    },
+    {
+      "artifact_id": "EA186",
+      "kind": "cc",
+      "path": "cc/EA186.txt",
+      "sha256": "bf67baf52220db6fda389113b2a4b491651d9565fe02c077c42df12c35d4f26e",
+      "bytes": 3121
+    },
+    {
+      "artifact_id": "EA187",
+      "kind": "cc",
+      "path": "cc/EA187.txt",
+      "sha256": "55660e37e6e81d38d8d8f31e199a819defc0eca35316603d0b72e9bb9c90f379",
+      "bytes": 3198
+    },
+    {
+      "artifact_id": "EA188",
+      "kind": "cc",
+      "path": "cc/EA188.txt",
+      "sha256": "0b0afdca74a945d38874c45be23ed0fdd18b3f68079ee465f7d2a5e42e6d0232",
+      "bytes": 1780
+    },
+    {
+      "artifact_id": "EA189",
+      "kind": "cc",
+      "path": "cc/EA189.txt",
+      "sha256": "f946410d60bdd23c73115d1ca1e9e333ba0245d330b2b7e61b4e7ad54c60bad5",
+      "bytes": 2614
+    },
+    {
+      "artifact_id": "EA190",
+      "kind": "cc",
+      "path": "cc/EA190.txt",
+      "sha256": "e2c690632b26462171a3847c955c41a4eff52bcd276a3c00f69d9e18931a3558",
+      "bytes": 1806
+    },
+    {
+      "artifact_id": "EA191",
+      "kind": "cc",
+      "path": "cc/EA191.txt",
+      "sha256": "f0f4edb6655fe70f70feb9b3ac22baeb542deaa20bb07222065fc6e22bd84b27",
+      "bytes": 1851
+    },
+    {
+      "artifact_id": "EA192",
+      "kind": "cc",
+      "path": "cc/EA192.txt",
+      "sha256": "dc81ebc5738d6d0d81921b2565abd1d9470a4fb5b303a73ddbb383a80fd3e2d1",
+      "bytes": 11319
+    },
+    {
+      "artifact_id": "EA193",
+      "kind": "cc",
+      "path": "cc/EA193.txt",
+      "sha256": "aa76576f85b5b54c9f97372b5bc235b7700c1bb933248e06593b70d48193c83f",
+      "bytes": 1550
+    },
+    {
+      "artifact_id": "EA194",
+      "kind": "cc",
+      "path": "cc/EA194.txt",
+      "sha256": "8e0dbd063bc982e4c8c4d6c23978f7e402ee7e8449b21b621c22a30bda463c9f",
+      "bytes": 1431
+    }
+  ]
+}

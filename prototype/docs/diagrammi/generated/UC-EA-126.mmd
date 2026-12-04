@@ -1,0 +1,18 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_126(UC-EA-126<br/>PagamentoNonRiuscito)
+    UC_EA_121(UC-EA-121)
+    UC_EA_123(UC-EA-123)
+    UC_EA_134(UC-EA-134)
+    UC_EA_135(UC-EA-135)
+    UC_EA_122(UC-EA-122)
+    UC_EA_125(UC-EA-125)
+  end
+  ACT_CITTADINO --> UC_EA_126
+  UC_EA_126 -.->|extend| UC_EA_121
+  UC_EA_126 -.->|extend| UC_EA_123
+  UC_EA_126 -.->|extend| UC_EA_134
+  UC_EA_126 -.->|extend| UC_EA_135
+  UC_EA_126 -.->|extend| UC_EA_122
+  UC_EA_126 -.->|extend| UC_EA_125

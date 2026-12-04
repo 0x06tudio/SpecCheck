@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'Impiegato visualizza la notifica ricevuta."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il Sistema mostra all'Impiegato la richiesta effettuata dal cittadino."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'Impiegato rivela un errore nella richiesta e rifiuta la procedura la richiesta."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il Sistema invia una notifica al cittadino che ha richiesto il servizio."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_080(UC-EA-080<br/>Comunicazioni)
+    UC_EA_138(UC-EA-138)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_080
+  ACT_IMPIEGATO --> UC_EA_080
+  UC_EA_080 -.->|include| UC_EA_138
+  UC_EA_080 -.->|include| UC_EA_139

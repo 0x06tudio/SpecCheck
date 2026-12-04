@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_UTENTE([ACT-UTENTE])
+  subgraph SYS["eANCI"]
+    UC_EA_055(UC-EA-055<br/>PianoZonaAssistenza)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_UTENTE --> UC_EA_055
+  UC_EA_055 -.->|include| UC_EA_139
