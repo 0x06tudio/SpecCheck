@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_035(UC-EA-035<br/>RichiestaDiMatrimonio)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_035
+  ACT_IMPIEGATO --> UC_EA_035
+  UC_EA_035 -.->|include| UC_EA_139

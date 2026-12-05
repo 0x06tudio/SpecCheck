@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_061(UC-EA-061<br/>CardAnnullata)
+    UC_EA_065(UC-EA-065)
+  end
+  ACT_CITTADINO --> UC_EA_061
+  UC_EA_061 -.->|extend| UC_EA_065

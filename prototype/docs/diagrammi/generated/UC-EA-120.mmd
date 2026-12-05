@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_120(UC-EA-120<br/>ContestaMulta)
+    UC_EA_139(UC-EA-139)
+    UC_EA_125(UC-EA-125)
+  end
+  ACT_CITTADINO --> UC_EA_120
+  UC_EA_120 -.->|include| UC_EA_139
+  UC_EA_120 -.->|extend| UC_EA_125

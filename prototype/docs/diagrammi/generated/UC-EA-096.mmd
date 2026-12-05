@@ -1,0 +1,12 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_096(UC-EA-096<br/>AttivitàUtili)
+    UC_EA_098(UC-EA-098)
+    UC_EA_110(UC-EA-110)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_096
+  UC_EA_096 -.->|include| UC_EA_098
+  UC_EA_096 -.->|include| UC_EA_110
+  UC_EA_096 -.->|extend| UC_EA_139

@@ -1,0 +1,36 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'impiegato visualizza la notifica ricevuta."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema mostra all'impiegato la richiesta di creazione della carta d'identità da parte del cittadino."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'impiegato certifica la validità della richiesta controllando l'esattezza dei dati e abilita la procedura per la creazione della carta d'identità."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema invia una e-mail di conferma al cittadino che ha richiesto la creazione della carta d'identità."
+    },
+    {
+      "step": 5,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino si reca allo sportello."
+    }
+  ],
+  "preconditions": [
+    "L'impiegato si è autenticato nel sistema.",
+    "Questo caso d'uso estende RichiestaCartaDiIdentità e si verifica quando l'impiegato conferma la richiesta del cittadino."
+  ],
+  "postconditions": [
+    "Il sistema avvisa il cittadino."
+  ]
+}

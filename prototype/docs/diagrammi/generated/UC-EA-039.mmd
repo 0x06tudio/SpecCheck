@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_039(UC-EA-039<br/>SmarrimentoTesseraElettorale)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_039
+  ACT_IMPIEGATO --> UC_EA_039
+  UC_EA_039 -.->|include| UC_EA_139

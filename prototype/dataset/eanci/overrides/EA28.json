@@ -1,0 +1,33 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino preme il pulsante di cancellazione pratica (Carta d'identità, Cambio Residenza) se la pratica non è stata inizializzata."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema chiede al cittadino una conferma."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino conferma l'operazione."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema cancella la pratica."
+    }
+  ],
+  "preconditions": [
+    "Il cittadino si è autenticato nel sistema.",
+    "Questo caso d'uso estende VisualizzaPratica e si verifica quando il cittadino vuole cancellare la pratica."
+  ],
+  "postconditions": [
+    "Il cittadino non conferma l'operazione.",
+    "Il sistema cancella la pratica.",
+    "Nel caso in cui il servizio non è disponibile viene richiamato il caso d'uso ServizioNonDisponibile."
+  ]
+}

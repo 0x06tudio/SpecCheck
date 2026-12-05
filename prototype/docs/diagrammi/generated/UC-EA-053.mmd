@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_UTENTE([ACT-UTENTE])
+  subgraph SYS["eANCI"]
+    UC_EA_053(UC-EA-053<br/>IndennitaAccompagnamento)
+    UC_EA_036(UC-EA-036)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_UTENTE --> UC_EA_053
+  UC_EA_053 -.->|include| UC_EA_036
+  UC_EA_053 -.->|include| UC_EA_139

@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_011(UC-EA-011<br/>ModificaCittadino)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_IMPIEGATO --> UC_EA_011
+  UC_EA_011 -.->|include| UC_EA_139

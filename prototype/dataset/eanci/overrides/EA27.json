@@ -1,0 +1,31 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino preme sul bottone Cambio stato di famiglia."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema mostra al cittadino il form da compilare."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino inserisce i dati del nuovo nucleo familiare e invia la richiesta."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema invia la richiesta all'impiegato competente."
+    }
+  ],
+  "preconditions": [
+    "Il Cittadino si è autenticato nel sistema."
+  ],
+  "postconditions": [
+    "Il Sistema crea il documento da consegnare all'ufficio competente.",
+    "Nel caso in cui il servizio non è disponibile viene richiamato il caso d'uso ServizioNonDisponibile."
+  ]
+}

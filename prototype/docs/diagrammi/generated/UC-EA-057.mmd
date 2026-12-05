@@ -1,0 +1,12 @@
+flowchart LR
+  ACT_UTENTE([ACT-UTENTE])
+  ACT_COMANDO_VIGILI_URBANI([ACT-COMANDO-VIGILI-URBANI])
+  subgraph SYS["eANCI"]
+    UC_EA_057(UC-EA-057<br/>RilascioParcheggioDisabili)
+    UC_EA_138(UC-EA-138)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_UTENTE --> UC_EA_057
+  ACT_COMANDO_VIGILI_URBANI --> UC_EA_057
+  UC_EA_057 -.->|include| UC_EA_138
+  UC_EA_057 -.->|include| UC_EA_139
