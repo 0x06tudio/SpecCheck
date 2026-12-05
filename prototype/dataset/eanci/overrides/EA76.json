@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino richiede la visualizzazione dell'elenco delle promozioni territoriali."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema permette di visualizzare l'elenco delle promozioni."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino sceglie la promozione."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema restituisce le informazioni riguardanti la promozione prescelta."
+    }
+  ]
+}

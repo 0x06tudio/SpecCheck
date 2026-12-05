@@ -3,6 +3,8 @@ flowchart LR
   subgraph SYS["eANCI"]
     UC_EA_103(UC-EA-103<br/>DownloadModulo)
     UC_EA_100(UC-EA-100)
+    UC_EA_139(UC-EA-139)
   end
   ACT_CITTADINO --> UC_EA_103
   UC_EA_103 -.->|include| UC_EA_100
+  UC_EA_103 -.->|extend| UC_EA_139

@@ -1,7 +1,7 @@
 """Test di regressione del prototipo eANCI.
 
 Eseguire con:
-    $env:EANCI_PATH = "C:\\percorso\\a\\eANCI"
+    $env:EANCI_PATH = "C:\\Users\\Davide\\Desktop\\SpecCheck\\eANCI"
     python -m pytest tests -q
 """
 
@@ -48,6 +48,7 @@ def records() -> dict[str, tuple[dict, list[str], list[str]]]:
                 "CancellaImpiegato": "UC-EA-005",
                 "PagamentoMulta": "UC-EA-125",
                 "PrenotazioneColloquioAnnullata": "UC-EA-070",
+                "RichiestaCertificato": "UC-EA-033",
                 "SerivizioNonDisponibile": "UC-EA-139",
                 "SevizioNonDisponibile": "UC-EA-139",
                 "VisualizzaPratica": "UC-EA-041",
@@ -96,8 +97,36 @@ def test_ea30(records: dict) -> None:
     assert len(record["main_flow"]) == 6
     assert record["quality_reqs"] == []
     assert record["actors"]["secondary"] == ["ACT-IMPIEGATO"]
-    assert record["includes"] == ["UC-EA-139"]
-    assert len(record["alternatives"]) == 1
+    assert record["includes"] == ["UC-EA-032", "UC-EA-031", "UC-EA-139"]
+    assert len(record["alternatives"]) == 3
+
+
+def test_recovered_relations(records: dict) -> None:
+    assert records["EA44"][0]["includes"] == ["UC-EA-054", "UC-EA-139"]
+    assert records["EA53"][0]["includes"] == ["UC-EA-036", "UC-EA-033", "UC-EA-139"]
+    assert records["EA54"][0]["includes"] == ["UC-EA-044", "UC-EA-042", "UC-EA-043", "UC-EA-139"]
+    assert records["EA56"][0]["includes"] == ["UC-EA-033", "UC-EA-139"]
+    assert records["EA63"][0]["includes"] == ["UC-EA-069", "UC-EA-071"]
+    assert records["EA97"][0]["extends"] == ["UC-EA-139"]
+    assert records["EA104"][0]["includes"] == ["UC-EA-095", "UC-EA-093", "UC-EA-094"]
+    assert records["EA104"][0]["extends"] == ["UC-EA-139"]
+    assert records["EA110"][0]["includes"] == ["UC-EA-115"]
+    assert records["EA110"][0]["extends"] == ["UC-EA-139"]
+    assert set(records["EA111"][0]["includes"]) == {
+        "UC-EA-105",
+        "UC-EA-106",
+        "UC-EA-112",
+        "UC-EA-114",
+        "UC-EA-117",
+    }
+    assert records["EA111"][0]["extends"] == ["UC-EA-139"]
+    assert records["EA128"][0]["includes"] == ["UC-EA-129", "UC-EA-130", "UC-EA-138"]
+    assert records["EA131"][0]["includes"] == ["UC-EA-132", "UC-EA-133", "UC-EA-139", "UC-EA-138"]
+
+
+def test_ea105_does_not_invert_parent_relation(records: dict) -> None:
+    assert "UC-EA-111" not in records["EA105"][0]["includes"]
+    assert records["EA105"][0]["extends"] == ["UC-EA-139"]
 
 
 def test_extends_is_not_an_include(records: dict) -> None:
@@ -180,3 +209,56 @@ def test_mermaid_roundtrip(records: dict) -> None:
         expected_nodes, expected_edges = expected(record)
         assert nodes == expected_nodes, stem
         assert edges == expected_edges, stem
+
+
+def test_xmi_roundtrip(records: dict) -> None:
+    from speccheck.report.mermaid import node_id
+    from speccheck.report.xmi import parse_xmi, to_xmi
+
+    sample = [records[stem][0] for stem in ("EA1", "EA30", "EA62")]
+    by_id = {rec["id"]: rec for rec, _, _ in records.values()}
+    actors, use_cases, relations = parse_xmi(to_xmi(sample, by_id))
+    assert "ACT_AMMINISTRATORE" in actors
+    assert "UC_EA_001" in use_cases
+    assert "UC_EA_031" in use_cases
+    assert (node_id("UC-EA-001"), "include", node_id("UC-EA-138")) in relations
+    assert (node_id("UC-EA-062"), "extend", node_id("UC-EA-071")) in relations
+
+
+def test_markdown_export_contains_mermaid_and_sections(records: dict) -> None:
+    from speccheck.report.markdown import to_markdown
+
+    record, _, _ = records["EA1"]
+    md = to_markdown(record)
+    assert "# UC-EA-001 — AutenticazioneAmministratore" in md
+    assert "```mermaid" in md
+    assert "flowchart LR" in md
+    assert "## Flusso principale" in md
+
+
+def test_persisted_dataset_is_l2_and_complete() -> None:
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    data = root / "dataset" / "eanci"
+    rows = [
+        json.loads(line)
+        for line in (data / "uc_valid.jsonl").read_text(encoding="utf-8-sig").splitlines()
+        if line.strip()
+    ]
+    assert len(rows) == 139
+    for row in rows:
+        assert row["formality"] == "L2"
+        assert row["diagram"] is not None
+        assert row["diagram"]["format"] == "mermaid"
+        assert (root / row["diagram"]["path"]).exists()
+        assert (root / "docs" / "uc_markdown" / f"{row['id']}.md").exists()
+        steps = [s["step"] for s in row["main_flow"]]
+        assert steps == list(range(1, len(steps) + 1)), row["artifact_id"]
+
+    truth = json.loads(
+        (data / "benchmark" / "dev_anomalies_truth.json").read_text(encoding="utf-8")
+    )
+    assert len(truth["use_cases"]) == 12
+    statuses = {item["expected_anomalous_status"] for item in truth["use_cases"]}
+    assert statuses == {"COVERED", "PARTIAL", "CONTRADICTION", "MISSING"}

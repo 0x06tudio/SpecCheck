@@ -8,15 +8,27 @@ import unicodedata
 from .sections import split_sections
 
 RELATION_TRIGGER_RE = re.compile(
-    r"\b(?P<verb>includ\w*|chiam\w*|richiam\w*|estend\w*)\b",
+    r"\b(?P<verb>"
+    r"includ\w*|chiam\w*|richiam\w*|estend\w*|estes\w*|invoc\w*|attiv\w*"
+    r"|possibile\s+visionar\w*\s+(?:il\s+)?cas[oi]\s+d['\u2019]uso"
+    r"|con\s+i\s+casi\s+d['\u2019]uso"
+    r")\b",
     re.IGNORECASE,
 )
-NAME_TOKEN_RE = re.compile(r"\b[A-Z][A-Za-z0-9]{2,}\b")
+NAME_TOKEN_RE = re.compile(
+    r"^[A-Z][A-Za-z\u00c0-\u00ff0-9]+(?:-[A-Za-z\u00c0-\u00ff0-9]+)*\b"
+)
+ADJACENT_CAMEL_RE = re.compile(
+    r"^\s+([A-Z][a-z\u00e0-\u00ff0-9]+[A-Z][A-Za-z\u00c0-\u00ff0-9-]*)\b"
+)
 CLAUSE_SPLIT_RE = re.compile(r"\s*,\s*|\s+\b(?:o|e|ed)\b\s+", re.IGNORECASE)
 LEADING_STOPWORDS = {
     "il", "lo", "la", "i", "gli", "le", "un", "uno", "una",
     "caso", "casi", "uso", "d'uso", "d\u2019uso", "o", "e", "ed",
     "considerando", "qualora", "nel", "nella", "se", "quando", "che",
+    "quindi", "rispettivamente", "pertanto", "allora", "oppure", "ovvero",
+    "di", "a", "da", "in", "con", "su", "per", "del", "al", "dal", "sul",
+    "della", "alla", "dalla", "nella", "sulla", "dei", "ai", "dai", "nei", "sui",
 }
 NON_UC_NAMES = {
     "cittadino", "impiegato", "amministratore", "utente", "sistema",
@@ -47,9 +59,13 @@ def make_id(artifact_id: str) -> str:
     return f"UC-EA-{int(artifact_id[2:]):03d}"
 
 
+def fold_accents(value: str) -> str:
+    normalized = unicodedata.normalize("NFKD", value)
+    return "".join(char for char in normalized if not unicodedata.combining(char))
+
+
 def slug(value: str) -> str:
-    value = unicodedata.normalize("NFKD", value)
-    value = "".join(char for char in value if not unicodedata.combining(char))
+    value = fold_accents(value)
     value = re.sub(r"[^A-Za-z0-9]+", "-", value).strip("-")
     return value.upper()
 
@@ -165,13 +181,16 @@ def infer_checks(text: str) -> list[str]:
     return found or ["manual"]
 
 
+_STRIP_CHARS = " .,;:\"'()\u201c\u201d\u2018\u2019"
+
+
 def _strip_leading_stopwords(segment: str) -> str:
-    segment = segment.strip(" .,;:")
+    segment = segment.strip(_STRIP_CHARS)
     while True:
         match = re.match(r"^([A-Za-z\u00c0-\u00ff'\u2019]+)\b\s*", segment)
         if not match or match.group(1).lower() not in LEADING_STOPWORDS:
             return segment
-        segment = segment[match.end():].strip(" .,;:")
+        segment = segment[match.end():].strip(_STRIP_CHARS)
 
 
 def extract_relations(text: str) -> list[tuple[str, str]]:
@@ -181,17 +200,35 @@ def extract_relations(text: str) -> list[tuple[str, str]]:
     elenca piu' casi d'uso separati da virgole. Si ancora ogni verbo alla sua
     clausola per non attribuire a un verbo i nomi della clausola successiva.
     """
+    text = re.sub(
+        r"([A-Za-z\u00c0-\u00ff])-\s+([A-Za-z\u00c0-\u00ff])",
+        r"\1-\2",
+        text,
+    )
     triggers = list(RELATION_TRIGGER_RE.finditer(text))
     out: list[tuple[str, str]] = []
     for index, trigger in enumerate(triggers):
         end = triggers[index + 1].start() if index + 1 < len(triggers) else len(text)
         tail = text[trigger.end():end].split(".", 1)[0]
-        kind = "extend" if trigger.group("verb").lower().startswith("estend") else "include"
+        verb = trigger.group("verb").lower()
+        kind = "extend" if verb.startswith(("estend", "estes")) else "include"
         for segment in CLAUSE_SPLIT_RE.split(tail):
             segment = _strip_leading_stopwords(segment)
             name = NAME_TOKEN_RE.match(segment)
-            if name and name.group(0).casefold() not in NON_UC_NAMES:
-                out.append((kind, name.group(0)))
+            if not name:
+                continue
+            token = name.group(0)
+            if token.casefold() not in NON_UC_NAMES and len(token) >= 3:
+                out.append((kind, token))
+            rest = segment[name.end():]
+            while True:
+                adj = ADJACENT_CAMEL_RE.match(rest)
+                if not adj:
+                    break
+                adj_token = adj.group(1)
+                if adj_token.casefold() not in NON_UC_NAMES:
+                    out.append((kind, adj_token))
+                rest = rest[adj.end():]
     return out
 
 
@@ -209,7 +246,7 @@ def resolve_reference(
     if len(candidates) > 1:
         return None, f"relazione ambigua: {reference} -> {candidates}"
 
-    # Differenze di sola maiuscola (es. "BandieConcorsi" vs "BandiEConcorsi").
+    # Differenze di sola maiuscola (es. "BandieConcorsi" vs "BandiEConcorsi") o accenti.
     folded = reference.casefold()
     case_insensitive = [
         (name, ids) for name, ids in name_index.items() if name.casefold() == folded
@@ -218,16 +255,88 @@ def resolve_reference(
         name, ids = case_insensitive[0]
         return ids[0], f"relazione risolta per maiuscole/minuscole: {reference} -> {name}"
 
+    folded_ascii = fold_accents(reference).casefold()
+    accent_folded = [
+        (name, ids)
+        for name, ids in name_index.items()
+        if fold_accents(name).casefold() == folded_ascii
+    ]
+    if len(accent_folded) == 1:
+        name, ids = accent_folded[0]
+        return ids[0], f"relazione risolta normalizzando accenti: {reference} -> {name}"
+
     # Nomi spezzati da un a capo nella sorgente (es. "...Consultor" + "io").
     prefixed = [
         (name, ids)
         for name, ids in name_index.items()
-        if name.casefold().startswith(folded) and name.casefold() != folded
+        if fold_accents(name).casefold().startswith(folded_ascii)
+        and fold_accents(name).casefold() != folded_ascii
     ]
     if len(prefixed) == 1:
         name, ids = prefixed[0]
         return ids[0], f"relazione risolta per prefisso: {reference} -> {name}"
     return None, f"relazione non risolta: {reference}"
+
+
+def extract_uc_relations(
+    uc_id: str,
+    preconditions: list[str],
+    postconditions: list[str],
+    main_flow: list[dict],
+    quality_lines: list[str],
+    name_index: dict[str, list[str]],
+    manual_includes: dict[str, str],
+) -> tuple[list[str], list[str], list[dict], list[str], list[str]]:
+    """Estrae e risolve include, extends e alternative da tutte le sezioni di un UC."""
+    includes: list[str] = []
+    extends: list[str] = []
+    alternatives: list[dict] = []
+    notes: list[str] = []
+    warnings: list[str] = []
+    seen_alternatives: set[tuple[str, str]] = set()
+
+    conditions: list[tuple[str, str]] = []
+    conditions += [("pre", condition) for condition in preconditions]
+    conditions += [("post", condition) for condition in postconditions]
+    conditions += [("flow", step["action"]) for step in main_flow]
+    # Alcuni UC dichiarano inclusioni dentro la sezione "Requisiti di qualita":
+    # non sono requisiti, ma relazioni da tracciare.
+    conditions += [
+        ("quality", line)
+        for line in quality_lines
+        if extract_relations(line)
+    ]
+
+    for section, condition in conditions:
+        for kind, reference in extract_relations(condition):
+            target, note = resolve_reference(reference, name_index, manual_includes)
+            if note and note not in warnings:
+                warnings.append(note)
+            if note and note not in notes:
+                notes.append(note)
+            if not target or target == uc_id:
+                continue
+
+            bucket = extends if kind == "extend" else includes
+            if target not in bucket:
+                bucket.append(target)
+
+            # Un'alternativa e' un ramo di uscita, non una dichiarazione di
+            # inclusione in precondizione o dentro un passo del flusso.
+            if section == "post":
+                key = (condition, target)
+                if key not in seen_alternatives:
+                    seen_alternatives.add(key)
+                    alternatives.append(
+                        {
+                            "id": f"{uc_id}.A{len(alternatives) + 1:02d}",
+                            "step": None,
+                            "condition": condition,
+                            "outcome": target,
+                        }
+                    )
+
+    return includes, extends, alternatives, warnings, notes
 
 
 def build_uc(
@@ -277,52 +386,16 @@ def build_uc(
         for index, sentence in enumerate(join_quality(sections.get("quality", [])), start=1)
     ]
 
-    includes: list[str] = []
-    extends: list[str] = []
-    alternatives: list[dict] = []
-    notes: list[str] = []
-    seen_alternatives: set[tuple[str, str]] = set()
-
-    conditions: list[tuple[str, str]] = []
-    conditions += [("pre", condition) for condition in preconditions]
-    conditions += [("post", condition) for condition in postconditions]
-    conditions += [("flow", step["action"]) for step in main_flow]
-    # Alcuni UC dichiarano inclusioni dentro la sezione "Requisiti di qualita":
-    # non sono requisiti, ma relazioni da tracciare.
-    conditions += [
-        ("quality", line)
-        for line in sections.get("quality", [])
-        if extract_relations(line)
-    ]
-
-    for section, condition in conditions:
-        for kind, reference in extract_relations(condition):
-            target, note = resolve_reference(reference, name_index, manual_includes)
-            if note and note not in warnings:
-                warnings.append(note)
-            if note and note not in notes:
-                notes.append(note)
-            if not target:
-                continue
-
-            bucket = extends if kind == "extend" else includes
-            if target not in bucket:
-                bucket.append(target)
-
-            # Un'alternativa e' un ramo di uscita, non una dichiarazione di
-            # inclusione in precondizione o dentro un passo del flusso.
-            if section == "post":
-                key = (condition, target)
-                if key not in seen_alternatives:
-                    seen_alternatives.add(key)
-                    alternatives.append(
-                        {
-                            "id": f"{uc_id}.A{len(alternatives) + 1:02d}",
-                            "step": None,
-                            "condition": condition,
-                            "outcome": target,
-                        }
-                    )
+    includes, extends, alternatives, rel_warnings, notes = extract_uc_relations(
+        uc_id,
+        preconditions,
+        postconditions,
+        main_flow,
+        sections.get("quality", []),
+        name_index,
+        manual_includes,
+    )
+    warnings.extend(w for w in rel_warnings if w not in warnings)
 
     record = {
         "id": uc_id,

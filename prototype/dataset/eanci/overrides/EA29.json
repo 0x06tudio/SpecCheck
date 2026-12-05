@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino preme il pulsante di modifica pratica (Carta d'identità, Cambio Residenza) se la pratica non è stata inizializzata."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema mostra un form per la modifica della pratica."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino inserisce i dati."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema salva le modifiche apportate."
+    }
+  ]
+}

@@ -1,55 +1,44 @@
 # Override manuali
 
 Questa cartella contiene le correzioni **verificate a mano** dei casi d'uso che il
-parser non riesce a estrarre. Non e' un posto dove "far passare" i test: ogni file
-deve citare il testo sorgente e non inventare passi.
+parser automatico non riesce a estrarre correttamente (ad es. ordine sfasato delle
+colonne nelle tabelle RTF originali o frasi corrotte). Non e' un posto dove
+"far passare" i test: ogni file deve citare il testo sorgente in
+`dataset/eanci/raw/<artifact_id>.txt` e non inventare passi.
 
-## Formato normalizzato
+## Formato
 
 Un file per caso d'uso, nome `<artifact_id>.json` (es. `EA4.json`). Si possono
-sovrascrivere solo i campi elencati in `speccheck/cli.py`:
+sovrascrivere i campi elencati in `speccheck/cli.py`:
 
 - `main_flow`
 - `preconditions`
 - `postconditions`
 - `quality_reqs`
 - `includes`
+- `extends`
 - `alternatives`
 - `actors`
 
-Il campo `notes` riceve automaticamente la voce `override manuale: <file>`.
-I valori devono rispettare la forma usata nei record normalizzati:
-
-- `actors`: oggetto con `primary` e `secondary` (liste di ID attore) e `system`
-  (nome del sistema).
-- `preconditions` e `postconditions`: liste di stringhe.
-- `main_flow`: lista di oggetti `{ "step": intero, "subject": stringa o null,
-  "action": stringa }`.
-- `quality_reqs`: lista di oggetti `{ "id", "subject", "constraint", "checks" }`;
-  `checks` è una lista di verifiche ammesse dallo schema.
-- `includes`: lista di ID caso d'uso, ad esempio `"UC-EA-131"`.
-- `alternatives`: lista di oggetti `{ "id", "step", "condition", "outcome" }`.
-
-Consultare `speccheck/schema/uc.schema.json` per i vincoli completi. Applicare la
-regola dell'**override minimale**: includere solo i campi che il parser ha
-estratto in modo errato o mancante, lasciando invariato tutto il resto. In
-particolare, non copiare nel file campi già corretti.
+Il campo `notes` riceve automaticamente la voce `override manuale: <file>`. Se
+vengono sovrascritti `main_flow`, `preconditions`, `postconditions` o
+`quality_reqs`, `cli.py` ricalcola automaticamente `includes`, `extends` e
+`alternatives` (salvo override espliciti di questi ultimi).
 
 ## Procedura
 
 1. Leggere il testo convertito in `dataset/eanci/raw/<artifact_id>.txt`.
 2. Ricostruire i passi nell'ordine narrativo, mantenendo le parole originali.
 3. Scrivere il JSON con `step`, `subject` e `action`.
-4. Eseguire `normalize --allow-incomplete` e verificare che il caso d'uso sparisca
-   da `manual_review.json`.
-5. Eseguire `validate` su `uc_valid.jsonl`: 0 errori e verificare lo schema.
+4. Eseguire `python -m speccheck.cli all --eanci ..\eANCI` da `prototype/`.
+5. Eseguire `..\.venv-prototype\Scripts\python.exe scripts\check.py` e `pytest`.
 
-## Esempio verificato
+## Stato attuale (33 override verificati)
 
-`dataset/eanci/overrides_examples/EA4.json` corregge `CancellazioneCittadino`
-(EA4): il testo sorgente ha i numeri 1, 3, 2, 4 separati dalle frasi. Il passo 2
-contiene due azioni con soggetti diversi e viene split in 2 e 3. Copiandolo in
-questa cartella, `normalize` passa da 16 a 15 errori.
-
-L'esempio e' una **traccia di lavoro**, non un gold: va rivisto contro il testo
-originale prima del merge.
+- **16 UC con flusso originariamente non monotono o illeggibile:** `EA4`, `EA25`,
+  `EA26`, `EA27`, `EA28`, `EA31`, `EA32`, `EA85`, `EA88`, `EA92`, `EA94`, `EA95`,
+  `EA129`, `EA130`, `EA132`, `EA133`.
+- **16 UC con passi fusi/saltati da tabella RTF (`S03`/`S05` vuoti):** `EA13`,
+  `EA24`, `EA29`, `EA36`, `EA63`, `EA64`, `EA73`, `EA74`, `EA75`, `EA76`, `EA89`,
+  `EA103`, `EA124`, `EA126`, `EA127`, `EA136`.
+- **1 UC con postcondizione corrotta da tabella RTF:** `EA93`.
