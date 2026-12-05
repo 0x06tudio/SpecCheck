@@ -1,7 +1,7 @@
 """Test di regressione del prototipo eANCI.
 
 Eseguire con:
-    $env:EANCI_PATH = "C:\\Users\\Davide\\Desktop\\SpecCheck\\eANCI"
+    $env:EANCI_PATH = "C:\\percorso\\a\\eANCI"
     python -m pytest tests -q
 """
 
@@ -16,7 +16,11 @@ from speccheck.ingest.rtf import to_text
 from speccheck.normalize.extract import build_uc, make_id
 from speccheck.normalize.sections import split_sections
 
-EANCI = Path(os.environ.get("EANCI_PATH", r"C:\Users\Davide\Desktop\SpecCheck\eANCI"))
+EANCI = Path(os.environ.get("EANCI_PATH", "eANCI"))
+pytestmark = pytest.mark.skipif(
+    not (EANCI / "uc").is_dir(),
+    reason="test di integrazione sul dataset eANCI esterno (impostare EANCI_PATH)",
+)
 
 
 @pytest.fixture(scope="module")

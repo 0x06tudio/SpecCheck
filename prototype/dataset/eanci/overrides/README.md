@@ -4,7 +4,7 @@ Questa cartella contiene le correzioni **verificate a mano** dei casi d'uso che 
 parser non riesce a estrarre. Non e' un posto dove "far passare" i test: ogni file
 deve citare il testo sorgente e non inventare passi.
 
-## Formato
+## Formato normalizzato
 
 Un file per caso d'uso, nome `<artifact_id>.json` (es. `EA4.json`). Si possono
 sovrascrivere solo i campi elencati in `speccheck/cli.py`:
@@ -18,6 +18,22 @@ sovrascrivere solo i campi elencati in `speccheck/cli.py`:
 - `actors`
 
 Il campo `notes` riceve automaticamente la voce `override manuale: <file>`.
+I valori devono rispettare la forma usata nei record normalizzati:
+
+- `actors`: oggetto con `primary` e `secondary` (liste di ID attore) e `system`
+  (nome del sistema).
+- `preconditions` e `postconditions`: liste di stringhe.
+- `main_flow`: lista di oggetti `{ "step": intero, "subject": stringa o null,
+  "action": stringa }`.
+- `quality_reqs`: lista di oggetti `{ "id", "subject", "constraint", "checks" }`;
+  `checks` è una lista di verifiche ammesse dallo schema.
+- `includes`: lista di ID caso d'uso, ad esempio `"UC-EA-131"`.
+- `alternatives`: lista di oggetti `{ "id", "step", "condition", "outcome" }`.
+
+Consultare `speccheck/schema/uc.schema.json` per i vincoli completi. Applicare la
+regola dell'**override minimale**: includere solo i campi che il parser ha
+estratto in modo errato o mancante, lasciando invariato tutto il resto. In
+particolare, non copiare nel file campi già corretti.
 
 ## Procedura
 
@@ -26,7 +42,7 @@ Il campo `notes` riceve automaticamente la voce `override manuale: <file>`.
 3. Scrivere il JSON con `step`, `subject` e `action`.
 4. Eseguire `normalize --allow-incomplete` e verificare che il caso d'uso sparisca
    da `manual_review.json`.
-5. Eseguire `validate` su `uc_valid.jsonl`: 0 errori.
+5. Eseguire `validate` su `uc_valid.jsonl`: 0 errori e verificare lo schema.
 
 ## Esempio verificato
 

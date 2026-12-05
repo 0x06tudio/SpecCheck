@@ -76,7 +76,7 @@ def cmd_ingest(args: argparse.Namespace) -> int:
     uc_count = sum(1 for record in records if record["kind"] == "uc")
     cc_count = sum(1 for record in records if record["kind"] == "cc")
     manifest = {
-        "source": str(eanci),
+        "source": "eANCI (dataset esterno)",
         "counts": {"uc": uc_count, "intro": 1, "cc": cc_count, "links": len(links)},
         "artifacts": records,
     }

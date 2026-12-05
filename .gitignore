@@ -1,0 +1,8 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Original eANCI inputs are external and must not be committed
+prototype/dataset/eanci/raw/
