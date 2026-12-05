@@ -36,7 +36,7 @@ def test_committed_dataset_inventory() -> None:
     assert [record["id"] for record in records] == [
         record["id"] for record in valid
     ]
-    assert len(requirements) == 835
+    assert len(requirements) == 876
     requirement_ids = [requirement["id"] for requirement in requirements]
     assert len(requirement_ids) == len(set(requirement_ids))
     assert len(links) == 567
@@ -84,5 +84,32 @@ def test_dataset_metadata_is_portable_and_reviewed() -> None:
     assert not Path(source).is_absolute()
     assert not PureWindowsPath(source).is_absolute()
     assert read_json("manual_review.json") == []
-    assert len(list((DATA / "overrides").glob("*.json"))) == 16
+    assert len(list((DATA / "overrides").glob("*.json"))) == 33
     assert manifest["counts"]["uc"] == 139
+
+def test_persisted_dataset_is_l2_and_complete() -> None:
+    import json
+
+    root = Path(__file__).resolve().parents[1]
+    data = root / "dataset" / "eanci"
+    rows = [
+        json.loads(line)
+        for line in (data / "uc_valid.jsonl").read_text(encoding="utf-8-sig").splitlines()
+        if line.strip()
+    ]
+    assert len(rows) == 139
+    for row in rows:
+        assert row["formality"] == "L2"
+        assert row["diagram"] is not None
+        assert row["diagram"]["format"] == "mermaid"
+        assert (root / row["diagram"]["path"]).exists()
+        assert (root / "docs" / "uc_markdown" / f"{row['id']}.md").exists()
+        steps = [s["step"] for s in row["main_flow"]]
+        assert steps == list(range(1, len(steps) + 1)), row["artifact_id"]
+
+    truth = json.loads(
+        (data / "benchmark" / "dev_anomalies_truth.json").read_text(encoding="utf-8")
+    )
+    assert len(truth["use_cases"]) == 12
+    statuses = {item["expected_anomalous_status"] for item in truth["use_cases"]}
+    assert statuses == {"COVERED", "PARTIAL", "CONTRADICTION", "MISSING"}

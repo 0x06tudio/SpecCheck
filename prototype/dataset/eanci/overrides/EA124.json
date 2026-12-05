@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino clicca sul pulsante per accedere sezione dedicata alla modulistica."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il Sistema redirige il Cittadino verso la sezione richiesta e mostra i vari moduli disponibili per il download."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino seleziona il modulo desiderato."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il Sistema avvia il download."
+    }
+  ]
+}

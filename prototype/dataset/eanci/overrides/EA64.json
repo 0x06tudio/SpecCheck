@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino richiede la visualizzazione dell'elenco delle notizie di informagiovani."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema permette di visualizzare l'elenco delle informazioni riguardanti: • gazzetta ufficiale speciale lavoro; • informazioni bandi concorso locali, • viaggi studio."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino sceglie l'informazione desiderata."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema restituisce le informazioni riguardanti la notizia specificando: • data di pubblicazione del bando; • data di scadenza del bando; • descrizione"
+    }
+  ]
+}

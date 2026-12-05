@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino richiede la visualizzazione dell'elenco degli eventi."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema permette di visualizzare l'elenco degli eventi."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino sceglie l'evento."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema restituisce le informazioni riguardanti l'evento prescelto visualizzandone dati come: il luogo; la data e l'ora dell'evento; sito che gestisce l'evento (Pro-loco)."
+    }
+  ]
+}

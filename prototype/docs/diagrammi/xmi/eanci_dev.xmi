@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1">
+  <uml:Model xmi:type="uml:Model" xmi:id="model_eANCI_dev" name="eANCI_dev">
+    <packagedElement xmi:type="uml:Actor" xmi:id="ACT_AMMINISTRATORE" name="ACT-AMMINISTRATORE"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="ACT_CITTADINO" name="ACT-CITTADINO"/>
+    <packagedElement xmi:type="uml:Actor" xmi:id="ACT_IMPIEGATO" name="ACT-IMPIEGATO"/>
+    <packagedElement xmi:type="uml:Component" xmi:id="sys_eANCI_dev" name="eANCI_dev">
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_003" name="UC-EA-003 AutenticazioneImpiegato">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_003_01" addition="UC_EA_138"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_003_02" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_006" name="UC-EA-006 InserimentoCittadino">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_006_01" addition="UC_EA_138"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_006_02" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_012" name="UC-EA-012 ModificaEMailAmministratore">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_012_01" addition="UC_EA_138"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_012_02" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_018" name="UC-EA-018 ModificaPasswordImpiegato">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_018_01" addition="UC_EA_138"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_018_02" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_019" name="UC-EA-019 RecuperaPasswordCittadino">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_019_01" addition="UC_EA_138"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_019_02" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_028" name="UC-EA-028 CancellaPratica">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_028_01" addition="UC_EA_139"/>
+        <extend xmi:type="uml:Extend" xmi:id="EXT_UC_EA_028_01" extendedCase="UC_EA_041"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_029" name="UC-EA-029 ModificaPratica">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_029_01" addition="UC_EA_139"/>
+        <extend xmi:type="uml:Extend" xmi:id="EXT_UC_EA_029_01" extendedCase="UC_EA_041"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_032" name="UC-EA-032 RichiestaCartaDiIdentitàRifiutata">
+        <extend xmi:type="uml:Extend" xmi:id="EXT_UC_EA_032_01" extendedCase="UC_EA_030"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_034" name="UC-EA-034 RichiestaCertificatiTerzi">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_034_01" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_037" name="UC-EA-037 RinnovoCardaD'identita">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_037_01" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_038" name="UC-EA-038 SmarrimentoCartaD'identita">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_038_01" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_041" name="UC-EA-041 VisualizzazionePratica">
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_041_01" addition="UC_EA_028"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_041_02" addition="UC_EA_029"/>
+        <include xmi:type="uml:Include" xmi:id="INC_UC_EA_041_03" addition="UC_EA_139"/>
+      </ownedUseCase>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_030" name="UC-EA-030 RichiestaCartaDiIdentita"/>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_138" name="UC-EA-138 DatiErrati"/>
+      <ownedUseCase xmi:type="uml:UseCase" xmi:id="UC_EA_139" name="UC-EA-139 ServizioNonDisponibile"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0001" memberEnd="ASSOC_0001_a ASSOC_0001_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0001_a" type="ACT_IMPIEGATO" association="ASSOC_0001"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0001_u" type="UC_EA_003" association="ASSOC_0001"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0002" memberEnd="ASSOC_0002_a ASSOC_0002_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0002_a" type="ACT_IMPIEGATO" association="ASSOC_0002"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0002_u" type="UC_EA_006" association="ASSOC_0002"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0003" memberEnd="ASSOC_0003_a ASSOC_0003_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0003_a" type="ACT_AMMINISTRATORE" association="ASSOC_0003"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0003_u" type="UC_EA_012" association="ASSOC_0003"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0004" memberEnd="ASSOC_0004_a ASSOC_0004_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0004_a" type="ACT_IMPIEGATO" association="ASSOC_0004"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0004_u" type="UC_EA_018" association="ASSOC_0004"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0005" memberEnd="ASSOC_0005_a ASSOC_0005_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0005_a" type="ACT_CITTADINO" association="ASSOC_0005"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0005_u" type="UC_EA_019" association="ASSOC_0005"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0006" memberEnd="ASSOC_0006_a ASSOC_0006_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0006_a" type="ACT_CITTADINO" association="ASSOC_0006"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0006_u" type="UC_EA_028" association="ASSOC_0006"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0007" memberEnd="ASSOC_0007_a ASSOC_0007_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0007_a" type="ACT_CITTADINO" association="ASSOC_0007"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0007_u" type="UC_EA_029" association="ASSOC_0007"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0008" memberEnd="ASSOC_0008_a ASSOC_0008_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0008_a" type="ACT_IMPIEGATO" association="ASSOC_0008"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0008_u" type="UC_EA_032" association="ASSOC_0008"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0009" memberEnd="ASSOC_0009_a ASSOC_0009_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0009_a" type="ACT_CITTADINO" association="ASSOC_0009"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0009_u" type="UC_EA_032" association="ASSOC_0009"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0010" memberEnd="ASSOC_0010_a ASSOC_0010_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0010_a" type="ACT_CITTADINO" association="ASSOC_0010"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0010_u" type="UC_EA_034" association="ASSOC_0010"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0011" memberEnd="ASSOC_0011_a ASSOC_0011_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0011_a" type="ACT_CITTADINO" association="ASSOC_0011"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0011_u" type="UC_EA_037" association="ASSOC_0011"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0012" memberEnd="ASSOC_0012_a ASSOC_0012_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0012_a" type="ACT_IMPIEGATO" association="ASSOC_0012"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0012_u" type="UC_EA_037" association="ASSOC_0012"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0013" memberEnd="ASSOC_0013_a ASSOC_0013_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0013_a" type="ACT_CITTADINO" association="ASSOC_0013"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0013_u" type="UC_EA_038" association="ASSOC_0013"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0014" memberEnd="ASSOC_0014_a ASSOC_0014_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0014_a" type="ACT_IMPIEGATO" association="ASSOC_0014"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0014_u" type="UC_EA_038" association="ASSOC_0014"/>
+    </packagedElement>
+    <packagedElement xmi:type="uml:Association" xmi:id="ASSOC_0015" memberEnd="ASSOC_0015_a ASSOC_0015_u">
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0015_a" type="ACT_CITTADINO" association="ASSOC_0015"/>
+      <ownedEnd xmi:type="uml:Property" xmi:id="ASSOC_0015_u" type="UC_EA_041" association="ASSOC_0015"/>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>

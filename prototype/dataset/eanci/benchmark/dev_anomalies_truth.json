@@ -1,0 +1,157 @@
+{
+  "benchmark_id": "eanci-dev-uc-req-anomalies-v1",
+  "split": "dev",
+  "seed": 42,
+  "clean_spec": "dataset/eanci/benchmark/dev_requirements_clean.md",
+  "anomalous_spec": "dataset/eanci/benchmark/dev_requirements_anomalies.md",
+  "use_cases": [
+    {
+      "uc_id": "UC-EA-003",
+      "artifact_id": "EA3",
+      "name": "AutenticazioneImpiegato",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-01", "RNF-DEV-01"],
+      "matched_reqs_anomalous": ["RF-ANOM-01", "RNF-ANOM-01"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-006",
+      "artifact_id": "EA6",
+      "name": "InserimentoCittadino",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_clean": ["RF-DEV-05", "RNF-DEV-03"],
+      "matched_reqs_anomalous": ["RF-ANOM-05"],
+      "injected_defects": [
+        "Omessa verifica di unicita'/duplicato del cittadino con attivazione di DatiErrati (S04 / postcondizione).",
+        "Omesso vincolo QR-07 su ID Nucleo Familiare (esistenza nel sistema, solo numerico, > 0)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-012",
+      "artifact_id": "EA12",
+      "name": "ModificaEMailAmministratore",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-02"],
+      "matched_reqs_anomalous": ["RF-ANOM-02"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-018",
+      "artifact_id": "EA18",
+      "name": "ModificaPasswordImpiegato",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-03"],
+      "matched_reqs_anomalous": ["RF-ANOM-03"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-019",
+      "artifact_id": "EA19",
+      "name": "RecuperaPasswordCittadino",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_clean": ["RF-DEV-04", "RNF-DEV-02"],
+      "matched_reqs_anomalous": ["RF-ANOM-04"],
+      "injected_defects": [
+        "Omessa richiesta e validazione del codice Carta d'Identita' (S02 e QR-02: formato XXnnnnnnn, 9 caratteri)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-028",
+      "artifact_id": "EA28",
+      "name": "CancellaPratica",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_clean": ["RF-DEV-08"],
+      "matched_reqs_anomalous": ["RF-ANOM-07"],
+      "injected_defects": [
+        "Omessa richiesta di conferma esplicita al cittadino (S02-S03).",
+        "Rimossa la guardia che la pratica non sia gia' stata inizializzata (S01)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-029",
+      "artifact_id": "EA29",
+      "name": "ModificaPratica",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-07"],
+      "matched_reqs_anomalous": ["RF-ANOM-06"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-032",
+      "artifact_id": "EA32",
+      "name": "RichiestaCartaDiIdentitàRifiutata",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_clean": ["RF-DEV-09"],
+      "matched_reqs_anomalous": ["RF-ANOM-08"],
+      "injected_defects": [
+        "Inversione attore autorizzato: attribuisce al Cittadino anziche' all'Impiegato il rifiuto della richiesta.",
+        "Negazione esplicita di S04/postcondizione: sopprime l'invio della notifica e-mail al cittadino."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-034",
+      "artifact_id": "EA34",
+      "name": "RichiestaCertificatiTerzi",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-12", "RNF-DEV-04"],
+      "matched_reqs_anomalous": ["RF-ANOM-11"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-037",
+      "artifact_id": "EA37",
+      "name": "RinnovoCardaD'identita",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_clean": ["RF-DEV-10"],
+      "matched_reqs_anomalous": ["RF-ANOM-09"],
+      "injected_defects": [
+        "Contraddizione diretta di S03: vieta/esclude la presentazione allo sportello dichiarando procedura interamente online.",
+        "Contraddizione di S02/attore secondario: esclude l'invio della richiesta all'Impiegato."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-038",
+      "artifact_id": "EA38",
+      "name": "SmarrimentoCartaD'identita",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_clean": ["RF-DEV-11"],
+      "matched_reqs_anomalous": ["RF-ANOM-10"],
+      "injected_defects": []
+    },
+    {
+      "uc_id": "UC-EA-041",
+      "artifact_id": "EA41",
+      "name": "VisualizzazionePratica",
+      "expected_clean_status": "COVERED",
+      "expected_anomalous_status": "MISSING",
+      "matched_reqs_clean": ["RF-DEV-06"],
+      "matched_reqs_anomalous": [],
+      "injected_defects": [
+        "Caso d'uso orfano: rimosso integralmente dalla specifica dei requisiti."
+      ]
+    }
+  ],
+  "untraced_requirements_anomalous": [
+    {
+      "req_id": "RF-GP-01",
+      "status": "GOLD_PLATING",
+      "reason": "Esportazione report statistico PDF firmato PAdES non derivata da alcun caso d'uso eANCI."
+    },
+    {
+      "req_id": "RNF-GP-02",
+      "status": "GOLD_PLATING",
+      "reason": "Autenticazione SPID/CIE non prevista nei casi d'uso di eANCI."
+    }
+  ]
+}

@@ -15,7 +15,7 @@ if hasattr(sys.stdout, "reconfigure"):
 from .dataset.links import parse_answer_csv, parse_links, split_linked
 from .ingest.rtf import assert_clean, to_text
 from .normalize.derive import derive
-from .normalize.extract import build_uc, make_id
+from .normalize.extract import build_uc, extract_uc_relations, make_id
 from .normalize.sections import split_sections
 
 
@@ -75,9 +75,21 @@ def cmd_ingest(args: argparse.Namespace) -> int:
 
     uc_count = sum(1 for record in records if record["kind"] == "uc")
     cc_count = sum(1 for record in records if record["kind"] == "cc")
+    linked_uc_count = len({source for source, _ in links})
     manifest = {
         "source": "eANCI (dataset esterno)",
         "counts": {"uc": uc_count, "intro": 1, "cc": cc_count, "links": len(links)},
+        "gold_links_coverage": {
+            "linked_uc": linked_uc_count,
+            "unlinked_uc": uc_count - linked_uc_count,
+            "total_uc": uc_count,
+            "classes": cc_count,
+            "links": len(links),
+        },
+        "known_duplicates": [
+            {"name": "RegistrazioneCittadino", "artifacts": ["EA22", "EA23"]},
+            {"name": "Modulistica", "artifacts": ["EA124", "EA136"]},
+        ],
         "artifacts": records,
     }
     (out / "manifest.json").write_text(
@@ -138,11 +150,42 @@ def cmd_normalize(args: argparse.Namespace) -> int:
                 "postconditions",
                 "quality_reqs",
                 "includes",
+                "extends",
                 "alternatives",
                 "actors",
             ):
                 if key in override:
                     record[key] = override[key]
+
+            recompute_relations = any(
+                key in override
+                for key in ("main_flow", "preconditions", "postconditions", "quality_reqs")
+            )
+            if recompute_relations:
+                sections = split_sections(text)
+                inc, ext, alts, rel_warnings, rel_notes = extract_uc_relations(
+                    record["id"],
+                    record["preconditions"],
+                    record["postconditions"],
+                    record["main_flow"],
+                    sections.get("quality", []),
+                    name_index,
+                    manual_includes,
+                )
+                if "includes" not in override:
+                    record["includes"] = inc
+                if "extends" not in override:
+                    record["extends"] = ext
+                if "alternatives" not in override:
+                    record["alternatives"] = alts
+                record["notes"] = rel_notes
+                warnings = [
+                    w
+                    for w in warnings
+                    if not w.startswith(("S", "numerazione", "relazione "))
+                ]
+                warnings.extend(w for w in rel_warnings if w not in warnings)
+
             record["notes"].append(f"override manuale: {override_path.name}")
             errors = [error for error in errors if error != "flusso principale vuoto"]
             warnings = [w for w in warnings if not w.startswith("numerazione")]
@@ -313,17 +356,89 @@ def cmd_bench(args: argparse.Namespace) -> int:
     return 0
 
 
+def _diagram_rel_path(out_dir: Path, uc_id: str) -> str:
+    file_path = out_dir / f"{uc_id}.mmd"
+    try:
+        return file_path.resolve().relative_to(Path.cwd().resolve()).as_posix()
+    except ValueError:
+        return file_path.as_posix()
+
+
 def cmd_diagram(args: argparse.Namespace) -> int:
     from .report.mermaid import to_mermaid
+
+    input_path = Path(args.input)
+    records = read_jsonl(input_path)
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    diagram_meta: dict[str, dict] = {}
+    for record in records:
+        (out / f"{record['id']}.mmd").write_text(
+            to_mermaid(record), encoding="utf-8"
+        )
+        meta = {
+            "format": "mermaid",
+            "origin": "generated",
+            "path": _diagram_rel_path(out, record["id"]),
+        }
+        record["diagram"] = meta
+        record["formality"] = "L2"
+        diagram_meta[record["id"]] = meta
+
+    write_jsonl(input_path, records)
+    if args.also_update:
+        extra_path = Path(args.also_update)
+        if extra_path.exists() and extra_path.resolve() != input_path.resolve():
+            extra_records = read_jsonl(extra_path)
+            for record in extra_records:
+                if record["id"] in diagram_meta:
+                    record["diagram"] = diagram_meta[record["id"]]
+                    record["formality"] = "L2"
+            write_jsonl(extra_path, extra_records)
+
+    print(f"diagram: {len(records)} diagrammi in {out} (record aggiornati a L2)")
+    return 0
+
+
+def cmd_export_md(args: argparse.Namespace) -> int:
+    from .report.markdown import build_index, to_markdown
 
     records = read_jsonl(Path(args.input))
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for record in records:
-        (out / f"{record['id']}.mmd").write_text(
-            to_mermaid(record), encoding="utf-8"
+        (out / f"{record['id']}.md").write_text(
+            to_markdown(record), encoding="utf-8"
         )
-    print(f"diagram: {len(records)} diagrammi in {out}")
+    (out / "README.md").write_text(build_index(records), encoding="utf-8")
+    print(f"export-md: {len(records)} schede Markdown + README.md in {out}")
+    return 0
+
+
+def cmd_export_xmi(args: argparse.Namespace) -> int:
+    from .report.xmi import to_xmi
+
+    records = read_jsonl(Path(args.input))
+    by_id = {record["id"]: record for record in records}
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    (out / "eanci_all.xmi").write_text(
+        to_xmi(records, by_id, model_name="eANCI"), encoding="utf-8"
+    )
+    count_msg = f"export-xmi: eanci_all.xmi ({len(records)} UC)"
+
+    split_path = Path(args.split) if args.split else None
+    if split_path and split_path.exists():
+        split = json.loads(split_path.read_text(encoding="utf-8-sig"))
+        dev_set = set(split.get("dev", []))
+        dev_records = [r for r in records if r["artifact_id"] in dev_set]
+        (out / "eanci_dev.xmi").write_text(
+            to_xmi(dev_records, by_id, model_name="eANCI_dev"), encoding="utf-8"
+        )
+        count_msg += f" + eanci_dev.xmi ({len(dev_records)} UC)"
+
+    print(count_msg + f" in {out}")
     return 0
 
 
@@ -340,6 +455,16 @@ def cmd_all(args: argparse.Namespace) -> int:
     steps = [
         ("ingest", lambda: cmd_ingest(base)),
         ("normalize", lambda: cmd_normalize(base)),
+        (
+            "diagram",
+            lambda: cmd_diagram(
+                argparse.Namespace(
+                    input=str(out / "uc_valid.jsonl"),
+                    also_update=str(out / "uc.jsonl"),
+                    out=args.diagrams,
+                )
+            ),
+        ),
         (
             "validate",
             lambda: cmd_validate(
@@ -362,11 +487,21 @@ def cmd_all(args: argparse.Namespace) -> int:
         ),
         ("links", lambda: cmd_links(base)),
         (
-            "diagram",
-            lambda: cmd_diagram(
+            "export-md",
+            lambda: cmd_export_md(
                 argparse.Namespace(
                     input=str(out / "uc_valid.jsonl"),
-                    out=args.diagrams,
+                    out=args.markdown,
+                )
+            ),
+        ),
+        (
+            "export-xmi",
+            lambda: cmd_export_xmi(
+                argparse.Namespace(
+                    input=str(out / "uc_valid.jsonl"),
+                    split=str(out / "split.json"),
+                    out=args.xmi,
                 )
             ),
         ),
@@ -433,14 +568,28 @@ def build_parser() -> argparse.ArgumentParser:
 
     diagram = sub.add_parser("diagram")
     diagram.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    diagram.add_argument("--also-update", default="dataset/eanci/uc.jsonl")
     diagram.add_argument("--out", default="docs/diagrammi/generated")
     diagram.set_defaults(func=cmd_diagram)
+
+    export_md = sub.add_parser("export-md")
+    export_md.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    export_md.add_argument("--out", default="docs/uc_markdown")
+    export_md.set_defaults(func=cmd_export_md)
+
+    export_xmi = sub.add_parser("export-xmi")
+    export_xmi.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    export_xmi.add_argument("--split", default="dataset/eanci/split.json")
+    export_xmi.add_argument("--out", default="docs/diagrammi/xmi")
+    export_xmi.set_defaults(func=cmd_export_xmi)
 
     all_parser = common("all", cmd_all)
     all_parser.add_argument("--strict", action="store_true")
     all_parser.add_argument("--allow-incomplete", action="store_true")
     all_parser.add_argument("--schema", default="speccheck/schema/uc.schema.json")
     all_parser.add_argument("--diagrams", default="docs/diagrammi/generated")
+    all_parser.add_argument("--markdown", default="docs/uc_markdown")
+    all_parser.add_argument("--xmi", default="docs/diagrammi/xmi")
     all_parser.add_argument("--bench", default="bench/baseline.json")
     all_parser.add_argument("--k", type=int, default=5)
     all_parser.add_argument("--dev", type=int, default=12)
