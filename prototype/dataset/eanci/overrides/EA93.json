@@ -1,0 +1,6 @@
+{
+  "postconditions": [
+    "La sottomissione è andata a buon fine",
+    "L'impiegato non può completare l'aggiornamento e pertanto viene richiamato il caso d'uso ServizioNonDisponibile."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino clicca sul pulsante per accedere alla funzionalità di gestione online delle multe."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il Sistema redirige il cittadino verso la sezione desiderata."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino clicca sul pulsante per la ricerca dei verbali (solo a suo carico)."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il Sistema effettua una ricerca delle multe a carico del cittadino (pagate e non) presenti nel database e le mostra in una lista nella quale è possibile navigare per mostrare tutte le informazioni disponibili per una determinata multa."
+    }
+  ]
+}

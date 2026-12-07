@@ -1,0 +1,34 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino clicca sul pulsante per accedere all'area Pagamento Online delle tasse o delle multe."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il Sistema visualizza la lista delle tasse/ multe che possono essere pagate online."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino seleziona la tassa/multa di interesse"
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il Sistema redirige il Cittadino verso la sezione necessaria, mostrando il form al cittadino."
+    },
+    {
+      "step": 5,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino avvia la transazione."
+    },
+    {
+      "step": 6,
+      "subject": "SISTEMA",
+      "action": "Il Sistema non consente la transazione poiché si sono verificati problemi con il metodo di pagamento selezionato."
+    }
+  ]
+}

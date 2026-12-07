@@ -2,5 +2,13 @@ flowchart LR
   ACT_IMPIEGATO([ACT-IMPIEGATO])
   subgraph SYS["eANCI"]
     UC_EA_104(UC-EA-104<br/>GestioneModifiche)
+    UC_EA_095(UC-EA-095)
+    UC_EA_093(UC-EA-093)
+    UC_EA_094(UC-EA-094)
+    UC_EA_139(UC-EA-139)
   end
   ACT_IMPIEGATO --> UC_EA_104
+  UC_EA_104 -.->|include| UC_EA_095
+  UC_EA_104 -.->|include| UC_EA_093
+  UC_EA_104 -.->|include| UC_EA_094
+  UC_EA_104 -.->|extend| UC_EA_139

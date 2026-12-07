@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino richiede la visualizzazione dell'elenco dei musei."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema permette di visualizzare l'elenco dei musei."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino sceglie il museo."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema restituisce le informazioni riguardanti il museo prescelto visualizzandone dati come: la localizzazione; le date e gli orari d'apertura; il link al sito del museo."
+    }
+  ]
+}

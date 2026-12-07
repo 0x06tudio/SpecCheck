@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino richiede la visualizzazione dell'elenco dei consultori."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema permette di visualizzare l'elenco dei consultori."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino sceglie il consultorio."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema restituisce le informazioni riguardanti il consultorio prescelto visualizzandone dati come: • la localizzazione; • le date e gli orari d'apertura. • l'eventuale lista dei colloqui prenotati (invocando il caso d'uso VisualizzazionePrenotazioneConsultorio)."
+    }
+  ]
+}

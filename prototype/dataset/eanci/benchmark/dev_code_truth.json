@@ -1,0 +1,1537 @@
+{
+  "dataset": "eANCI",
+  "split": "dev",
+  "seed": 42,
+  "note": "Solo 39 UC su 139 possiedono gold link in answer_req_code.xml (12 dev, 27 test). I restanti 100 UC non hanno annotazione nel dataset originale COEST.",
+  "total_classes": 55,
+  "classes": [
+    {
+      "class_id": "EA140",
+      "path": "cc/EA140.txt",
+      "package": "Manager",
+      "name": "AccessManager",
+      "fqn": "Manager.AccessManager"
+    },
+    {
+      "class_id": "EA141",
+      "path": "cc/EA141.txt",
+      "package": "Bean",
+      "name": "Accesso",
+      "fqn": "Bean.Accesso"
+    },
+    {
+      "class_id": "EA142",
+      "path": "cc/EA142.txt",
+      "package": "Manager",
+      "name": "AdminManager",
+      "fqn": "Manager.AdminManager"
+    },
+    {
+      "class_id": "EA143",
+      "path": "cc/EA143.txt",
+      "package": "Bean",
+      "name": "Amministratore",
+      "fqn": "Bean.Amministratore"
+    },
+    {
+      "class_id": "EA144",
+      "path": "cc/EA144.txt",
+      "package": "Bean",
+      "name": "CartaIdentita",
+      "fqn": "Bean.CartaIdentita"
+    },
+    {
+      "class_id": "EA145",
+      "path": "cc/EA145.txt",
+      "package": "Manager",
+      "name": "CIManager",
+      "fqn": "Manager.CIManager"
+    },
+    {
+      "class_id": "EA146",
+      "path": "cc/EA146.txt",
+      "package": "Bean",
+      "name": "Cittadino",
+      "fqn": "Bean.Cittadino"
+    },
+    {
+      "class_id": "EA147",
+      "path": "cc/EA147.txt",
+      "package": "Manager",
+      "name": "CittadinoManager",
+      "fqn": "Manager.CittadinoManager"
+    },
+    {
+      "class_id": "EA148",
+      "path": "cc/EA148.txt",
+      "package": "Bean",
+      "name": "Comune",
+      "fqn": "Bean.Comune"
+    },
+    {
+      "class_id": "EA149",
+      "path": "cc/EA149.txt",
+      "package": "Servlet",
+      "name": "ControllerFiles",
+      "fqn": "Servlet.ControllerFiles"
+    },
+    {
+      "class_id": "EA150",
+      "path": "cc/EA150.txt",
+      "package": "DB",
+      "name": "DbAccesso",
+      "fqn": "DB.DbAccesso"
+    },
+    {
+      "class_id": "EA151",
+      "path": "cc/EA151.txt",
+      "package": "DB",
+      "name": "DbAmministratore",
+      "fqn": "DB.DbAmministratore"
+    },
+    {
+      "class_id": "EA152",
+      "path": "cc/EA152.txt",
+      "package": "DB",
+      "name": "DbCambioResidenza",
+      "fqn": "DB.DbCambioResidenza"
+    },
+    {
+      "class_id": "EA153",
+      "path": "cc/EA153.txt",
+      "package": "DB",
+      "name": "DbCartaIdentita",
+      "fqn": "DB.DbCartaIdentita"
+    },
+    {
+      "class_id": "EA154",
+      "path": "cc/EA154.txt",
+      "package": "DB",
+      "name": "DbCittadino",
+      "fqn": "DB.DbCittadino"
+    },
+    {
+      "class_id": "EA155",
+      "path": "cc/EA155.txt",
+      "package": "DB",
+      "name": "DbComune",
+      "fqn": "DB.DbComune"
+    },
+    {
+      "class_id": "EA156",
+      "path": "cc/EA156.txt",
+      "package": "DB",
+      "name": "DbConnection",
+      "fqn": "DB.DbConnection"
+    },
+    {
+      "class_id": "EA157",
+      "path": "cc/EA157.txt",
+      "package": "DB",
+      "name": "DbException",
+      "fqn": "DB.DbException"
+    },
+    {
+      "class_id": "EA158",
+      "path": "cc/EA158.txt",
+      "package": "DB",
+      "name": "DbImpiegato",
+      "fqn": "DB.DbImpiegato"
+    },
+    {
+      "class_id": "EA159",
+      "path": "cc/EA159.txt",
+      "package": "DB",
+      "name": "DbNucleoFamiliare",
+      "fqn": "DB.DbNucleoFamiliare"
+    },
+    {
+      "class_id": "EA160",
+      "path": "cc/EA160.txt",
+      "package": "DB",
+      "name": "DbRichiesta",
+      "fqn": "DB.DbRichiesta"
+    },
+    {
+      "class_id": "EA161",
+      "path": "cc/EA161.txt",
+      "package": "Bean",
+      "name": "Impiegato",
+      "fqn": "Bean.Impiegato"
+    },
+    {
+      "class_id": "EA162",
+      "path": "cc/EA162.txt",
+      "package": "Manager",
+      "name": "ImpiegatoManager",
+      "fqn": "Manager.ImpiegatoManager"
+    },
+    {
+      "class_id": "EA163",
+      "path": "cc/EA163.txt",
+      "package": "Bean",
+      "name": "NucleoFamiliare",
+      "fqn": "Bean.NucleoFamiliare"
+    },
+    {
+      "class_id": "EA164",
+      "path": "cc/EA164.txt",
+      "package": "Manager",
+      "name": "NucleoFamiliareManager",
+      "fqn": "Manager.NucleoFamiliareManager"
+    },
+    {
+      "class_id": "EA165",
+      "path": "cc/EA165.txt",
+      "package": "Bean",
+      "name": "Richiesta",
+      "fqn": "Bean.Richiesta"
+    },
+    {
+      "class_id": "EA166",
+      "path": "cc/EA166.txt",
+      "package": "Servlet",
+      "name": "ServletAnnulla",
+      "fqn": "Servlet.ServletAnnulla"
+    },
+    {
+      "class_id": "EA167",
+      "path": "cc/EA167.txt",
+      "package": "Servlet",
+      "name": "ServletCaricaPratica",
+      "fqn": "Servlet.ServletCaricaPratica"
+    },
+    {
+      "class_id": "EA168",
+      "path": "cc/EA168.txt",
+      "package": "Servlet",
+      "name": "ServletCreaPdfCambioAbitazione",
+      "fqn": "Servlet.ServletCreaPdfCambioAbitazione"
+    },
+    {
+      "class_id": "EA169",
+      "path": "cc/EA169.txt",
+      "package": "Servlet",
+      "name": "ServletCreaPdfCertificati",
+      "fqn": "Servlet.ServletCreaPdfCertificati"
+    },
+    {
+      "class_id": "EA170",
+      "path": "cc/EA170.txt",
+      "package": "Servlet",
+      "name": "ServletCreaPdfCittadino",
+      "fqn": "Servlet.ServletCreaPdfCittadino"
+    },
+    {
+      "class_id": "EA171",
+      "path": "cc/EA171.txt",
+      "package": "Servlet",
+      "name": "ServletEliminaAmministratore",
+      "fqn": "Servlet.ServletEliminaAmministratore"
+    },
+    {
+      "class_id": "EA172",
+      "path": "cc/EA172.txt",
+      "package": "Servlet",
+      "name": "ServletEliminaCittadino",
+      "fqn": "Servlet.ServletEliminaCittadino"
+    },
+    {
+      "class_id": "EA173",
+      "path": "cc/EA173.txt",
+      "package": "Servlet",
+      "name": "ServletEliminaImpiegato",
+      "fqn": "Servlet.ServletEliminaImpiegato"
+    },
+    {
+      "class_id": "EA174",
+      "path": "cc/EA174.txt",
+      "package": "Servlet",
+      "name": "ServletInserisciAmministratore",
+      "fqn": "Servlet.ServletInserisciAmministratore"
+    },
+    {
+      "class_id": "EA175",
+      "path": "cc/EA175.txt",
+      "package": "Servlet",
+      "name": "ServletInserisciCittadino",
+      "fqn": "Servlet.ServletInserisciCittadino"
+    },
+    {
+      "class_id": "EA176",
+      "path": "cc/EA176.txt",
+      "package": "Servlet",
+      "name": "ServletInserisciImpiegato",
+      "fqn": "Servlet.ServletInserisciImpiegato"
+    },
+    {
+      "class_id": "EA177",
+      "path": "cc/EA177.txt",
+      "package": "Servlet",
+      "name": "ServletLogin",
+      "fqn": "Servlet.ServletLogin"
+    },
+    {
+      "class_id": "EA178",
+      "path": "cc/EA178.txt",
+      "package": "Servlet",
+      "name": "ServletLogout",
+      "fqn": "Servlet.ServletLogout"
+    },
+    {
+      "class_id": "EA179",
+      "path": "cc/EA179.txt",
+      "package": "Servlet",
+      "name": "ServletModificaAccesso",
+      "fqn": "Servlet.ServletModificaAccesso"
+    },
+    {
+      "class_id": "EA180",
+      "path": "cc/EA180.txt",
+      "package": "Servlet",
+      "name": "ServletModificaAmministratore",
+      "fqn": "Servlet.ServletModificaAmministratore"
+    },
+    {
+      "class_id": "EA181",
+      "path": "cc/EA181.txt",
+      "package": "Servlet",
+      "name": "ServletModificaCittadino",
+      "fqn": "Servlet.ServletModificaCittadino"
+    },
+    {
+      "class_id": "EA182",
+      "path": "cc/EA182.txt",
+      "package": "Servlet",
+      "name": "ServletModificaImpiegato",
+      "fqn": "Servlet.ServletModificaImpiegato"
+    },
+    {
+      "class_id": "EA183",
+      "path": "cc/EA183.txt",
+      "package": "Servlet",
+      "name": "ServletModificaResidenza",
+      "fqn": "Servlet.ServletModificaResidenza"
+    },
+    {
+      "class_id": "EA184",
+      "path": "cc/EA184.txt",
+      "package": "Servlet",
+      "name": "ServletMostraAccesso",
+      "fqn": "Servlet.ServletMostraAccesso"
+    },
+    {
+      "class_id": "EA185",
+      "path": "cc/EA185.txt",
+      "package": "Servlet",
+      "name": "ServletMostraAccessoA",
+      "fqn": "Servlet.ServletMostraAccessoA"
+    },
+    {
+      "class_id": "EA186",
+      "path": "cc/EA186.txt",
+      "package": "Servlet",
+      "name": "ServletRecuperoPassword",
+      "fqn": "Servlet.ServletRecuperoPassword"
+    },
+    {
+      "class_id": "EA187",
+      "path": "cc/EA187.txt",
+      "package": "Servlet",
+      "name": "ServletRegistraCittadino",
+      "fqn": "Servlet.ServletRegistraCittadino"
+    },
+    {
+      "class_id": "EA188",
+      "path": "cc/EA188.txt",
+      "package": "Servlet",
+      "name": "ServletRicercaAmministratore",
+      "fqn": "Servlet.ServletRicercaAmministratore"
+    },
+    {
+      "class_id": "EA189",
+      "path": "cc/EA189.txt",
+      "package": "Servlet",
+      "name": "ServletRicercaCittadino",
+      "fqn": "Servlet.ServletRicercaCittadino"
+    },
+    {
+      "class_id": "EA190",
+      "path": "cc/EA190.txt",
+      "package": "Servlet",
+      "name": "ServletRicercaImpiegato",
+      "fqn": "Servlet.ServletRicercaImpiegato"
+    },
+    {
+      "class_id": "EA191",
+      "path": "cc/EA191.txt",
+      "package": "Servlet",
+      "name": "ServletRicercaPratica",
+      "fqn": "Servlet.ServletRicercaPratica"
+    },
+    {
+      "class_id": "EA192",
+      "path": "cc/EA192.txt",
+      "package": "Servlet",
+      "name": "ServletRisposta",
+      "fqn": "Servlet.ServletRisposta"
+    },
+    {
+      "class_id": "EA193",
+      "path": "cc/EA193.txt",
+      "package": "Servlet",
+      "name": "ServletStatoDiFamiglia",
+      "fqn": "Servlet.ServletStatoDiFamiglia"
+    },
+    {
+      "class_id": "EA194",
+      "path": "cc/EA194.txt",
+      "package": "Servlet",
+      "name": "ServletVisualizzaPratiche",
+      "fqn": "Servlet.ServletVisualizzaPratiche"
+    }
+  ],
+  "dev_use_cases": [
+    {
+      "uc_id": "UC-EA-003",
+      "artifact_id": "EA3",
+      "name": "AutenticazioneImpiegato",
+      "gold_classes": [
+        {
+          "class_id": "EA140",
+          "path": "cc/EA140.txt",
+          "package": "Manager",
+          "name": "AccessManager",
+          "fqn": "Manager.AccessManager"
+        },
+        {
+          "class_id": "EA141",
+          "path": "cc/EA141.txt",
+          "package": "Bean",
+          "name": "Accesso",
+          "fqn": "Bean.Accesso"
+        },
+        {
+          "class_id": "EA142",
+          "path": "cc/EA142.txt",
+          "package": "Manager",
+          "name": "AdminManager",
+          "fqn": "Manager.AdminManager"
+        },
+        {
+          "class_id": "EA150",
+          "path": "cc/EA150.txt",
+          "package": "DB",
+          "name": "DbAccesso",
+          "fqn": "DB.DbAccesso"
+        },
+        {
+          "class_id": "EA158",
+          "path": "cc/EA158.txt",
+          "package": "DB",
+          "name": "DbImpiegato",
+          "fqn": "DB.DbImpiegato"
+        },
+        {
+          "class_id": "EA161",
+          "path": "cc/EA161.txt",
+          "package": "Bean",
+          "name": "Impiegato",
+          "fqn": "Bean.Impiegato"
+        },
+        {
+          "class_id": "EA162",
+          "path": "cc/EA162.txt",
+          "package": "Manager",
+          "name": "ImpiegatoManager",
+          "fqn": "Manager.ImpiegatoManager"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA177",
+          "path": "cc/EA177.txt",
+          "package": "Servlet",
+          "name": "ServletLogin",
+          "fqn": "Servlet.ServletLogin"
+        },
+        {
+          "class_id": "EA184",
+          "path": "cc/EA184.txt",
+          "package": "Servlet",
+          "name": "ServletMostraAccesso",
+          "fqn": "Servlet.ServletMostraAccesso"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-006",
+      "artifact_id": "EA6",
+      "name": "InserimentoCittadino",
+      "gold_classes": [
+        {
+          "class_id": "EA140",
+          "path": "cc/EA140.txt",
+          "package": "Manager",
+          "name": "AccessManager",
+          "fqn": "Manager.AccessManager"
+        },
+        {
+          "class_id": "EA141",
+          "path": "cc/EA141.txt",
+          "package": "Bean",
+          "name": "Accesso",
+          "fqn": "Bean.Accesso"
+        },
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA150",
+          "path": "cc/EA150.txt",
+          "package": "DB",
+          "name": "DbAccesso",
+          "fqn": "DB.DbAccesso"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA159",
+          "path": "cc/EA159.txt",
+          "package": "DB",
+          "name": "DbNucleoFamiliare",
+          "fqn": "DB.DbNucleoFamiliare"
+        },
+        {
+          "class_id": "EA163",
+          "path": "cc/EA163.txt",
+          "package": "Bean",
+          "name": "NucleoFamiliare",
+          "fqn": "Bean.NucleoFamiliare"
+        },
+        {
+          "class_id": "EA164",
+          "path": "cc/EA164.txt",
+          "package": "Manager",
+          "name": "NucleoFamiliareManager",
+          "fqn": "Manager.NucleoFamiliareManager"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA175",
+          "path": "cc/EA175.txt",
+          "package": "Servlet",
+          "name": "ServletInserisciCittadino",
+          "fqn": "Servlet.ServletInserisciCittadino"
+        },
+        {
+          "class_id": "EA189",
+          "path": "cc/EA189.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaCittadino",
+          "fqn": "Servlet.ServletRicercaCittadino"
+        },
+        {
+          "class_id": "EA193",
+          "path": "cc/EA193.txt",
+          "package": "Servlet",
+          "name": "ServletStatoDiFamiglia",
+          "fqn": "Servlet.ServletStatoDiFamiglia"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-012",
+      "artifact_id": "EA12",
+      "name": "ModificaEMailAmministratore",
+      "gold_classes": [
+        {
+          "class_id": "EA141",
+          "path": "cc/EA141.txt",
+          "package": "Bean",
+          "name": "Accesso",
+          "fqn": "Bean.Accesso"
+        },
+        {
+          "class_id": "EA142",
+          "path": "cc/EA142.txt",
+          "package": "Manager",
+          "name": "AdminManager",
+          "fqn": "Manager.AdminManager"
+        },
+        {
+          "class_id": "EA143",
+          "path": "cc/EA143.txt",
+          "package": "Bean",
+          "name": "Amministratore",
+          "fqn": "Bean.Amministratore"
+        },
+        {
+          "class_id": "EA150",
+          "path": "cc/EA150.txt",
+          "package": "DB",
+          "name": "DbAccesso",
+          "fqn": "DB.DbAccesso"
+        },
+        {
+          "class_id": "EA151",
+          "path": "cc/EA151.txt",
+          "package": "DB",
+          "name": "DbAmministratore",
+          "fqn": "DB.DbAmministratore"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA180",
+          "path": "cc/EA180.txt",
+          "package": "Servlet",
+          "name": "ServletModificaAmministratore",
+          "fqn": "Servlet.ServletModificaAmministratore"
+        },
+        {
+          "class_id": "EA188",
+          "path": "cc/EA188.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaAmministratore",
+          "fqn": "Servlet.ServletRicercaAmministratore"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-018",
+      "artifact_id": "EA18",
+      "name": "ModificaPasswordImpiegato",
+      "gold_classes": [
+        {
+          "class_id": "EA140",
+          "path": "cc/EA140.txt",
+          "package": "Manager",
+          "name": "AccessManager",
+          "fqn": "Manager.AccessManager"
+        },
+        {
+          "class_id": "EA141",
+          "path": "cc/EA141.txt",
+          "package": "Bean",
+          "name": "Accesso",
+          "fqn": "Bean.Accesso"
+        },
+        {
+          "class_id": "EA150",
+          "path": "cc/EA150.txt",
+          "package": "DB",
+          "name": "DbAccesso",
+          "fqn": "DB.DbAccesso"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA158",
+          "path": "cc/EA158.txt",
+          "package": "DB",
+          "name": "DbImpiegato",
+          "fqn": "DB.DbImpiegato"
+        },
+        {
+          "class_id": "EA161",
+          "path": "cc/EA161.txt",
+          "package": "Bean",
+          "name": "Impiegato",
+          "fqn": "Bean.Impiegato"
+        },
+        {
+          "class_id": "EA162",
+          "path": "cc/EA162.txt",
+          "package": "Manager",
+          "name": "ImpiegatoManager",
+          "fqn": "Manager.ImpiegatoManager"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA179",
+          "path": "cc/EA179.txt",
+          "package": "Servlet",
+          "name": "ServletModificaAccesso",
+          "fqn": "Servlet.ServletModificaAccesso"
+        },
+        {
+          "class_id": "EA190",
+          "path": "cc/EA190.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaImpiegato",
+          "fqn": "Servlet.ServletRicercaImpiegato"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-019",
+      "artifact_id": "EA19",
+      "name": "RecuperaPasswordCittadino",
+      "gold_classes": [
+        {
+          "class_id": "EA140",
+          "path": "cc/EA140.txt",
+          "package": "Manager",
+          "name": "AccessManager",
+          "fqn": "Manager.AccessManager"
+        },
+        {
+          "class_id": "EA141",
+          "path": "cc/EA141.txt",
+          "package": "Bean",
+          "name": "Accesso",
+          "fqn": "Bean.Accesso"
+        },
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA150",
+          "path": "cc/EA150.txt",
+          "package": "DB",
+          "name": "DbAccesso",
+          "fqn": "DB.DbAccesso"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA186",
+          "path": "cc/EA186.txt",
+          "package": "Servlet",
+          "name": "ServletRecuperoPassword",
+          "fqn": "Servlet.ServletRecuperoPassword"
+        },
+        {
+          "class_id": "EA189",
+          "path": "cc/EA189.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaCittadino",
+          "fqn": "Servlet.ServletRicercaCittadino"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-028",
+      "artifact_id": "EA28",
+      "name": "CancellaPratica",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA155",
+          "path": "cc/EA155.txt",
+          "package": "DB",
+          "name": "DbComune",
+          "fqn": "DB.DbComune"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA194",
+          "path": "cc/EA194.txt",
+          "package": "Servlet",
+          "name": "ServletVisualizzaPratiche",
+          "fqn": "Servlet.ServletVisualizzaPratiche"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-029",
+      "artifact_id": "EA29",
+      "name": "ModificaPratica",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA155",
+          "path": "cc/EA155.txt",
+          "package": "DB",
+          "name": "DbComune",
+          "fqn": "DB.DbComune"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA194",
+          "path": "cc/EA194.txt",
+          "package": "Servlet",
+          "name": "ServletVisualizzaPratiche",
+          "fqn": "Servlet.ServletVisualizzaPratiche"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-032",
+      "artifact_id": "EA32",
+      "name": "RichiestaCartaDiIdentitàRifiutata",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA159",
+          "path": "cc/EA159.txt",
+          "package": "DB",
+          "name": "DbNucleoFamiliare",
+          "fqn": "DB.DbNucleoFamiliare"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA163",
+          "path": "cc/EA163.txt",
+          "package": "Bean",
+          "name": "NucleoFamiliare",
+          "fqn": "Bean.NucleoFamiliare"
+        },
+        {
+          "class_id": "EA164",
+          "path": "cc/EA164.txt",
+          "package": "Manager",
+          "name": "NucleoFamiliareManager",
+          "fqn": "Manager.NucleoFamiliareManager"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA191",
+          "path": "cc/EA191.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaPratica",
+          "fqn": "Servlet.ServletRicercaPratica"
+        },
+        {
+          "class_id": "EA192",
+          "path": "cc/EA192.txt",
+          "package": "Servlet",
+          "name": "ServletRisposta",
+          "fqn": "Servlet.ServletRisposta"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-034",
+      "artifact_id": "EA34",
+      "name": "RichiestaCertificatiTerzi",
+      "gold_classes": [
+        {
+          "class_id": "EA149",
+          "path": "cc/EA149.txt",
+          "package": "Servlet",
+          "name": "ControllerFiles",
+          "fqn": "Servlet.ControllerFiles"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA169",
+          "path": "cc/EA169.txt",
+          "package": "Servlet",
+          "name": "ServletCreaPdfCertificati",
+          "fqn": "Servlet.ServletCreaPdfCertificati"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-037",
+      "artifact_id": "EA37",
+      "name": "RinnovoCardaD'identita",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA159",
+          "path": "cc/EA159.txt",
+          "package": "DB",
+          "name": "DbNucleoFamiliare",
+          "fqn": "DB.DbNucleoFamiliare"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA163",
+          "path": "cc/EA163.txt",
+          "package": "Bean",
+          "name": "NucleoFamiliare",
+          "fqn": "Bean.NucleoFamiliare"
+        },
+        {
+          "class_id": "EA164",
+          "path": "cc/EA164.txt",
+          "package": "Manager",
+          "name": "NucleoFamiliareManager",
+          "fqn": "Manager.NucleoFamiliareManager"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA192",
+          "path": "cc/EA192.txt",
+          "package": "Servlet",
+          "name": "ServletRisposta",
+          "fqn": "Servlet.ServletRisposta"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-038",
+      "artifact_id": "EA38",
+      "name": "SmarrimentoCartaD'identita",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA159",
+          "path": "cc/EA159.txt",
+          "package": "DB",
+          "name": "DbNucleoFamiliare",
+          "fqn": "DB.DbNucleoFamiliare"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA163",
+          "path": "cc/EA163.txt",
+          "package": "Bean",
+          "name": "NucleoFamiliare",
+          "fqn": "Bean.NucleoFamiliare"
+        },
+        {
+          "class_id": "EA164",
+          "path": "cc/EA164.txt",
+          "package": "Manager",
+          "name": "NucleoFamiliareManager",
+          "fqn": "Manager.NucleoFamiliareManager"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA192",
+          "path": "cc/EA192.txt",
+          "package": "Servlet",
+          "name": "ServletRisposta",
+          "fqn": "Servlet.ServletRisposta"
+        }
+      ]
+    },
+    {
+      "uc_id": "UC-EA-041",
+      "artifact_id": "EA41",
+      "name": "VisualizzazionePratica",
+      "gold_classes": [
+        {
+          "class_id": "EA144",
+          "path": "cc/EA144.txt",
+          "package": "Bean",
+          "name": "CartaIdentita",
+          "fqn": "Bean.CartaIdentita"
+        },
+        {
+          "class_id": "EA145",
+          "path": "cc/EA145.txt",
+          "package": "Manager",
+          "name": "CIManager",
+          "fqn": "Manager.CIManager"
+        },
+        {
+          "class_id": "EA146",
+          "path": "cc/EA146.txt",
+          "package": "Bean",
+          "name": "Cittadino",
+          "fqn": "Bean.Cittadino"
+        },
+        {
+          "class_id": "EA147",
+          "path": "cc/EA147.txt",
+          "package": "Manager",
+          "name": "CittadinoManager",
+          "fqn": "Manager.CittadinoManager"
+        },
+        {
+          "class_id": "EA153",
+          "path": "cc/EA153.txt",
+          "package": "DB",
+          "name": "DbCartaIdentita",
+          "fqn": "DB.DbCartaIdentita"
+        },
+        {
+          "class_id": "EA154",
+          "path": "cc/EA154.txt",
+          "package": "DB",
+          "name": "DbCittadino",
+          "fqn": "DB.DbCittadino"
+        },
+        {
+          "class_id": "EA156",
+          "path": "cc/EA156.txt",
+          "package": "DB",
+          "name": "DbConnection",
+          "fqn": "DB.DbConnection"
+        },
+        {
+          "class_id": "EA157",
+          "path": "cc/EA157.txt",
+          "package": "DB",
+          "name": "DbException",
+          "fqn": "DB.DbException"
+        },
+        {
+          "class_id": "EA160",
+          "path": "cc/EA160.txt",
+          "package": "DB",
+          "name": "DbRichiesta",
+          "fqn": "DB.DbRichiesta"
+        },
+        {
+          "class_id": "EA165",
+          "path": "cc/EA165.txt",
+          "package": "Bean",
+          "name": "Richiesta",
+          "fqn": "Bean.Richiesta"
+        },
+        {
+          "class_id": "EA166",
+          "path": "cc/EA166.txt",
+          "package": "Servlet",
+          "name": "ServletAnnulla",
+          "fqn": "Servlet.ServletAnnulla"
+        },
+        {
+          "class_id": "EA191",
+          "path": "cc/EA191.txt",
+          "package": "Servlet",
+          "name": "ServletRicercaPratica",
+          "fqn": "Servlet.ServletRicercaPratica"
+        },
+        {
+          "class_id": "EA194",
+          "path": "cc/EA194.txt",
+          "package": "Servlet",
+          "name": "ServletVisualizzaPratiche",
+          "fqn": "Servlet.ServletVisualizzaPratiche"
+        }
+      ]
+    }
+  ]
+}

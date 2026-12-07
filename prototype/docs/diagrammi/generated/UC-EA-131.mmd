@@ -3,10 +3,14 @@ flowchart LR
   ACT_IMPIEGATO([ACT-IMPIEGATO])
   subgraph SYS["eANCI"]
     UC_EA_131(UC-EA-131<br/>RichiestaTOSAP)
+    UC_EA_132(UC-EA-132)
+    UC_EA_133(UC-EA-133)
     UC_EA_139(UC-EA-139)
     UC_EA_138(UC-EA-138)
   end
   ACT_CITTADINO --> UC_EA_131
   ACT_IMPIEGATO --> UC_EA_131
+  UC_EA_131 -.->|include| UC_EA_132
+  UC_EA_131 -.->|include| UC_EA_133
   UC_EA_131 -.->|include| UC_EA_139
   UC_EA_131 -.->|include| UC_EA_138

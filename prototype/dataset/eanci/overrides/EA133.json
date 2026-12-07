@@ -22,6 +22,7 @@
     }
   ],
   "preconditions": [
-    "L'Impiegato si è autenticato nel sistema."
+    "L'Impiegato si è autenticato nel sistema.",
+    "RichiestaTOSAPRifiutata include il caso d'uso RichiestaTOSAP"
   ]
 }
