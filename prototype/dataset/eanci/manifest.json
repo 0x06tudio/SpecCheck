@@ -6,6 +6,29 @@
     "cc": 55,
     "links": 567
   },
+  "gold_links_coverage": {
+    "linked_uc": 39,
+    "unlinked_uc": 100,
+    "total_uc": 139,
+    "classes": 55,
+    "links": 567
+  },
+  "known_duplicates": [
+    {
+      "name": "RegistrazioneCittadino",
+      "artifacts": [
+        "EA22",
+        "EA23"
+      ]
+    },
+    {
+      "name": "Modulistica",
+      "artifacts": [
+        "EA124",
+        "EA136"
+      ]
+    }
+  ],
   "artifacts": [
     {
       "artifact_id": "EA1",

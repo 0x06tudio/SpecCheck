@@ -24,19 +24,23 @@ EXPECTED = {
     "uc": 139,
     "valid": 139,
     "manual_review": 0,
-    "steps": 567,
-    "includes": 181,
-    "extends": 26,
-    "alternatives": 168,
+    "l2_with_diagram": 139,
+    "steps": 584,
+    "includes": 203,
+    "extends": 40,
+    "alternatives": 192,
     "quality": 100,
-    "requirements": 835,
+    "requirements": 876,
     "links": 567,
     "link_sources": 39,
     "link_targets": 55,
     "dev": 12,
     "test": 27,
     "diagrams": 139,
-    "unresolved_relations": 3,
+    "markdown_uc": 139,
+    "xmi_files": 2,
+    "step_gaps": 0,
+    "unresolved_relations": 2,
     "evaluated_uc": 39,
 }
 
@@ -64,11 +68,16 @@ def main() -> int:
     issues = read_json(DATA / "issues.json")
     baseline = read_json(ROOT / "bench" / "baseline.json")
     diagrams = list((ROOT / "docs" / "diagrammi" / "generated").glob("*.mmd"))
+    markdown_uc = list((ROOT / "docs" / "uc_markdown").glob("UC-*.md"))
+    xmi_files = list((ROOT / "docs" / "diagrammi" / "xmi").glob("*.xmi"))
 
     actual = {
         "uc": manifest["counts"]["uc"],
         "valid": len(valid),
         "manual_review": len(review),
+        "l2_with_diagram": sum(
+            1 for record in valid if record["formality"] == "L2" and record["diagram"]
+        ),
         "steps": sum(len(record["main_flow"]) for record in uc),
         "includes": sum(len(record["includes"]) for record in uc),
         "extends": sum(len(record["extends"]) for record in uc),
@@ -81,6 +90,14 @@ def main() -> int:
         "dev": len(split["dev"]),
         "test": len(split["test"]),
         "diagrams": len(diagrams),
+        "markdown_uc": len(markdown_uc),
+        "xmi_files": len(xmi_files),
+        "step_gaps": sum(
+            1
+            for issue in issues
+            for warning in issue["warnings"]
+            if "buchi" in warning or "vuoto, saltato" in warning
+        ),
         "unresolved_relations": sum(
             1
             for issue in issues
@@ -126,7 +143,7 @@ def main() -> int:
             failures += 1
             print(f"FAIL baseline.{key}: {baseline[key]} (atteso {expected})")
     if not failures:
-        print("PASS: dataset coerente con la baseline del 1/12/2026")
+        print("PASS: dataset coerente con la baseline del 5/12/2026")
     return 1 if failures else 0
 
 

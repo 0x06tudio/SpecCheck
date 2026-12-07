@@ -2,7 +2,9 @@ flowchart LR
   ACT_UTENTE([ACT-UTENTE])
   subgraph SYS["eANCI"]
     UC_EA_056(UC-EA-056<br/>QualificaReduceGuerra)
+    UC_EA_033(UC-EA-033)
     UC_EA_139(UC-EA-139)
   end
   ACT_UTENTE --> UC_EA_056
+  UC_EA_056 -.->|include| UC_EA_033
   UC_EA_056 -.->|include| UC_EA_139

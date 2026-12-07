@@ -2,5 +2,7 @@ flowchart LR
   ACT_CITTADINO([ACT-CITTADINO])
   subgraph SYS["eANCI"]
     UC_EA_109(UC-EA-109<br/>ProtezioneCivile)
+    UC_EA_139(UC-EA-139)
   end
   ACT_CITTADINO --> UC_EA_109
+  UC_EA_109 -.->|extend| UC_EA_139
