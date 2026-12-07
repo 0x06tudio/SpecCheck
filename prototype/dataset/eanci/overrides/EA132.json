@@ -1,0 +1,24 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'Impiegato visualizza la notifica ricevuta."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il Sistema mostra all'Impiegato la richiesta effettuata dal cittadino."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'Impiegato certifica la validità della richiesta controllando l'esattezza dei dati e abilita la procedura burocratica per la richiesta del servizio."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il Sistema invia una e-mail di conferma al cittadino che ha richiesto il servizio."
+    }
+  ]
+}

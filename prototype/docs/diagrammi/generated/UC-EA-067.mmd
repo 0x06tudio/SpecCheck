@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_067(UC-EA-067<br/>ModificaPrenotazioneColloquio)
+    UC_EA_071(UC-EA-071)
+  end
+  ACT_CITTADINO --> UC_EA_067
+  UC_EA_067 -.->|extend| UC_EA_071

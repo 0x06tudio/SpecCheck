@@ -1,0 +1,39 @@
+{
+  "main_flow": [
+    {
+      "step": 1,
+      "subject": "ACT-CITTADINO",
+      "action": "Il Cittadino preme sul bottone Cambio di residenza."
+    },
+    {
+      "step": 2,
+      "subject": "SISTEMA",
+      "action": "Il sistema mostra al cittadino il form da compilare."
+    },
+    {
+      "step": 3,
+      "subject": "ACT-CITTADINO",
+      "action": "Il cittadino inserisce i dati della sua nuova abitazione."
+    },
+    {
+      "step": 4,
+      "subject": "SISTEMA",
+      "action": "Il sistema notifica al cittadino il corretto invio della richiesta e viene memorizzata nel sistema."
+    },
+    {
+      "step": 5,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'impiegato accede al sistema e visualizza la richiesta ricevuta."
+    },
+    {
+      "step": 6,
+      "subject": "ACT-IMPIEGATO",
+      "action": "L'impiegato verifica i dati, compila il documento con il resto dei dati da inserire e conferma l'operazione."
+    },
+    {
+      "step": 7,
+      "subject": "SISTEMA",
+      "action": "Il sistema salva il modulo e aggiorna i dati."
+    }
+  ]
+}

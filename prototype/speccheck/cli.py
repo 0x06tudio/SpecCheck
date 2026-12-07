@@ -1,0 +1,458 @@
+"""CLI del prototipo: ingest -> normalize -> validate -> derive -> links -> split."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+from .dataset.links import parse_answer_csv, parse_links, split_linked
+from .ingest.rtf import assert_clean, to_text
+from .normalize.derive import derive
+from .normalize.extract import build_uc, make_id
+from .normalize.sections import split_sections
+
+
+def sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_jsonl(path: Path, rows: list[dict]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        for row in rows:
+            handle.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
+
+
+def read_jsonl(path: Path) -> list[dict]:
+    text = path.read_text(encoding="utf-8-sig")
+    return [json.loads(line) for line in text.splitlines() if line.strip()]
+
+
+def cmd_ingest(args: argparse.Namespace) -> int:
+    eanci = Path(args.eanci)
+    out = Path(args.out)
+    raw_dir = out / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    records = []
+    for path in sorted((eanci / "uc").glob("EA*.txt")):
+        text = to_text(path.read_bytes())
+        assert_clean(text, path.name)
+        (raw_dir / path.name).write_text(text, encoding="utf-8")
+        records.append(
+            {
+                "artifact_id": path.stem,
+                "kind": "intro" if path.stem == "EAnic-first" else "uc",
+                "path": f"uc/{path.name}",
+                "sha256": sha256(path),
+                "bytes": path.stat().st_size,
+            }
+        )
+
+    for path in sorted((eanci / "cc").glob("EA*.txt")):
+        records.append(
+            {
+                "artifact_id": path.stem,
+                "kind": "cc",
+                "path": f"cc/{path.name}",
+                "sha256": sha256(path),
+                "bytes": path.stat().st_size,
+            }
+        )
+
+    links = parse_links(eanci / "answer_req_code.xml")
+    csv_links = parse_answer_csv(eanci / "AnswerSet.csv")
+    if sorted(links) != sorted(csv_links):
+        print("ERRORE: XML e CSV non coincidono", file=sys.stderr)
+        return 2
+
+    uc_count = sum(1 for record in records if record["kind"] == "uc")
+    cc_count = sum(1 for record in records if record["kind"] == "cc")
+    manifest = {
+        "source": "eANCI (dataset esterno)",
+        "counts": {"uc": uc_count, "intro": 1, "cc": cc_count, "links": len(links)},
+        "artifacts": records,
+    }
+    (out / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    print(f"ingest: {uc_count} UC + 1 intro + {cc_count} classi + {len(links)} link")
+    expected = (139, 55, 567)
+    actual = (uc_count, cc_count, len(links))
+    if actual != expected:
+        print(f"ERRORE: attesi {expected}, ottenuti {actual}", file=sys.stderr)
+        return 2
+    return 0
+
+
+def cmd_normalize(args: argparse.Namespace) -> int:
+    eanci = Path(args.eanci)
+    out = Path(args.out)
+
+    texts: dict[str, str] = {}
+    for path in sorted((eanci / "uc").glob("EA*.txt")):
+        if path.stem == "EAnic-first":
+            continue
+        texts[path.stem] = to_text(path.read_bytes())
+
+    name_index: dict[str, list[str]] = {}
+    for artifact_id, text in texts.items():
+        sections = split_sections(text)
+        name = (sections.get("name") or [""])[0]
+        name_index.setdefault(name, []).append(make_id(artifact_id))
+
+    manual_path = out / "manual_includes.json"
+    manual_includes = (
+        json.loads(manual_path.read_text(encoding="utf-8-sig"))
+        if manual_path.exists()
+        else {}
+    )
+
+    records, issues = [], []
+    record_errors: dict[str, list[str]] = {}
+    overrides_dir = out / "overrides"
+    for artifact_id, text in texts.items():
+        record, warnings, errors = build_uc(
+            artifact_id,
+            text,
+            f"uc/{artifact_id}.txt",
+            sha256(eanci / "uc" / f"{artifact_id}.txt"),
+            name_index,
+            manual_includes,
+        )
+
+        override_path = overrides_dir / f"{artifact_id}.json"
+        if override_path.exists():
+            override = json.loads(override_path.read_text(encoding="utf-8"))
+            for key in (
+                "main_flow",
+                "preconditions",
+                "postconditions",
+                "quality_reqs",
+                "includes",
+                "alternatives",
+                "actors",
+            ):
+                if key in override:
+                    record[key] = override[key]
+            record["notes"].append(f"override manuale: {override_path.name}")
+            errors = [error for error in errors if error != "flusso principale vuoto"]
+            warnings = [w for w in warnings if not w.startswith("numerazione")]
+
+        records.append(record)
+        record_errors[artifact_id] = errors
+        if warnings or errors:
+            issues.append(
+                {"artifact_id": artifact_id, "warnings": warnings, "errors": errors}
+            )
+
+    write_jsonl(out / "uc.jsonl", records)
+    valid = [record for record in records if not record_errors.get(record["artifact_id"])]
+    write_jsonl(out / "uc_valid.jsonl", valid)
+    (out / "issues.json").write_text(
+        json.dumps(issues, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    review = [issue for issue in issues if issue["errors"]]
+    (out / "manual_review.json").write_text(
+        json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+
+    warning_count = sum(len(issue["warnings"]) for issue in issues)
+    error_count = sum(len(issue["errors"]) for issue in issues)
+    print(
+        f"normalize: {len(records)} UC, {warning_count} warning, {error_count} errori, "
+        f"{len(review)} UC da correggere manualmente"
+    )
+    if error_count and not args.allow_incomplete:
+        return 2
+    if args.strict and warning_count:
+        return 2
+    return 0
+
+
+def semantic_errors(record: dict, known_ids: set[str]) -> tuple[list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    steps = [step["step"] for step in record["main_flow"]]
+    if steps != sorted(steps) or len(set(steps)) != len(steps):
+        errors.append(f"passi non monotoni: {steps}")
+    elif steps and steps != list(range(1, len(steps) + 1)):
+        warnings.append(f"passi con buchi: {steps}")
+    for step in record["main_flow"]:
+        subject = step["subject"]
+        if subject is not None and subject != "SISTEMA" and not subject.startswith("ACT-"):
+            errors.append(f"S{step['step']:02d}: soggetto non valido {subject!r}")
+    for include in record["includes"]:
+        if include not in known_ids:
+            errors.append(f"include non risolto: {include}")
+    if record["formality"] == "L2" and not record["diagram"]:
+        errors.append("L2 senza diagramma")
+    return errors, warnings
+
+
+def cmd_validate(args: argparse.Namespace) -> int:
+    import jsonschema
+
+    schema = json.loads(Path(args.schema).read_text(encoding="utf-8-sig"))
+    validator = jsonschema.Draft202012Validator(schema)
+    records = read_jsonl(Path(args.input))
+    ids_path = Path(args.ids) if args.ids else Path(args.input).with_name("uc.jsonl")
+    if ids_path.exists():
+        known_ids = {record["id"] for record in read_jsonl(ids_path)}
+    else:
+        known_ids = {record["id"] for record in records}
+
+    errors = 0
+    warnings = 0
+    for record in records:
+        for error in validator.iter_errors(record):
+            errors += 1
+            print(f"{record.get('id', '?')}: schema {error.json_path}: {error.message}")
+        sem_errors, sem_warnings = semantic_errors(record, known_ids)
+        for message in sem_errors:
+            errors += 1
+            print(f"{record.get('id', '?')}: {message}")
+        for message in sem_warnings:
+            warnings += 1
+            print(f"{record.get('id', '?')}: warning: {message}")
+
+    print(f"validate: {len(records)} record, {errors} errori, {warnings} warning")
+    if errors:
+        return 2
+    if args.strict and warnings:
+        return 2
+    return 0
+
+
+def cmd_derive(args: argparse.Namespace) -> int:
+    records = read_jsonl(Path(args.input))
+    requirements = [req for record in records for req in derive(record)]
+    write_jsonl(Path(args.out), requirements)
+    print(f"derive: {len(requirements)} requisiti da {len(records)} UC")
+    return 0
+
+
+def cmd_links(args: argparse.Namespace) -> int:
+    eanci = Path(args.eanci)
+    out = Path(args.out)
+    links = parse_links(eanci / "answer_req_code.xml")
+    rows = [
+        {"source": source, "target": target, "source_id": make_id(source)}
+        for source, target in links
+    ]
+    write_jsonl(out / "links.jsonl", rows)
+    split = split_linked(links, dev_size=args.dev, seed=args.seed)
+    (out / "split.json").write_text(
+        json.dumps(split, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(
+        f"links: {len(rows)} link, {len({r['source'] for r in rows})} UC sorgente, "
+        f"{len({r['target'] for r in rows})} classi target, dev/test {len(split['dev'])}/{len(split['test'])}"
+    )
+    return 0
+
+
+def cmd_bench(args: argparse.Namespace) -> int:
+    from .retrieve.bm25 import BM25, code_document, uc_document
+
+    ucs = read_jsonl(Path(args.input))
+    by_artifact = {uc["artifact_id"]: uc for uc in ucs}
+
+    cc_paths = sorted((Path(args.eanci) / "cc").glob("EA*.txt"))
+    code_ids = [path.stem for path in cc_paths]
+    model = BM25([code_document(path) for path in cc_paths])
+
+    by_source: dict[str, set[str]] = defaultdict(set)
+    for link in read_jsonl(Path(args.links)):
+        by_source[link["source"]].add(link["target"])
+
+    precision = recall = mrr = 0.0
+    hit1 = hitk = evaluated = 0
+    for source, gold in sorted(by_source.items()):
+        uc = by_artifact.get(source)
+        if uc is None:
+            continue
+        ranking = [
+            code_ids[index] for _, index in model.rank(uc_document(uc))[: args.k]
+        ]
+        hits = len(set(ranking) & gold)
+        precision += hits / args.k
+        recall += hits / len(gold)
+        evaluated += 1
+        if ranking and ranking[0] in gold:
+            hit1 += 1
+        if hits:
+            hitk += 1
+        for position, code_id in enumerate(ranking, start=1):
+            if code_id in gold:
+                mrr += 1 / position
+                break
+
+    result = {
+        "config": {"model": "bm25", "k1": 1.5, "b": 0.75, "k": args.k},
+        "evaluated_uc": evaluated,
+        "precision_at_k": round(precision / evaluated, 4),
+        "recall_at_k": round(recall / evaluated, 4),
+        "mrr": round(mrr / evaluated, 4),
+        "hit_at_1": round(hit1 / evaluated, 4),
+        "hit_at_k": round(hitk / evaluated, 4),
+    }
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.out).write_text(
+        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps(result, indent=2))
+    return 0
+
+
+def cmd_diagram(args: argparse.Namespace) -> int:
+    from .report.mermaid import to_mermaid
+
+    records = read_jsonl(Path(args.input))
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    for record in records:
+        (out / f"{record['id']}.mmd").write_text(
+            to_mermaid(record), encoding="utf-8"
+        )
+    print(f"diagram: {len(records)} diagrammi in {out}")
+    return 0
+
+
+def cmd_all(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    base = argparse.Namespace(
+        eanci=args.eanci,
+        out=args.out,
+        strict=args.strict,
+        allow_incomplete=args.allow_incomplete,
+        dev=args.dev,
+        seed=args.seed,
+    )
+    steps = [
+        ("ingest", lambda: cmd_ingest(base)),
+        ("normalize", lambda: cmd_normalize(base)),
+        (
+            "validate",
+            lambda: cmd_validate(
+                argparse.Namespace(
+                    input=str(out / "uc_valid.jsonl"),
+                    ids=str(out / "uc.jsonl"),
+                    schema=args.schema,
+                    strict=args.strict,
+                )
+            ),
+        ),
+        (
+            "derive",
+            lambda: cmd_derive(
+                argparse.Namespace(
+                    input=str(out / "uc_valid.jsonl"),
+                    out=str(out / "req.jsonl"),
+                )
+            ),
+        ),
+        ("links", lambda: cmd_links(base)),
+        (
+            "diagram",
+            lambda: cmd_diagram(
+                argparse.Namespace(
+                    input=str(out / "uc_valid.jsonl"),
+                    out=args.diagrams,
+                )
+            ),
+        ),
+        (
+            "bench",
+            lambda: cmd_bench(
+                argparse.Namespace(
+                    eanci=args.eanci,
+                    input=str(out / "uc_valid.jsonl"),
+                    links=str(out / "links.jsonl"),
+                    out=args.bench,
+                    k=args.k,
+                )
+            ),
+        ),
+    ]
+    for _, step in steps:
+        code = step()
+        if code != 0:
+            return code
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="speccheck")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def common(name: str, func) -> argparse.ArgumentParser:
+        item = sub.add_parser(name)
+        item.add_argument("--eanci", required=True)
+        item.add_argument("--out", default="dataset/eanci")
+        item.set_defaults(func=func)
+        return item
+
+    common("ingest", cmd_ingest)
+
+    normalize = common("normalize", cmd_normalize)
+    normalize.add_argument("--strict", action="store_true")
+    normalize.add_argument("--allow-incomplete", action="store_true")
+
+    validate = sub.add_parser("validate")
+    validate.add_argument("--input", default="dataset/eanci/uc.jsonl")
+    validate.add_argument("--ids", default=None)
+    validate.add_argument("--schema", default="speccheck/schema/uc.schema.json")
+    validate.add_argument("--strict", action="store_true")
+    validate.set_defaults(func=cmd_validate)
+
+    derive_parser = sub.add_parser("derive")
+    derive_parser.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    derive_parser.add_argument("--out", default="dataset/eanci/req.jsonl")
+    derive_parser.set_defaults(func=cmd_derive)
+
+    links = common("links", cmd_links)
+    links.add_argument("--dev", type=int, default=12)
+    links.add_argument("--seed", type=int, default=42)
+
+    bench = sub.add_parser("bench")
+    bench.add_argument("--eanci", required=True)
+    bench.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    bench.add_argument("--links", default="dataset/eanci/links.jsonl")
+    bench.add_argument("--out", default="bench/baseline.json")
+    bench.add_argument("--k", type=int, default=5)
+    bench.set_defaults(func=cmd_bench)
+
+    diagram = sub.add_parser("diagram")
+    diagram.add_argument("--input", default="dataset/eanci/uc_valid.jsonl")
+    diagram.add_argument("--out", default="docs/diagrammi/generated")
+    diagram.set_defaults(func=cmd_diagram)
+
+    all_parser = common("all", cmd_all)
+    all_parser.add_argument("--strict", action="store_true")
+    all_parser.add_argument("--allow-incomplete", action="store_true")
+    all_parser.add_argument("--schema", default="speccheck/schema/uc.schema.json")
+    all_parser.add_argument("--diagrams", default="docs/diagrammi/generated")
+    all_parser.add_argument("--bench", default="bench/baseline.json")
+    all_parser.add_argument("--k", type=int, default=5)
+    all_parser.add_argument("--dev", type=int, default=12)
+    all_parser.add_argument("--seed", type=int, default=42)
+
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    return args.func(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

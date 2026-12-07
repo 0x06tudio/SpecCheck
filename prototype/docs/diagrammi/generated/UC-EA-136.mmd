@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_136(UC-EA-136<br/>Modulistica)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_136
+  UC_EA_136 -.->|include| UC_EA_139

@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  ACT_UTENTEREGISTRATO([ACT-UTENTEREGISTRATO])
+  subgraph SYS["eANCI"]
+    UC_EA_115(UC-EA-115<br/>VisualizzaRisultatiTossicologiciAmbientali)
+    UC_EA_139(UC-EA-139)
+  end
+  ACT_CITTADINO --> UC_EA_115
+  ACT_UTENTEREGISTRATO --> UC_EA_115
+  UC_EA_115 -.->|extend| UC_EA_139

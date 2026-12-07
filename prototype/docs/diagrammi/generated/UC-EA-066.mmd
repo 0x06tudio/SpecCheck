@@ -1,0 +1,10 @@
+flowchart LR
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_066(UC-EA-066<br/>IscrizioneNewsInformagiovani)
+    UC_EA_139(UC-EA-139)
+    UC_EA_068(UC-EA-068)
+  end
+  ACT_CITTADINO --> UC_EA_066
+  UC_EA_066 -.->|include| UC_EA_139
+  UC_EA_066 -.->|include| UC_EA_068

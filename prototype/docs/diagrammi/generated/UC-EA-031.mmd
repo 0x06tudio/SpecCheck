@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  ACT_CITTADINO([ACT-CITTADINO])
+  subgraph SYS["eANCI"]
+    UC_EA_031(UC-EA-031<br/>RichiestaCartaDiIdentitàAccettata)
+  end
+  ACT_IMPIEGATO --> UC_EA_031
+  ACT_CITTADINO --> UC_EA_031

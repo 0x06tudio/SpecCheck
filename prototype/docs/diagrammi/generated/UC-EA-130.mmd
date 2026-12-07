@@ -1,0 +1,8 @@
+flowchart LR
+  ACT_IMPIEGATO([ACT-IMPIEGATO])
+  subgraph SYS["eANCI"]
+    UC_EA_130(UC-EA-130<br/>RichiestaIPPARifiutata)
+    UC_EA_128(UC-EA-128)
+  end
+  ACT_IMPIEGATO --> UC_EA_130
+  UC_EA_130 -.->|include| UC_EA_128
