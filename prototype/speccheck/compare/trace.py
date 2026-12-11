@@ -11,6 +11,11 @@ from .entailment import EntailmentScorer
 STATUSES = ("COVERED", "PARTIAL", "CONTRADICTION", "MISSING")
 REVIEW_STATUS = "NEEDS_REVIEW"
 PREDICTION_STATUSES = (*STATUSES, REVIEW_STATUS)
+NLI_MARGIN = 0.05
+NLI_CONTRADICTION_THRESHOLD = 0.95
+NLI_CONTRADICTION_ENTAILMENT_LIMIT = 0.05
+NLI_CONTRADICTION_NEUTRAL_LIMIT = 0.10
+NLI_CONTRADICTION_MARGIN = 0.85
 
 
 def use_case_obligations(uc: dict) -> list[dict[str, str]]:
@@ -65,13 +70,23 @@ def _candidate_outcome(
     if (
         forward["entailment"] >= threshold
         and forward["entailment"] > forward_contradiction
+        and forward["entailment"] > forward["neutral"]
+        and forward["entailment"] - max(forward_contradiction, forward["neutral"]) >= NLI_MARGIN
     ):
         return "SUPPORT_CANDIDATE", "entailment"
     if (
-        forward_contradiction >= threshold
-        and reverse_contradiction >= threshold
+        forward_contradiction >= NLI_CONTRADICTION_THRESHOLD
+        and reverse_contradiction >= NLI_CONTRADICTION_THRESHOLD
         and forward_contradiction > forward["entailment"]
         and reverse_contradiction > reverse["entailment"]
+        and forward_contradiction > forward["neutral"]
+        and reverse_contradiction > reverse["neutral"]
+        and forward["entailment"] <= NLI_CONTRADICTION_ENTAILMENT_LIMIT
+        and reverse["entailment"] <= NLI_CONTRADICTION_ENTAILMENT_LIMIT
+        and forward["neutral"] <= NLI_CONTRADICTION_NEUTRAL_LIMIT
+        and reverse["neutral"] <= NLI_CONTRADICTION_NEUTRAL_LIMIT
+        and forward_contradiction - max(forward["entailment"], forward["neutral"]) >= NLI_CONTRADICTION_MARGIN
+        and reverse_contradiction - max(reverse["entailment"], reverse["neutral"]) >= NLI_CONTRADICTION_MARGIN
     ):
         return "CONTRADICTION_CANDIDATE", "contradiction"
     if forward_contradiction >= threshold or reverse_contradiction >= threshold:

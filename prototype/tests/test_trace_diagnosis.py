@@ -6,6 +6,7 @@ from contextlib import nullcontext
 from types import SimpleNamespace
 
 from speccheck.compare.trace import analyze_use_case, evaluate_statuses
+from speccheck.compare.verify import StemmedBM25, verify_use_case
 from speccheck.compare.entailment import TransformersNliScorer, resolve_device
 from speccheck.ingest.requirements_markdown import parse_requirements
 from speccheck.retrieve.hybrid import HybridRetriever
@@ -132,7 +133,7 @@ class FixedScorer:
                 )
             elif self.mode == "contradiction":
                 results.append(
-                    {"entailment": 0.03, "contradiction": 0.92, "neutral": 0.05}
+                    {"entailment": 0.001, "contradiction": 0.995, "neutral": 0.004}
                 )
             elif self.mode == "neutral":
                 results.append(
@@ -222,7 +223,7 @@ def test_contradiction_candidate_does_not_override_supporting_candidate() -> Non
         ) -> list[dict[str, float]]:
             forward = [
                 {"entailment": 0.91, "contradiction": 0.03, "neutral": 0.06},
-                {"entailment": 0.02, "contradiction": 0.93, "neutral": 0.05},
+                {"entailment": 0.001, "contradiction": 0.995, "neutral": 0.004},
             ] * (len(pairs) // 4)
             return forward + forward
 
@@ -284,6 +285,102 @@ def test_forward_entailment_is_not_overruled_by_reverse_contradiction() -> None:
     assert all(
         obligation["status"] == "COVERED"
         for obligation in result["obligations"]
+    )
+
+
+def test_entailment_below_threshold_is_missing_not_supported() -> None:
+    class NearThresholdScorer:
+        def score_many(
+            self, pairs: list[tuple[str, str]]
+        ) -> list[dict[str, float]]:
+            midpoint = len(pairs) // 2
+            return [
+                (
+                    {"entailment": 0.68, "contradiction": 0.27, "neutral": 0.05}
+                    if index < midpoint
+                    else {"entailment": 0.66, "contradiction": 0.29, "neutral": 0.05}
+                )
+                for index in range(len(pairs))
+            ]
+
+    uc, requirements, retriever = setup_analysis()
+    result = analyze_use_case(
+        uc, requirements, retriever, NearThresholdScorer(), threshold=0.7
+    )
+
+    assert result["status"] == "MISSING"
+    assert all(obligation["status"] == "MISSING" for obligation in result["obligations"])
+
+
+def test_uc018_like_nli_is_not_confirmed_contradiction() -> None:
+    class UC018LikeScorer:
+        def score_many(
+            self, pairs: list[tuple[str, str]]
+        ) -> list[dict[str, float]]:
+            results = []
+            midpoint = len(pairs) // 2
+            for index in range(len(pairs)):
+                if index < midpoint:
+                    results.append(
+                        {"entailment": 0.177, "contradiction": 0.777, "neutral": 0.046}
+                    )
+                else:
+                    results.append(
+                        {"entailment": 0.001, "contradiction": 0.990, "neutral": 0.009}
+                    )
+            return results
+
+    uc, requirements, retriever = setup_analysis()
+    result = analyze_use_case(
+        uc, requirements, retriever, UC018LikeScorer(), threshold=0.7
+    )
+
+    assert result["status"] != "CONTRADICTION"
+    assert all(
+        obligation["status"] != "CONTRADICTION"
+        for obligation in result["obligations"]
+    )
+
+
+def test_verify_nli_support_overrides_opposing_nli_candidate() -> None:
+    class MixedSupportScorer:
+        def score_many(
+            self, pairs: list[tuple[str, str]]
+        ) -> list[dict[str, float]]:
+            results = []
+            for premise, hypothesis in pairs:
+                premise_lower = premise.lower()
+                hypothesis_lower = hypothesis.lower()
+                if "controlla" in premise_lower and "cittadino" in hypothesis_lower:
+                    results.append(
+                        {"entailment": 0.03, "contradiction": 0.92, "neutral": 0.05}
+                    )
+                elif "controlla" in hypothesis_lower and "cittadino" in premise_lower:
+                    results.append(
+                        {"entailment": 0.03, "contradiction": 0.92, "neutral": 0.05}
+                    )
+                else:
+                    results.append(
+                        {"entailment": 0.92, "contradiction": 0.03, "neutral": 0.05}
+                    )
+            return results
+
+    uc, requirements, _ = setup_analysis()
+    bm25 = StemmedBM25(
+        [requirement.document for requirement in requirements]
+    )
+
+    result = verify_use_case(
+        uc,
+        requirements,
+        bm25,
+        scorer=MixedSupportScorer(),
+        nli_threshold=0.7,
+    )
+
+    assert all(
+        discrepancy["kind"] != "NLI_CONTRADICTION"
+        for discrepancy in result["discrepancies"]
     )
 
 

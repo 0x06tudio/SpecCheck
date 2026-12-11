@@ -14,6 +14,7 @@ from .entailment import EntailmentScorer
 
 STATUSES = ("COVERED", "PARTIAL", "CONTRADICTION", "MISSING")
 REVIEW_STATUS = "NEEDS_REVIEW"
+NLI_MARGIN = 0.05
 
 EDITORIAL_NOTE_RE = re.compile(r"\*\([^)]*\)\.?\*")
 CHARSET_BRACKET_RE = re.compile(r"\[[^\]]*\.\.[^\]]*\]")
@@ -775,7 +776,6 @@ def verify_use_case(
 
     # NLI opzionale ristretto ai soli requisiti in-scope
     nli_support_by_obl: dict[str, tuple[str, float]] = {}
-    nli_contradictions: list[dict[str, str]] = []
     if scorer is not None and obligations:
         pairs: list[tuple[str, str]] = []
         pair_meta: list[tuple[str, str]] = []
@@ -785,38 +785,20 @@ def verify_use_case(
                 pair_meta.append((obl["source"], req.id))
         if pairs:
             fwd = scorer.score_many(pairs)
-            rev = scorer.score_many([(h, p) for p, h in pairs])
             for idx, (obl_src, req_id) in enumerate(pair_meta):
                 f_scores = fwd[idx]
-                r_scores = rev[idx]
                 if (
                     f_scores["entailment"] >= nli_threshold
                     and f_scores["entailment"] > f_scores["contradiction"]
+                    and f_scores["entailment"] > f_scores["neutral"]
+                    and f_scores["entailment"]
+                    - max(f_scores["contradiction"], f_scores["neutral"])
+                    >= NLI_MARGIN
                 ):
                     prev = nli_support_by_obl.get(obl_src)
                     if prev is None or f_scores["entailment"] > prev[1]:
                         nli_support_by_obl[obl_src] = (req_id, f_scores["entailment"])
-                elif (
-                    f_scores["contradiction"] >= nli_threshold
-                    and r_scores["contradiction"] >= nli_threshold
-                    and f_scores["contradiction"] > f_scores["entailment"]
-                    and r_scores["contradiction"] > r_scores["entailment"]
-                ):
-                    nli_contradictions.append(
-                        {
-                            "kind": "NLI_CONTRADICTION",
-                            "severity": "CONTRADICTION",
-                            "source": obl_src,
-                            "message": (
-                                f"Contraddizione NLI bidirezionale tra {req_id} "
-                                f"e {obl_src}."
-                            ),
-                        }
-                    )
-
-    contradicted_sources = {
-        d["source"] for d in negation_discrepancies + nli_contradictions
-    }
+    contradicted_sources = {d["source"] for d in negation_discrepancies}
 
     obligation_rows: list[dict] = []
     for obl in obligations:
@@ -841,7 +823,7 @@ def verify_use_case(
             )
         )
 
-    discrepancies = [*actor_discrepancies, *negation_discrepancies, *nli_contradictions]
+    discrepancies = [*actor_discrepancies, *negation_discrepancies]
     for row in obligation_rows:
         if row["status"] == "MISSING":
             discrepancies.append(

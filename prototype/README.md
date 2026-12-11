@@ -10,10 +10,10 @@ semantico completo requisiti → codice resta fuori dal perimetro implementato.
 
 Gli artefatti versionati contengono:
 
-- 139 casi d'uso normalizzati e 835 requisiti derivati;
+- 139 casi d'uso normalizzati e 876 requisiti derivati;
 - 567 link gold, con 39 casi d'uso sorgente e 55 classi target;
 - 139 diagrammi Mermaid generati;
-- 16 warning di numerazione con buchi e 3 relazioni non risolte. Gli output
+- Nessun warning di numerazione con buchi e 2 relazioni non risolte. Gli output
   conservano anche altri warning del parser, senza trasformarli in errori
   bloccanti.
 
@@ -395,7 +395,9 @@ due sintassi esterne, non la compatibilità con ogni tool UML.
 - Non esiste ancora il confronto requisiti↔codice (previsto nella fase successiva).
 - L'NLI opzionale (`--nli-model`) viene applicato ai soli requisiti in-scope per
   evitare falsi conflitti su requisiti estranei, ma resta un segnale di supporto.
-- Mancano tre diagrammi authored: `UC-EA-001`, `UC-EA-022` e `UC-EA-030`.
+- Non sono disponibili diagrammi authored verificati nella cartella
+  `docs/diagrammi/authored/`; i 139 diagrammi attualmente versionati sono
+  quelli generati dal prototipo.
 
 Per dettagli sulla provenienza e sui file del corpus, consultare
 [`dataset/eanci/README.md`](dataset/eanci/README.md); per baseline e diagrammi,
