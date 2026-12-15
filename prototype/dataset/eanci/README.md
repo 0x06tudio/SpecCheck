@@ -46,14 +46,15 @@ portabili, vedere [`../../README.md`](../../README.md).
 | --- | ---: |
 | Casi d'uso | 139 |
 | Casi d'uso validi | 139 |
-| Requisiti derivati | 835 |
+| Requisiti derivati | 876 |
 | Link gold | 567 (39 sorgenti, 55 target) |
-| Override manuali | 16 |
+| Override manuali | 33 |
 | Diagrammi generati | 139 |
 
 `manual_review.json` è vuoto: nessun caso d'uso rimane bloccato da errori di
-normalizzazione. `issues.json` conserva i warning, inclusi i passi con buchi e
-3 relazioni non risolte; non sono correzioni automatiche né link verificati.
+normalizzazione. `issues.json` conserva i warning rilevati, inclusi 2 relazioni
+non risolte e altri segnali del parser; non sono correzioni automatiche né link
+verificati.
 Gli override sono interventi minimi e tracciati, limitati ai campi descritti in
 [`overrides/README.md`](overrides/README.md). Non alterare gli output per far
 passare `scripts/check.py`: se i dati cambiano intenzionalmente, aggiornare i

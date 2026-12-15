@@ -141,7 +141,7 @@
       "additionalProperties": false,
       "required": ["format", "origin", "path"],
       "properties": {
-        "format": {"enum": ["mermaid"]},
+        "format": {"enum": ["mermaid", "xmi"]},
         "origin": {"enum": ["authored", "generated", "extracted"]},
         "path": {"type": "string", "minLength": 1}
       }

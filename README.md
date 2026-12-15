@@ -49,11 +49,30 @@ SpecCheck estende **OpenCode** combinando componenti dichiarativi e strumenti de
 
 ```text
 SpecCheck/
-├── Assets/          # Risorse grafiche e logo del progetto
-├── skills/          # Definizione delle Skill per OpenCode
-├── tools/           # Tool di supporto al parsing e all'analisi
+├── Assets/          # Logo e risorse grafiche
 ├── commands/        # Comandi personalizzati per OpenCode
-├── plugin/          # Plug-in per la dashboard di tracciabilità
-├── scripts/         # Script di installazione unificata (Bash / PowerShell)
-├── tests/           # Suite di test automatici
-└── docs/            # Manuale utente e guida all'estensione
+├── plugins/         # Plugin OpenCode moderno
+├── prototype/       # Implementazione del PoC, dati, documenti e test
+├── scripts/         # Installer e sidecar PowerShell/Bash
+├── skills/          # Workflow riutilizzabili per OpenCode
+└── tools/           # Tool legacy/compatibilità OpenCode
+```
+
+## Verifica rapida del PoC
+
+Dalla radice del repository, installare le dipendenze minime e lanciare i
+controlli sugli artefatti versionati e i test:
+
+```powershell
+python -m pip install -r prototype/requirements.txt
+python prototype/scripts/check.py
+python -m pytest -q
+```
+
+In ambienti POSIX usare `python3` se `python` non è disponibile. Per i comandi
+del flusso UC → requisiti, i benchmark NLI opzionali e il test OpenCode con un
+modello locale, vedere la [guida del prototipo](prototype/README.md).
+
+I test che leggono il corpus originale eANCI richiedono `EANCI_PATH`; senza i
+file sorgente esterni vengono saltati. Il PoC non implementa ancora la verifica
+semantica completa requisiti → codice descritta tra gli obiettivi del prodotto.

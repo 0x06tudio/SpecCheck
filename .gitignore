@@ -3,6 +3,35 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+venv/
+env/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# JavaScript dependencies
+node_modules/
+
+# Generated benchmark reports
+prototype/bench/uc_req_*.json
+
+# Local OpenCode installation (source files live at the repository root)
+/.opencode/
+
+# Local secrets, logs, and operating-system files
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
 
 # Original eANCI inputs are external and must not be committed
 prototype/dataset/eanci/raw/
