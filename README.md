@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="Assets/SpecCheck_Logo.png" alt="SpecCheck Logo" width="220" />
+  <img src="assets/SpecCheck_Logo.png" alt="SpecCheck Logo" width="220" />
   <h1>SpecCheck</h1>
   <p>
     <strong>Verifica automatizzata della tracciabilità end-to-end da Casi d'Uso a Requisiti e Codice Sorgente per OpenCode</strong>
@@ -49,7 +49,7 @@ SpecCheck estende **OpenCode** combinando componenti dichiarativi e strumenti de
 
 ```text
 SpecCheck/
-├── Assets/          # Logo e risorse grafiche
+├── assets/          # Logo e risorse grafiche
 ├── commands/        # Comandi personalizzati per OpenCode
 ├── plugins/         # Plugin OpenCode moderno
 ├── prototype/       # Implementazione del PoC, dati, documenti e test
