@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://0x06tudio.dev/speccheck/uc.schema.json",
-  "title": "Caso d'uso SpecCheck",
+  "title": "Caso d'uso SpecCheck (rappresentazione intermedia, record per caso d'uso)",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -24,48 +24,81 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^UC-[A-Z]+-[0-9]{3}$"
+      "pattern": "^[A-Za-z][A-Za-z0-9_.\\-]*$"
     },
     "artifact_id": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9_-]+$"
+      "pattern": "^[A-Za-z0-9_.\\-]+$"
     },
     "name": {
       "type": "string",
       "minLength": 1
     },
     "formality": {
-      "enum": ["L0", "L1", "L2"]
+      "enum": [
+        "L0",
+        "L1",
+        "L2"
+      ]
     },
     "source": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path", "sha256"],
+      "required": [
+        "path",
+        "sha256"
+      ],
       "properties": {
-        "path": {"type": "string", "minLength": 1},
-        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
       }
     },
     "actors": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["primary", "secondary", "system"],
+      "required": [
+        "primary",
+        "secondary",
+        "system"
+      ],
       "properties": {
         "primary": {
           "type": "array",
-          "items": {"type": "string", "pattern": "^ACT-[A-Z0-9-]+$"}
+          "items": {
+            "type": "string",
+            "pattern": "^ACT-[A-Z0-9-]+$"
+          }
         },
         "secondary": {
           "type": "array",
-          "items": {"type": "string", "pattern": "^ACT-[A-Z0-9-]+$"}
+          "items": {
+            "type": "string",
+            "pattern": "^ACT-[A-Z0-9-]+$"
+          }
         },
-        "system": {"type": "string", "minLength": 1}
+        "system": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
-    "trigger": {"type": ["string", "null"]},
+    "trigger": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
     "preconditions": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     },
     "main_flow": {
       "type": "array",
@@ -73,11 +106,26 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["step", "subject", "action"],
+        "required": [
+          "step",
+          "subject",
+          "action"
+        ],
         "properties": {
-          "step": {"type": "integer", "minimum": 1},
-          "subject": {"type": ["string", "null"]},
-          "action": {"type": "string", "minLength": 1}
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
@@ -86,29 +134,66 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "step", "condition", "outcome"],
+        "required": [
+          "id",
+          "step",
+          "condition",
+          "outcome"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^UC-[A-Z]+-[0-9]{3}\\.A[0-9]{2}$"},
-          "step": {"type": ["integer", "null"]},
-          "condition": {"type": "string", "minLength": 1},
-          "outcome": {"type": "string", "minLength": 1}
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-]+$"
+          },
+          "step": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       }
     },
     "postconditions": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     },
     "quality_reqs": {
       "type": "array",
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "subject", "constraint", "checks"],
+        "required": [
+          "id",
+          "subject",
+          "constraint",
+          "checks"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^QR-[0-9]{2}$"},
-          "subject": {"type": ["string", "null"]},
-          "constraint": {"type": "string", "minLength": 1},
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.\\-]+$"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "constraint": {
+            "type": "string",
+            "minLength": 1
+          },
           "checks": {
             "type": "array",
             "minItems": 1,
@@ -130,25 +215,101 @@
     },
     "includes": {
       "type": "array",
-      "items": {"type": "string", "pattern": "^UC-[A-Z]+-[0-9]{3}$"}
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.\\-]*$"
+      }
     },
     "extends": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
     },
     "diagram": {
-      "type": ["object", "null"],
+      "type": [
+        "object",
+        "null"
+      ],
       "additionalProperties": false,
-      "required": ["format", "origin", "path"],
+      "required": [
+        "format",
+        "origin",
+        "path"
+      ],
       "properties": {
-        "format": {"enum": ["mermaid", "xmi"]},
-        "origin": {"enum": ["authored", "generated", "extracted"]},
-        "path": {"type": "string", "minLength": 1}
+        "format": {
+          "enum": [
+            "mermaid",
+            "xmi",
+            "plantuml"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "authored",
+            "generated",
+            "extracted",
+            "vlm"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
       }
     },
     "notes": {
       "type": "array",
-      "items": {"type": "string"}
+      "items": {
+        "type": "string"
+      }
+    },
+    "description": {
+      "type": "string"
+    },
+    "generalizes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Casi d'uso genitore (relazione di generalizzazione)."
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "extraction_method",
+        "confidence"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "mermaid",
+            "xmi",
+            "plantuml",
+            "markdown",
+            "jsonl",
+            "raster"
+          ]
+        },
+        "extraction_method": {
+          "enum": [
+            "parser",
+            "vlm",
+            "manual"
+          ]
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "derived_from": {
+          "type": "string"
+        }
+      }
     }
   }
 }

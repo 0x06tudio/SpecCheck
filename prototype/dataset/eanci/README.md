@@ -30,11 +30,13 @@ Da `prototype/`, impostare `EANCI_PATH` alla cartella autorizzata ed eseguire:
 
 ```powershell
 $env:EANCI_PATH = "C:\percorso\a\eANCI"
-python -m speccheck.cli all --eanci "$env:EANCI_PATH"
+python -m speccheck.datasets.eanci all --eanci "$env:EANCI_PATH"
 python scripts/check.py
 ```
 
-Il comando `all` rigenera ingestione, normalizzazione, validazione, requisiti,
+La pipeline di preparazione del dataset è separata dal prodotto
+(`speccheck/datasets/eanci/`); per compatibilità resta disponibile anche
+`python -m speccheck.cli all --eanci ...`. Il comando `all` rigenera ingestione, normalizzazione, validazione, requisiti,
 link, split e diagrammi, oltre alla baseline. La CLI registra nel manifest la
 fonte come `eANCI (dataset esterno)`, senza includere il percorso locale. Per
 l'installazione e i test

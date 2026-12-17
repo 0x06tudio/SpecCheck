@@ -1,118 +1,154 @@
-# Prototipo SpecCheck
+# Prototipo SpecCheck (sidecar Python)
 
-Proof of Concept per l'ingestione e la normalizzazione dei casi d'uso eANCI,
-la generazione di diagrammi Mermaid, il retrieval BM25 UC → classi di codice e
-il flusso verticale UC → requisiti con dashboard deterministica. Sono
-disponibili anche embedding e classificazione NLI opzionali. Il confronto
-semantico completo requisiti → codice resta fuori dal perimetro implementato.
+Proof of Concept del sidecar deterministico di SpecCheck: acquisizione dei casi
+d'uso (Mermaid, PlantUML, XMI, schede Markdown), rappresentazione intermedia
+validata, controlli sul modello, confronto casi d'uso → requisiti e dashboard
+delle discrepanze (terminale, JSON, HTML). Il prodotto è indipendente dal
+progetto analizzato; eANCI e iTrust sono i due progetti di collaudo.
 
-## Stato dei dati
-
-Gli artefatti versionati contengono:
-
-- 139 casi d'uso normalizzati e 876 requisiti derivati;
-- 567 link gold, con 39 casi d'uso sorgente e 55 classi target;
-- 139 diagrammi Mermaid generati;
-- Nessun warning di numerazione con buchi e 2 relazioni non risolte. Gli output
-  conservano anche altri warning del parser, senza trasformarli in errori
-  bloccanti.
-
-La baseline BM25 è valutata sui 39 casi d'uso coperti dai link: P@5 0.5641,
-R@5 0.2204, MRR 0.7128, Hit@1 0.5897 e Hit@5 0.8974. È un riferimento
-lessicale inferiore, non un requisito del capitolato né una misura di
-rilevamento delle anomalie.
+Il confronto requisiti → codice resta fuori dal perimetro del PoC (MVP).
 
 ## Requisiti e avvio rapido
 
-Serve Python 3.12. I comandi seguenti partono dalla cartella `prototype/`:
-
-```powershell
-python -m pip install -r requirements.txt
-python scripts/check.py
-python -m pytest -q
-```
-
-In alternativa, dalla radice del repository:
-
-```powershell
-python -m pip install -r prototype/requirements.txt
-python prototype/scripts/check.py
-python -m pytest -q
-```
-
-`scripts/check.py` verifica consistenza, conteggi e baseline del dataset
-versionato; `pytest` esegue test unitari e di regressione. Nel checkout
-verificato la suite ha riportato 28 test superati e 21 test d'integrazione
-saltati.
-
-I controlli sugli artefatti versionati non richiedono i file eANCI originali.
-I test d'integrazione in `tests/test_pipeline.py` vengono saltati se i sorgenti
-non sono disponibili. Per abilitarli, impostare `EANCI_PATH` alla cartella
-esterna contenente `uc/`, `cc/`, `answer_req_code.xml` e `AnswerSet.csv`:
-
-```powershell
-$env:EANCI_PATH = "C:\percorso\a\eANCI"
-python -m pytest -q
-```
-
-In Bash:
+Serve Python 3.10+ (CI su 3.12). Dalla cartella `prototype/`:
 
 ```bash
-export EANCI_PATH="/percorso/autorizzato/eANCI"
-python3 -m pytest -q
+python -m pip install -r requirements.txt
+python scripts/check.py        # coerenza del dataset eANCI versionato
+python -m pytest -q            # 57 test superati, 21 saltati senza EANCI_PATH
 ```
 
-Per rigenerare l'intera pipeline, sempre da `prototype/`:
+I 21 test saltati leggono il corpus eANCI originale; per abilitarli impostare
+`EANCI_PATH` alla cartella esterna con `uc/`, `cc/`, `answer_req_code.xml` e
+`AnswerSet.csv` (con il corpus: 78 test superati).
 
 ```powershell
-python -m speccheck.cli all --eanci "$env:EANCI_PATH"
+$env:EANCI_PATH = "C:\percorso\a\eANCI"; python -m pytest -q
+```
+
+## Organizzazione del codice
+
+| Area | Moduli | Note |
+| --- | --- | --- |
+| Prodotto (sidecar) | `cli.py`, `config.py`, `ingest/`, `model/`, `lang/`, `compare/verify.py`, `report/`, `security.py`, `schema/` | indipendente dal progetto analizzato |
+| Esperimenti | `experiments.py` (`compare-uc-req`, `diagnose-uc-req`), `compare/trace.py`, `compare/entailment.py`, `retrieve/hybrid.py` | retrieval ibrido e NLI opzionali |
+| Dataset di collaudo | `datasets/eanci/` + `normalize/`, `ingest/rtf.py`, `dataset/links.py` | preparazione del toy project eANCI, non usata dal prodotto |
+| Progetti di collaudo | `examples/eanci/`, `examples/itrust/` | stessa struttura da "progetto esterno" |
+
+## Comandi di prodotto
+
+Tutti i comandi si eseguono dalla cartella del progetto analizzato (dove vive
+`.speccheck/config.json`); fuori dal repository usare
+`scripts/speccheck-sidecar.sh` / `.ps1`, che impostano `PYTHONPATH`.
+
+| Comando | Scopo |
+| --- | --- |
+| `init [--use-cases P] [--requirements P] [--docs P] [--language auto\|it\|en] [--force]` | crea `.speccheck/config.json` e il blocco SpecCheck in `AGENTS.md` |
+| `ingest [--input P] [--docs P] [--format json]` | acquisisce i casi d'uso, valida lo schema, salva `.speccheck/ir.json`, riporta le differenze rispetto all'acquisizione precedente |
+| `lint [--input P]` | completezza e coerenza del modello (cicli, attori, scenari, riferimenti pendenti) e prompt injection |
+| `show [--id UC]` | consultazione del modello acquisito |
+| `export --out P [--force]` | esporta l'IR validata |
+| `verify-uc-req [--input P] [--requirements P] [--docs P] [--out R.json] [--html R.html]` | confronto UC → requisiti e dashboard |
+| `dashboard --report R.json [--html R.html]` | riapre un report salvato |
+| `version` | versione del sidecar e del protocollo (handshake del plugin) |
+
+Codici di uscita: `0` ok, `1` errore di input, `2` validazione non superata,
+`3` discrepanze con `--fail-on-discrepancies`.
+
+## Collaudo su due progetti
+
+I due progetti hanno la stessa struttura in `examples/` (vedi
+[`examples/README.md`](examples/README.md)) e si provano con gli stessi comandi.
+
+### eANCI (italiano, XMI + schede Markdown) — `examples/eanci/`
+
+```bash
+cd examples/eanci && export PYTHONPATH=../..
+python -m speccheck.cli ingest && python -m speccheck.cli lint
+python -m speccheck.cli verify-uc-req --requirements benchmark/requirements_anomalies.md \
+  --truth benchmark/truth.json --truth-field matched_reqs_anomalous --html .speccheck/reports/eanci.html
+```
+
+L'esempio è una copia (verificata da un test) degli artefatti generati dalla
+pipeline del dataset in `dataset/eanci/` e `docs/`, che restano la fonte.
+
+| Specifica | Esito | Accuracy |
+| --- | --- | --- |
+| `dev_requirements_clean.md` | 11 `COVERED`, 1 `PARTIAL` (`UC-EA-019.PRE01`: la precondizione "cittadino autenticato" non compare nella specifica, la ground truth la considera coperta), nessun gold plating | 91,7% |
+| `dev_requirements_anomalies.md` | `COVERED=6`, `PARTIAL=3`, `CONTRADICTION=2`, `MISSING=1`, 2 `GOLD_PLATING` | 100% |
+
+Con `--truth` il report include anche la precisione dei collegamenti UC →
+requisiti (`link_metrics`): 88,9% sulla specifica pulita e 92,3% su quella con
+anomalie (recall 100%); i collegamenti in eccesso riguardano `UC-EA-003`.
+
+### iTrust (inglese, PlantUML + schede Markdown, tracce dichiarate) — `examples/itrust/`
+
+```bash
+cd examples/itrust && export PYTHONPATH=../..
+python -m speccheck.cli ingest && python -m speccheck.cli lint
+python -m speccheck.cli verify-uc-req --requirements benchmark/requirements_anomalies.md \
+  --truth benchmark/truth.json --truth-field matched_reqs_anomalous
+```
+
+| Specifica | Esito | Accuracy |
+| --- | --- | --- |
+| `docs/requirements/requirements.md` | 8 `COVERED` | 100% |
+| `benchmark/requirements_anomalies.md` | `COVERED=3`, `PARTIAL=2`, `CONTRADICTION=2`, `MISSING=1`, 1 `GOLD_PLATING`, 1 `DANGLING_TRACE` | 100% |
+
+Gli stessi esiti si ottengono con `--no-declared-traces` (solo tracciamento
+inferito). Il motore non contiene vocabolario di eANCI o iTrust: lingua,
+ruoli degli attori, nomi dei casi d'uso e gestori richiamati vengono ricavati
+dai documenti; il test `test_engine_has_no_project_specific_vocabulary` lo
+impedisce in futuro. Entrambi sono benchmark di sviluppo, non stime di
+generalizzazione: lo split `test` di eANCI (27 UC) non ha ancora una
+specifica indipendente.
+
+## Come funziona la verifica UC → requisiti
+
+1. **Scoping**: per ogni caso d'uso si selezionano i requisiti pertinenti
+   (1-a-molti). Se la specifica dichiara le fonti (`- **Fonte:** UC-01`), i
+   collegamenti dichiarati hanno la precedenza; altrimenti si combinano
+   copertura pesata (IDF) del nome del caso d'uso, BM25 su stem, sovrapposizione
+   dei vincoli di qualità, menzione dell'attore ed eventuali embedding.
+2. **Obblighi**: passi, precondizioni, alternative, postcondizioni e requisiti
+   di qualità del caso d'uso diventano obblighi verificabili.
+3. **Regole** (guidate dal lessico della lingua): esclusione/inversione degli
+   attori, obblighi negati ("senza inviare", "never"), omissioni dichiarate
+   ("senza richiedere conferme"), guardie di stato, conferme dell'utente,
+   controlli di unicità, gestori richiamati per nome (es. `DatiErrati`),
+   riferimenti puntuali (es. "data format 6.4"), soglie numeriche e formati
+   dei vincoli di qualità, copertura lessicale minima.
+4. **NLI opzionale** (`--nli-model`) limitato ai requisiti in scope: può solo
+   confermare una copertura, non dichiarare contraddizioni da sola.
+5. **Esiti**: per UC `COVERED`/`PARTIAL`/`CONTRADICTION`/`MISSING`; per
+   requisito `GOLD_PLATING`/`DANGLING_TRACE`; avvisi `SUSPICIOUS_TRACE` e
+   `UNDECLARED_TRACE` sui collegamenti dichiarati.
+
+## Integrazione OpenCode
+
+Skill, comandi e plugin sono nella radice del repository; l'installazione è
+descritta in [`../docs/manuale_utente.md`](../docs/manuale_utente.md). Il
+plugin registra `speccheck_init`, `speccheck_parse_artifacts`,
+`speccheck_lint`, `speccheck_show` e `speccheck_uc_req`, esegue il sidecar
+nella cartella del progetto analizzato e verifica la versione del protocollo.
+La versione precedente del collegamento è stata provata con OpenCode 2.3.0 e
+un modello locale Ollama (`qwen3-coder:30b`); il plugin attuale è verificato
+con il type-check su `@opencode/plugin` 2.6.1 e con una prova di esecuzione dei
+tool su iTrust.
+
+## Rigenerazione del dataset eANCI
+
+```bash
+python -m speccheck.datasets.eanci all --eanci "$EANCI_PATH"
 python scripts/check.py
 ```
 
-`all` aggiorna gli artefatti in `dataset/eanci/`, `docs/diagrammi/generated/`
-e `bench/baseline.json`. Il dataset eANCI completo non è incluso nel repository:
-una rigenerazione da zero richiede quindi l'accesso autorizzato ai file originali.
+Con il corpus originale, la rigenerazione produce artefatti identici a quelli
+versionati (`dataset/eanci/`, `docs/diagrammi/`, `docs/uc_markdown/`,
+`bench/baseline.json`). Per compatibilità `python -m speccheck.cli all --eanci`
+resta disponibile. Il dataset completo non è incluso nel repository.
 
-## Comandi per verificare il flusso UC → requisiti
-
-Dalla cartella `prototype/`, eseguire la verifica deterministica sul benchmark
-pulito e su quello con anomalie. La dashboard viene stampata nel terminale; la
-ground truth seleziona i casi annotati e permette di confrontare gli esiti
-attesi:
-
-```powershell
-python -m speccheck.cli verify-uc-req `
-  --input docs/diagrammi/xmi/eanci_dev.xmi `
-  --docs docs/uc_markdown `
-  --requirements dataset/eanci/benchmark/dev_requirements_clean.md `
-  --truth dataset/eanci/benchmark/dev_anomalies_truth.json `
-  --truth-field matched_reqs_clean `
-  --format terminal
-
-python -m speccheck.cli verify-uc-req `
-  --input docs/diagrammi/xmi/eanci_dev.xmi `
-  --docs docs/uc_markdown `
-  --requirements dataset/eanci/benchmark/dev_requirements_anomalies.md `
-  --truth dataset/eanci/benchmark/dev_anomalies_truth.json `
-  --truth-field matched_reqs_anomalous `
-  --format terminal
-```
-
-Per salvare un report aggiungere, per esempio, `--out
-bench/uc_req_verify_clean.json`; i report `bench/uc_req_*.json` sono generati
-localmente e ignorati da Git. Questa verifica senza modelli è la prova più
-rapida del flusso verticale. Il test `dev` è un benchmark di sviluppo, non una
-stima di generalizzazione.
-
-Con gli artefatti attuali, il run pulito restituisce 11 `COVERED` e un
-`PARTIAL` (`UC-EA-019.PRE01`), senza contraddizioni né requisiti non tracciati.
-Il run anomalo restituisce `COVERED=6`, `PARTIAL=3`, `CONTRADICTION=2` e
-`MISSING=1`, oltre a due requisiti `GOLD_PLATING`; la sua accuracy rispetto
-alla ground truth versionata è 100%. Questi risultati controllano che il flusso
-produca gli esiti attesi su questo benchmark, non la generalizzazione su dati
-nuovi.
-
-## Confronto semantico UC → requisiti
+## Esperimenti: confronto semantico e diagnosi NLI
 
 Il comando `compare-uc-req` legge i requisiti indipendenti da heading Markdown
 `### RF-... — Titolo` / `### RNF-... — Titolo`, propone i requisiti più
@@ -216,6 +252,40 @@ segmentazione non garantisce di isolare ogni singola condizione dentro un
 requisito lungo e la qualità dipende dal checkpoint scelto. Prima di
 interpretare le metriche, revisionare report ed errori sul benchmark.
 
+### Risultati sperimentali con modelli NLI reali
+
+> Misure raccolte prima della generalizzazione del motore (versione 0.1);
+> vanno ripetute con la versione corrente prima di essere citate.
+
+Per ripetere la verifica combinata sullo split `dev` pulito:
+
+```powershell
+python -m speccheck.cli verify-uc-req `
+  --input docs/diagrammi/xmi/eanci_dev.xmi `
+  --docs docs/uc_markdown `
+  --requirements dataset/eanci/benchmark/dev_requirements_clean.md `
+  --semantic-model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 `
+  --nli-model MoritzLaurer/mDeBERTa-v3-base-mnli-xnli `
+  --device auto `
+  --out bench/uc_req_verify_semantic_clean.json
+```
+
+`--device auto` usa CUDA quando PyTorch la rileva e altrimenti usa CPU; si può
+impostare `cuda` esplicitamente solo se è disponibile una build CUDA di PyTorch.
+La prova con i checkpoint reali ha eseguito NLI e retrieval ibrido, ma non ha
+superato il controllo sul corpus pulito: NLI da solo ha classificato
+`UC-EA-018` come `CONTRADICTION`; con retrieval ibrido sono risultati
+`CONTRADICTION` sia `UC-EA-018` sia `UC-EA-032` (accuracy `0.8333` su 12 UC
+attesi `COVERED`). Inoltre `UC-EA-019.PRE01` risulta `COVERED` con copertura
+lessicale del 33% su `RF-DEV-04`. Sono falsi positivi da revisionare, non prove
+che il modello sia pronto all'uso. Non tarare le soglie su questi soli esempi:
+serve una ground truth indipendente per la valutazione finale.
+
+Sul `dev` anomalo, retrieval ibrido + NLI ha ottenuto accuracy `0.9167` e
+macro-F1 `0.90` su 12 UC; un UC atteso `PARTIAL` è stato classificato
+`CONTRADICTION`. Sono risultati esplorativi sul benchmark di sviluppo, non una
+stima di generalizzazione.
+
 ## Copia pulita e flusso Git
 
 Se si trasferisce il prototipo in un altro clone, copiare il contenuto senza
@@ -259,146 +329,16 @@ git push -u origin feat/readme-ci
 gh pr create --base main --head feat/readme-ci --title "Aggiorna README e CI del prototipo"
 ```
 
-## Flusso verticale UC → Requisiti → Dashboard e Sidecar OpenCode
-
-Oltre alla pipeline sperimentale di benchmark (`compare-uc-req` e `diagnose-uc-req`),
-SpecCheck espone un flusso verticale completo che importa diagrammi Mermaid (`.mmd`),
-modelli UML/XMI (`.xmi`) o schede Markdown (`UC-*.md`), esegue il confronto
-strutturale e semantico con le specifiche (con scoping per caso d'uso, controllo
-attori, negazioni, vincoli di qualità e rilevamento `GOLD_PLATING`) e stampa la
-dashboard deterministica delle discrepanze nel terminale:
-
-```powershell
-# 1. Importazione diagrammi XMI/Mermaid + documentazione UC opzionale in JSONL validato
-python -m speccheck.cli import-diagrams `
-  --input docs/diagrammi/xmi/eanci_dev.xmi `
-  --docs docs/uc_markdown `
-  --out bench/dev_imported_uc.jsonl
-
-# 2. Flusso verticale completo: import -> verifica -> dashboard a terminale (+ JSON opzionale)
-python -m speccheck.cli verify-uc-req `
-  --input docs/diagrammi/xmi/eanci_dev.xmi `
-  --docs docs/uc_markdown `
-  --requirements dataset/eanci/benchmark/dev_requirements_anomalies.md `
-  --truth dataset/eanci/benchmark/dev_anomalies_truth.json `
-  --truth-field matched_reqs_anomalous `
-  --out bench/uc_req_verify_anomalies.json
-
-# 3. Riapertura della dashboard da un report JSON salvato
-python -m speccheck.cli dashboard --report bench/uc_req_verify_anomalies.json
-```
-
-### Sidecar per OpenCode
-
-Il flusso verticale è esposto come sidecar deterministico nella radice del repository:
-
-- Script sidecar: `scripts/speccheck-sidecar.ps1` / `scripts/speccheck-sidecar.sh`
-- Skill, command, tool e plugin OpenCode: `skills/speccheck-uc-req/SKILL.md`,
-  `commands/speccheck-uc-req.md`, `tools/speccheck_uc_req.ts`,
-  `plugins/speccheck.ts`
-- Installazione nel progetto OpenCode (`.opencode/`): `scripts/install-opencode.ps1` /
-  `scripts/install-opencode.sh`
-
-Per provare l'integrazione in un clone del repository, dalla radice:
-
-```powershell
-.\scripts\install-opencode.ps1
-$env:SPECCHECK_ROOT = (Get-Location).Path
-opencode
-```
-
-In Bash:
-
-```bash
-bash scripts/install-opencode.sh
-export SPECCHECK_ROOT="$(pwd)"
-opencode
-```
-
-Nella sessione OpenCode eseguire `/speccheck-uc-req`: per impostazione
-predefinita usa i requisiti `dev` con anomalie. Per ripetere entrambe le prove,
-indicare al comando i percorsi relativi alla radice del repository:
-
-```text
-/speccheck-uc-req usa input prototype/docs/diagrammi/xmi/eanci_dev.xmi, docs prototype/docs/uc_markdown e requirements prototype/dataset/eanci/benchmark/dev_requirements_clean.md
-/speccheck-uc-req usa input prototype/docs/diagrammi/xmi/eanci_dev.xmi, docs prototype/docs/uc_markdown e requirements prototype/dataset/eanci/benchmark/dev_requirements_anomalies.md
-```
-
-Per installare in un progetto OpenCode esterno, usare `.\scripts\install-opencode.ps1
--Target C:\percorso\progetto` in PowerShell oppure
-`bash scripts/install-opencode.sh /percorso/progetto` in Bash; impostare poi
-`SPECCHECK_ROOT` al percorso del clone SpecCheck prima di avviare OpenCode. Il
-modello di conversazione (ad esempio un modello locale tramite Ollama) è
-configurato in OpenCode; non sostituisce i modelli NLI/embedding opzionali
-usati dalla pipeline Python.
-
-### Verifica del PoC
-
-Per ripetere la verifica combinata sullo split `dev` pulito:
-
-```powershell
-python -m speccheck.cli verify-uc-req `
-  --input docs/diagrammi/xmi/eanci_dev.xmi `
-  --docs docs/uc_markdown `
-  --requirements dataset/eanci/benchmark/dev_requirements_clean.md `
-  --semantic-model sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 `
-  --nli-model MoritzLaurer/mDeBERTa-v3-base-mnli-xnli `
-  --device auto `
-  --out bench/uc_req_verify_semantic_clean.json
-```
-
-`--device auto` usa CUDA quando PyTorch la rileva e altrimenti usa CPU; si può
-impostare `cuda` esplicitamente solo se è disponibile una build CUDA di PyTorch.
-La prova con i checkpoint reali ha eseguito NLI e retrieval ibrido, ma non ha
-superato il controllo sul corpus pulito: NLI da solo ha classificato
-`UC-EA-018` come `CONTRADICTION`; con retrieval ibrido sono risultati
-`CONTRADICTION` sia `UC-EA-018` sia `UC-EA-032` (accuracy `0.8333` su 12 UC
-attesi `COVERED`). Inoltre `UC-EA-019.PRE01` risulta `COVERED` con copertura
-lessicale del 33% su `RF-DEV-04`. Sono falsi positivi da revisionare, non prove
-che il modello sia pronto all'uso. Non tarare le soglie su questi soli esempi:
-serve una ground truth indipendente per la valutazione finale.
-
-Sul `dev` anomalo, retrieval ibrido + NLI ha ottenuto accuracy `0.9167` e
-macro-F1 `0.90` su 12 UC; un UC atteso `PARTIAL` è stato classificato
-`CONTRADICTION`. Sono risultati esplorativi sul benchmark di sviluppo, non una
-stima di generalizzazione.
-
-L'importazione è stata eseguita sui 139 diagrammi XMI e sui 139 Mermaid
-generati presenti nel repository. È stato aggiunto anche un test XMI con
-namespace UML alternativo ed elementi tipizzati direttamente nei tag; non
-sostituisce la prova su un file realmente esportato da un tool UML esterno.
-
-La suite corrente riporta 28 test superati e 21 test d'integrazione saltati.
-I 21 test richiedono i sorgenti eANCI originali tramite `EANCI_PATH`; i file
-normalizzati versionati non li sostituiscono. Lo split `test` contiene 27 UC,
-ma il repository non include per questi una specifica indipendente e una
-ground truth: un run costruito dai requisiti derivati dagli stessi UC è solo
-uno smoke test della pipeline, non una valutazione held-out.
-
-Gli installer PowerShell/Bash e il sidecar sono stati provati; il wrapper Bash
-è stato verificato anche sotto WSL. L'integrazione è stata eseguita con
-OpenCode 2.3.0 e un modello locale Ollama (`qwen3-coder:30b`): skill, comando,
-plugin e tool hanno invocato il sidecar sul benchmark `dev` pulito, con 11 casi
-d'uso `COVERED` e un `PARTIAL` (`UC-EA-019.PRE01`), senza `CONTRADICTION`, UC
-`MISSING` o requisiti non tracciati. È una prova funzionale del collegamento,
-non una validazione generale della qualità del modello. Il modello Ollama
-orchestra la chiamata OpenCode; non è il checkpoint NLI della pipeline.
-
-Sono stati inoltre importati due esempi pubblici esterni: un XMI Papyrus con
-6 casi d'uso e un diagramma Mermaid `usecase-beta` del
-[progetto Service Ride](https://github.com/Service-Ride-Project/dokumen/blob/main/skpl/Use%20Case%20Diagram.mmd),
-che ha prodotto 34 casi d'uso validi secondo lo schema. Queste prove coprono
-due sintassi esterne, non la compatibilità con ogni tool UML.
-
 ## Limiti attuali
 
-- Non esiste ancora il confronto requisiti↔codice (previsto nella fase successiva).
-- L'NLI opzionale (`--nli-model`) viene applicato ai soli requisiti in-scope per
-  evitare falsi conflitti su requisiti estranei, ma resta un segnale di supporto.
-- Non sono disponibili diagrammi authored verificati nella cartella
-  `docs/diagrammi/authored/`; i 139 diagrammi attualmente versionati sono
-  quelli generati dal prototipo.
+- Il confronto requisiti ↔ codice non è ancora implementato (MVP); è
+  disponibile solo la baseline di retrieval BM25 UC → classi su eANCI.
+- Lingue supportate dal lessico: italiano e inglese.
+- L'acquisizione da immagini è guidata dalla skill (trascrizione del modello)
+  e va sempre verificata; la lettura di PDF non è implementata.
+- Le regole sono state messe a punto sui benchmark di sviluppo: serve una
+  valutazione held-out prima di trarre conclusioni sull'accuratezza.
 
-Per dettagli sulla provenienza e sui file del corpus, consultare
-[`dataset/eanci/README.md`](dataset/eanci/README.md); per baseline e diagrammi,
-vedere i rispettivi README nelle cartelle.
+Per provenienza e struttura del corpus eANCI vedere
+[`dataset/eanci/README.md`](dataset/eanci/README.md); per baseline e diagrammi
+i README nelle rispettive cartelle.

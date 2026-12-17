@@ -1,14 +1,16 @@
 ---
-description: Verifica la tracciabilità tra diagrammi UC (Mermaid/XMI/Markdown) e specifiche dei requisiti tramite il sidecar SpecCheck.
+description: Verifica la tracciabilità casi d'uso → requisiti del progetto corrente e mostra la dashboard delle discrepanze SpecCheck.
 ---
 
-Esegui il flusso verticale SpecCheck UC -> Requisiti usando il tool `speccheck_uc_req` (oppure `scripts/speccheck-sidecar` con `verify-uc-req`).
+Usa la skill `speccheck-uc-req`.
 
-Parametri ricevuti: `$ARGUMENTS`
+Parametri forniti dall'utente: `$ARGUMENTS`
 
-Se l'utente non specifica percorsi espliciti, proponi o usa i percorsi del benchmark corrente:
-- `input`: `prototype/docs/diagrammi/xmi/eanci_dev.xmi`
-- `docs`: `prototype/docs/uc_markdown`
-- `requirements`: `prototype/dataset/eanci/benchmark/dev_requirements_anomalies.md`
+- Se l'utente indica percorsi (casi d'uso, schede, requisiti, report HTML),
+  passali al tool `speccheck_uc_req` (`input`, `docs`, `requirements`, `html`).
+- Altrimenti usa i default di `.speccheck/config.json`; se la configurazione
+  non esiste, chiedi i percorsi e proponi `/speccheck-init`.
 
-Restituisci integralmente la dashboard delle discrepanze prodotta dal sidecar e riassumi i punti critici rilevati (`CONTRADICTION`, `PARTIAL`, `MISSING`, `GOLD_PLATING`).
+Restituisci integralmente la dashboard prodotta dal tool, poi riassumi i punti
+critici per gravità (`CONTRADICTION`, `MISSING`, `PARTIAL`, `GOLD_PLATING`,
+`DANGLING_TRACE`) citando gli obblighi coinvolti. Non modificare alcun file.
