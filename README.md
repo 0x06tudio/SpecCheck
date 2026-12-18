@@ -16,32 +16,58 @@
 
 Con la diffusione dello sviluppo assistito da Large Language Models (*agentic coding*), la generazione del codice sorgente ha raggiunto velocità elevate, spostando il vero collo di bottiglia dalla scrittura alla **verifica** della correttezza semantica e funzionale rispetto alle specifiche iniziali.
 
-**SpecCheck** nasce per colmare questo divario estendendo l'agente di *harness* **OpenCode** con un sistema integrato di controllo della tracciabilità end-to-end. Il sistema non si occupa di generare codice applicativo, bensì di validare in modo strutturato che:
-1. Ogni **caso d'uso** raccolto in fase di analisi trovi effettiva corrispondenza nelle **specifiche dei requisiti**.
-2. Il **codice sorgente** implementi fedelmente il comportamento definito dai **requisiti** e dai **casi d'uso** di partenza.
+**SpecCheck** estende l'agente di *harness* **OpenCode** con un sistema di controllo della tracciabilità. Non genera codice: verifica in modo strutturato che
 
----
+1. ogni **caso d'uso** trovi corrispondenza nelle **specifiche dei requisiti**;
+2. il **codice sorgente** implementi il comportamento dei **requisiti** (fase MVP).
 
-## Funzionalità principali
-
-* **Analisi dei Casi d'Uso:** acquisizione dei diagrammi dei casi d'uso (formati testuali/strutturati come Mermaid o XMI e relative immagini) e della documentazione descrittiva associata.
-* **Allineamento Casi d'Uso → Requisiti:** confronto semantico tra casi d'uso e specifiche dei requisiti per verificare la copertura completa e segnalare eventuali incongruenze o omissioni.
-* **Verifica Requisiti → Codice Sorgente:** ispezione del comportamento del programma a partire dal codice sorgente e confronto con quanto prescritto dalle specifiche formali.
-* **Dashboard di Tracciabilità e Discrepanze:** reportistica sullo stato di avanzamento dell'implementazione (tramite interfaccia TUI su terminale ed eventuale vista grafica HTML) con evidenza immediata delle discrepanze rilevate.
-* **Installazione Unificata:** distribuzione del pacchetto come prodotto unico installabile tramite script dedicato (`bash` / `PowerShell`).
+> **Stato: Proof of Concept (RTB, 18/12/2026).** Il PoC copre acquisizione dei
+> casi d'uso, confronto deterministico/semantico casi d'uso → requisiti,
+> dashboard a terminale (e HTML) e integrazione OpenCode con installazione
+> unificata. Il confronto requisiti → codice è previsto per l'MVP.
+> Dettaglio in [`docs/stato_poc.md`](docs/stato_poc.md).
 
 ---
 
 ## Architettura
 
-SpecCheck estende **OpenCode** combinando componenti dichiarativi e strumenti deterministici:
+SpecCheck segue il modello "comandi + skill + eseguibile di appoggio" indicato
+dal capitolato (come OpenSpec): l'LLM orchestra, un **sidecar** deterministico
+in Python esegue parsing e verifica.
 
-| Componente | Ruolo nel sistema |
+| Componente | Ruolo |
 | :--- | :--- |
-| **Skills** | Definiscono i workflow di analisi, confronto semantico e validazione tra artefatti (casi d'uso, specifiche e codice). |
-| **Tools** | Forniscono capacità operative per il parsing strutturato dei file di progetto, dei diagrammi e dei sorgenti. |
-| **Commands** | Espongono comandi rapidi invocabili dall'utente all'interno dell'ambiente OpenCode. |
-| **Plug-in / Dashboard** | Elabora in modo deterministico lo stato della tracciabilità e presenta il riepilogo delle discrepanze. |
+| **Skill** (`skills/`) | Workflow per l'agente: quando e come usare i tool, come interpretare gli esiti, acquisizione sperimentale da immagini. |
+| **Comandi** (`commands/`) | `/speccheck-init`, `/speccheck-ingest`, `/speccheck-uc-req`, `/speccheck-dashboard`. |
+| **Plugin** (`plugins/speccheck.ts`) | Registra i tool `speccheck_init`, `speccheck_parse_artifacts`, `speccheck_lint`, `speccheck_show`, `speccheck_uc_req` e li collega al sidecar (handshake di versione del protocollo). |
+| **Sidecar** (`prototype/speccheck`, `scripts/speccheck-sidecar.*`) | CLI one-shot: acquisizione → rappresentazione intermedia (IR) → controlli → verifica → dashboard/JSON/HTML. |
+| **Installer** (`scripts/install-opencode.*`) | Installazione unitaria in un progetto o globale, con ambiente Python opzionale. |
+
+```text
+ diagrammi UC (.mmd .puml .xmi .png*)      requisiti (.md)
+ schede UC (.md)                                 │
+        │  ingest (parser deterministici)        │
+        ▼                                        ▼
+   IR JSON validata ──► lint ──► verify-uc-req (scoping + regole + NLI opz.)
+   (.speccheck/ir.json)                          │
+                                                 ▼
+                          dashboard terminale · report JSON · report HTML
+```
+`*` immagini: trascrizione sperimentale tramite il modello (skill `speccheck-ingest`).
+
+### Indipendenza dal progetto analizzato
+
+Il prodotto non contiene vocabolario di un progetto specifico (un test lo
+verifica): lingua (italiano/inglese, rilevata automaticamente), pattern degli
+identificativi, percorsi e alias degli attori sono configurati in
+`.speccheck/config.json` nel progetto esterno; ruoli degli attori e nomi dei
+casi d'uso vengono ricavati dal modello acquisito. Il PoC è validato su due
+progetti diversi:
+
+| Progetto | Lingua | Formati | Esito sulla specifica con anomalie |
+| --- | --- | --- | --- |
+| eANCI (12 UC dev) | italiano | XMI + schede Markdown | accuracy 100% (6 COVERED, 3 PARTIAL, 2 CONTRADICTION, 1 MISSING, 2 gold plating); 11/12 sulla specifica pulita |
+| iTrust (8 UC) | inglese | PlantUML + schede Markdown, tracciamento dichiarato | accuracy 100% (3/2/2/1, 1 gold plating, 1 traccia pendente); 8/8 sulla specifica pulita |
 
 ---
 
@@ -50,29 +76,42 @@ SpecCheck estende **OpenCode** combinando componenti dichiarativi e strumenti de
 ```text
 SpecCheck/
 ├── assets/          # Logo e risorse grafiche
-├── commands/        # Comandi personalizzati per OpenCode
-├── plugins/         # Plugin OpenCode moderno
-├── prototype/       # Implementazione del PoC, dati, documenti e test
-├── scripts/         # Installer e sidecar PowerShell/Bash
-├── skills/          # Workflow riutilizzabili per OpenCode
-└── tools/           # Tool legacy/compatibilità OpenCode
+├── commands/        # Comandi OpenCode (/speccheck-*)
+├── docs/            # Manuale utente, manuale di estensione, stato del PoC
+├── plugins/         # Plugin OpenCode (API V2)
+├── prototype/       # Sidecar Python, test, dataset eANCI e progetti di collaudo (examples/eanci, examples/itrust)
+├── scripts/         # Installer e wrapper del sidecar (Bash/PowerShell)
+├── skills/          # Skill OpenCode
+└── tools/           # Tool per OpenCode V1 (compatibilità)
 ```
 
-## Verifica rapida del PoC
+## Avvio rapido
 
-Dalla radice del repository, installare le dipendenze minime e lanciare i
-controlli sugli artefatti versionati e i test:
+```bash
+# 1. Installazione nel progetto da verificare (crea .venv in SpecCheck)
+bash scripts/install-opencode.sh /percorso/progetto --venv --init
+# PowerShell: .\scripts\install-opencode.ps1 -Target C:\percorso\progetto -Venv -Init
 
-```powershell
+# 2. Uso da OpenCode, nella cartella del progetto
+opencode   # poi: /speccheck-ingest  e  /speccheck-uc-req
+
+# 3. Oppure direttamente dal terminale (sidecar)
+cd /percorso/progetto
+bash /percorso/SpecCheck/scripts/speccheck-sidecar.sh ingest
+bash /percorso/SpecCheck/scripts/speccheck-sidecar.sh verify-uc-req --html .speccheck/reports/report.html
+```
+
+Guida completa: [`docs/manuale_utente.md`](docs/manuale_utente.md).
+Estendere SpecCheck (nuovi formati, lingue, tool): [`docs/manuale_estensione.md`](docs/manuale_estensione.md).
+
+## Verifica del PoC
+
+```bash
 python -m pip install -r prototype/requirements.txt
-python prototype/scripts/check.py
-python -m pytest -q
+python prototype/scripts/check.py     # coerenza del dataset eANCI versionato
+python -m pytest -q                   # test unitari, di integrazione e di portabilità
 ```
 
-In ambienti POSIX usare `python3` se `python` non è disponibile. Per i comandi
-del flusso UC → requisiti, i benchmark NLI opzionali e il test OpenCode con un
-modello locale, vedere la [guida del prototipo](prototype/README.md).
-
-I test che leggono il corpus originale eANCI richiedono `EANCI_PATH`; senza i
-file sorgente esterni vengono saltati. Il PoC non implementa ancora la verifica
-semantica completa requisiti → codice descritta tra gli obiettivi del prodotto.
+Senza i sorgenti originali eANCI la suite esegue 57 test e ne salta 21 (quelli
+che richiedono `EANCI_PATH`); con `EANCI_PATH` impostato vengono eseguiti tutti
+i 78 test. Dettagli e benchmark: [`prototype/README.md`](prototype/README.md).

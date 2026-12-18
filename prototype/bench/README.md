@@ -16,7 +16,7 @@ Rigenerare da `prototype/`, dopo aver impostato `EANCI_PATH` sulla copia
 autorizzata dei dati originali:
 
 ```powershell
-python -m speccheck.cli bench --eanci "$env:EANCI_PATH"
+python -m speccheck.datasets.eanci bench --eanci "$env:EANCI_PATH"
 ```
 
 Questi valori misurano il retrieval (P@5/R@5/MRR/Hit), non la classificazione

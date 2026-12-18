@@ -21,9 +21,18 @@ node_modules/
 
 # Generated benchmark reports
 prototype/bench/uc_req_*.json
+prototype/bench/uc_req_*.html
+
+# SpecCheck workspace artefacts (IR e report generati nei progetti)
+**/.speccheck/ir.json
+**/.speccheck/reports/
+
+# Ambiente virtuale creato dall'installer
+.venv/
 
 # Local OpenCode installation (source files live at the repository root)
 /.opencode/
+**/.opencode/
 
 # Local secrets, logs, and operating-system files
 .env

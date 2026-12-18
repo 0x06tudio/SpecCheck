@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "name": "eANCI (sottoinsieme dev)",
+    "language": "it"
+  },
+  "paths": {
+    "use_cases": "docs/use_cases",
+    "docs": null,
+    "requirements": "docs/requirements",
+    "workspace": ".speccheck"
+  }
+}

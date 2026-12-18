@@ -1,0 +1,39 @@
+@startuml
+' Diagramma dei casi d'uso di un sottoinsieme di iTrust (CoEST), riscritto in PlantUML
+' per validare SpecCheck su un progetto diverso da eANCI (lingua inglese).
+left to right direction
+actor "HCP" as HCP
+actor "LHCP" as LHCP
+actor "Patient" as Patient
+actor "Administrator" as Admin
+LHCP --|> HCP
+
+rectangle "iTrust Medical Records" {
+  usecase "UC1 Create patient" as UC1
+  usecase "UC2 Create personnel" as UC2
+  usecase "UC3 Authenticate user" as UC3
+  usecase "UC4 Edit demographics" as UC4
+  usecase "UC10 Enter personal health record" as UC10
+  usecase "UC22 Schedule appointment" as UC22
+  usecase "UC28 View my patients" as UC28
+  usecase "UC33 Refer patient" as UC33
+}
+
+HCP --> UC1
+Admin --> UC2
+Patient --> UC3
+HCP --> UC3
+Patient --> UC4
+HCP --> UC10
+LHCP --> UC22
+LHCP --> UC28
+HCP --> UC33
+
+UC1 ..> UC3 : <<include>>
+UC2 ..> UC3 : <<include>>
+UC4 ..> UC3 : <<include>>
+UC10 ..> UC3 : <<include>>
+UC22 ..> UC3 : <<include>>
+UC28 ..> UC3 : <<include>>
+UC33 ..> UC3 : <<include>>
+@enduml

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://0x06tudio.dev/speccheck/ir.schema.json",
+  "title": "Rappresentazione intermedia di progetto SpecCheck",
+  "type": "object",
+  "required": ["schema_version", "generator", "sources", "actors", "use_cases", "relations", "diagnostics"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "generator": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {"name": {"type": "string"}, "version": {"type": "string"}}
+    },
+    "project": {"type": ["string", "null"]},
+    "system_name": {"type": ["string", "null"]},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "format"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+          "format": {"enum": ["mermaid", "plantuml", "xmi", "markdown", "jsonl"]},
+          "use_cases": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^ACT-[A-Z0-9-]+$"},
+          "name": {"type": "string"}
+        }
+      }
+    },
+    "use_cases": {"type": "array", "items": {"$ref": "uc.schema.json"}},
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "target_id", "kind"],
+        "properties": {
+          "source_id": {"type": "string"},
+          "target_id": {"type": "string"},
+          "kind": {"enum": ["association", "include", "extend", "generalization"]}
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": ["warnings", "errors"],
+      "properties": {
+        "warnings": {"type": "array", "items": {"type": "string"}},
+        "errors": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

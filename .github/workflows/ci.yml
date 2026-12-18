@@ -9,14 +9,44 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: prototype
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: python scripts/check.py
-      - run: python -m pytest -q
+      - name: Dipendenze
+        run: pip install -r prototype/requirements.txt
+      - name: Coerenza del dataset eANCI versionato
+        run: python prototype/scripts/check.py
+      - name: Test automatici
+        run: python -m pytest -q
+      - name: Prova del sidecar su eANCI (progetto di collaudo)
+        working-directory: prototype/examples/eanci
+        run: |
+          bash ../../../scripts/speccheck-sidecar.sh ingest
+          bash ../../../scripts/speccheck-sidecar.sh lint
+          bash ../../../scripts/speccheck-sidecar.sh verify-uc-req --no-color \
+            --requirements benchmark/requirements_anomalies.md \
+            --truth benchmark/truth.json --truth-field matched_reqs_anomalous
+      - name: Prova del sidecar su un progetto esterno (iTrust)
+        working-directory: prototype/examples/itrust
+        run: |
+          bash ../../../scripts/speccheck-sidecar.sh ingest
+          bash ../../../scripts/speccheck-sidecar.sh lint
+          bash ../../../scripts/speccheck-sidecar.sh verify-uc-req --no-color --fail-on-discrepancies
+
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installazione in un progetto di prova
+        run: |
+          cp -r prototype/examples/itrust /tmp/progetto
+          bash scripts/install-opencode.sh /tmp/progetto --venv
+          test -f /tmp/progetto/.opencode/plugins/speccheck.ts
+          test -f /tmp/progetto/.opencode/skills/speccheck-uc-req/SKILL.md
+          grep -q '"protocol": "1.0"' /tmp/progetto/.opencode/speccheck.json
+          bash scripts/install-opencode.sh /tmp/progetto --uninstall

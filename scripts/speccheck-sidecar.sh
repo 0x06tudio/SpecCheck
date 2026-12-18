@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Esegue il sidecar SpecCheck mantenendo la cartella corrente (il progetto analizzato).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,4 +15,5 @@ else
 fi
 
 export PYTHONPATH="${PROTOTYPE_DIR}${PYTHONPATH:+:${PYTHONPATH}}"
+export PYTHONIOENCODING="utf-8"
 exec "${PYTHON}" -m speccheck.cli "$@"
