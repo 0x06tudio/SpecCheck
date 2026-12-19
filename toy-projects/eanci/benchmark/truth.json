@@ -1,0 +1,287 @@
+{
+  "benchmark_id": "eanci-dev-uc-req-v2",
+  "description": "Esiti attesi sui 12 UC del sottoinsieme dev di eANCI (split seed 42) per le tre varianti della specifica.",
+  "variants": {
+    "healthy": {
+      "use_cases": "healthy/docs/use_cases",
+      "requirements": "healthy/docs/requirements/requirements.md",
+      "expected_gold_plating": [],
+      "expected_dangling_traces": []
+    },
+    "trimmed": {
+      "use_cases": "trimmed/docs/use_cases",
+      "requirements": "trimmed/docs/requirements/requirements.md",
+      "removed_use_cases": [
+        "UC-EA-012"
+      ],
+      "removed_requirements": [
+        "RNF-DEV-01",
+        "RF-DEV-11"
+      ],
+      "expected_gold_plating": [
+        {
+          "req_id": "RF-DEV-02",
+          "reason": "Deriva da UC-EA-012, rimosso dai casi d'uso."
+        }
+      ],
+      "expected_dangling_traces": []
+    },
+    "anomalous": {
+      "use_cases": "healthy/docs/use_cases",
+      "requirements": "benchmark/requirements_anomalies.md",
+      "expected_gold_plating": [
+        {
+          "req_id": "RF-GP-01",
+          "reason": "Esportazione report statistico PDF firmato PAdES non derivata da alcun caso d'uso eANCI."
+        },
+        {
+          "req_id": "RNF-GP-02",
+          "reason": "Autenticazione SPID/CIE non prevista nei casi d'uso di eANCI."
+        }
+      ],
+      "expected_dangling_traces": []
+    }
+  },
+  "use_cases": [
+    {
+      "uc_id": "UC-EA-003",
+      "artifact_id": "EA3",
+      "name": "AutenticazioneImpiegato",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-01",
+        "RNF-DEV-01"
+      ],
+      "expected_trimmed_status": "PARTIAL",
+      "matched_reqs_trimmed": [
+        "RF-DEV-01"
+      ],
+      "defects_trimmed": [
+        "Rimosso RNF-DEV-01: i vincoli su username e password non sono più specificati."
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-01",
+        "RNF-ANOM-01"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-006",
+      "artifact_id": "EA6",
+      "name": "InserimentoCittadino",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-05",
+        "RNF-DEV-03"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-05",
+        "RNF-DEV-03"
+      ],
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-05"
+      ],
+      "defects_anomalous": [
+        "Omessa verifica di unicita'/duplicato del cittadino con attivazione di DatiErrati (S04 / postcondizione).",
+        "Omesso vincolo QR-07 su ID Nucleo Familiare (esistenza nel sistema, solo numerico, > 0)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-012",
+      "artifact_id": "EA12",
+      "name": "ModificaEMailAmministratore",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-02"
+      ],
+      "expected_trimmed_status": null,
+      "matched_reqs_trimmed": [],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-02"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-018",
+      "artifact_id": "EA18",
+      "name": "ModificaPasswordImpiegato",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-03"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-03"
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-03"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-019",
+      "artifact_id": "EA19",
+      "name": "RecuperaPasswordCittadino",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-04",
+        "RNF-DEV-02"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-04",
+        "RNF-DEV-02"
+      ],
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-04"
+      ],
+      "defects_anomalous": [
+        "Omessa richiesta e validazione del codice Carta d'Identita' (S02 e QR-02: formato XXnnnnnnn, 9 caratteri)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-028",
+      "artifact_id": "EA28",
+      "name": "CancellaPratica",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-08"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-08"
+      ],
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-07"
+      ],
+      "defects_anomalous": [
+        "Omessa richiesta di conferma esplicita al cittadino (S02-S03).",
+        "Rimossa la guardia che la pratica non sia gia' stata inizializzata (S01)."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-029",
+      "artifact_id": "EA29",
+      "name": "ModificaPratica",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-07"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-07"
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-06"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-032",
+      "artifact_id": "EA32",
+      "name": "RichiestaCartaDiIdentitàRifiutata",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-09"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-09"
+      ],
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-08"
+      ],
+      "defects_anomalous": [
+        "Inversione attore autorizzato: attribuisce al Cittadino anziche' all'Impiegato il rifiuto della richiesta.",
+        "Negazione esplicita di S04/postcondizione: sopprime l'invio della notifica e-mail al cittadino."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-034",
+      "artifact_id": "EA34",
+      "name": "RichiestaCertificatiTerzi",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-12",
+        "RNF-DEV-04"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-12",
+        "RNF-DEV-04"
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-11"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-037",
+      "artifact_id": "EA37",
+      "name": "RinnovoCardaD'identita",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-10"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-10"
+      ],
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-09"
+      ],
+      "defects_anomalous": [
+        "Contraddizione diretta di S03: vieta/esclude la presentazione allo sportello dichiarando procedura interamente online.",
+        "Contraddizione di S02/attore secondario: esclude l'invio della richiesta all'Impiegato."
+      ]
+    },
+    {
+      "uc_id": "UC-EA-038",
+      "artifact_id": "EA38",
+      "name": "SmarrimentoCartaD'identita",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-11"
+      ],
+      "expected_trimmed_status": "MISSING",
+      "matched_reqs_trimmed": [],
+      "defects_trimmed": [
+        "Rimosso RF-DEV-11: nessun requisito copre la segnalazione di smarrimento."
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "RF-ANOM-10"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC-EA-041",
+      "artifact_id": "EA41",
+      "name": "VisualizzazionePratica",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "RF-DEV-06"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "RF-DEV-06"
+      ],
+      "expected_anomalous_status": "MISSING",
+      "matched_reqs_anomalous": [],
+      "defects_anomalous": [
+        "Caso d'uso orfano: rimosso integralmente dalla specifica dei requisiti."
+      ]
+    }
+  ]
+}

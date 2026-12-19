@@ -19,16 +19,9 @@ dist/
 # JavaScript dependencies
 node_modules/
 
-# Generated benchmark reports
-prototype/bench/uc_req_*.json
-prototype/bench/uc_req_*.html
-
 # SpecCheck workspace artefacts (IR e report generati nei progetti)
 **/.speccheck/ir.json
 **/.speccheck/reports/
-
-# Ambiente virtuale creato dall'installer
-.venv/
 
 # Local OpenCode installation (source files live at the repository root)
 /.opencode/
@@ -42,5 +35,5 @@ prototype/bench/uc_req_*.html
 .DS_Store
 Thumbs.db
 
-# Original eANCI inputs are external and must not be committed
-prototype/dataset/eanci/raw/
+# Testo estratto dal corpus eANCI originale (esterno, non versionato)
+toy-projects/eanci/dataset/raw/

@@ -81,10 +81,10 @@ if [[ "${WITH_VENV}" == "true" ]]; then
   fi
   PYTHON="${REPO_ROOT}/.venv/bin/python"
   "${PYTHON}" -m pip install --quiet --upgrade pip
-  "${PYTHON}" -m pip install --quiet -r "${REPO_ROOT}/prototype/requirements.txt"
+  "${PYTHON}" -m pip install --quiet -r "${REPO_ROOT}/requirements.txt"
 elif ! "${PYTHON}" -c 'import jsonschema' >/dev/null 2>&1; then
   echo "Attenzione: il pacchetto 'jsonschema' non è installato per ${PYTHON}." >&2
-  echo "Rieseguire con --venv oppure: ${PYTHON} -m pip install -r prototype/requirements.txt" >&2
+  echo "Rieseguire con --venv oppure: ${PYTHON} -m pip install -r requirements.txt" >&2
 fi
 
 # 3. Copia dei componenti OpenCode
@@ -96,7 +96,7 @@ for dir in "${COMPONENTS[@]}"; do
 done
 
 # 4. Puntatore al sidecar (evita di dover esportare SPECCHECK_ROOT)
-VERSION="$(PYTHONPATH="${REPO_ROOT}/prototype" "${PYTHON}" -m speccheck.cli version 2>/dev/null || echo '{}')"
+VERSION="$(PYTHONPATH="${REPO_ROOT}" "${PYTHON}" -m sidecar.cli version 2>/dev/null || echo '{}')"
 cat > "${OPENCODE_ROOT}/speccheck.json" <<JSON
 {
   "root": "${REPO_ROOT}",
@@ -110,6 +110,6 @@ echo "Sidecar: ${VERSION}"
 
 # 5. Inizializzazione opzionale del progetto
 if [[ "${RUN_INIT}" == "true" && "${GLOBAL}" != "true" ]]; then
-  (cd "${TARGET}" && PYTHONPATH="${REPO_ROOT}/prototype" "${PYTHON}" -m speccheck.cli init) || true
+  (cd "${TARGET}" && PYTHONPATH="${REPO_ROOT}" "${PYTHON}" -m sidecar.cli init) || true
 fi
 echo "Avviare OpenCode nel progetto ed eseguire /speccheck-init oppure /speccheck-uc-req."

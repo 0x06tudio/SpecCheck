@@ -1,0 +1,6 @@
+# Sidecar (sidecar/)
+jsonschema==4.26.0
+# Convertitore del corpus eANCI (toy-projects/eanci/converter/)
+striprtf==0.0.35
+# Test automatici (tests/)
+pytest==9.2.0
