@@ -6,7 +6,6 @@ param(
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$PrototypeDir = Join-Path $RepoRoot "prototype"
 
 $VenvPython = Join-Path $RepoRoot ".venv\Scripts\python.exe"
 if (Test-Path $VenvPython) {
@@ -15,7 +14,7 @@ if (Test-Path $VenvPython) {
     $Python = "python"
 }
 
-$env:PYTHONPATH = $PrototypeDir
+$env:PYTHONPATH = $RepoRoot
 $env:PYTHONIOENCODING = "utf-8"
-& $Python -m speccheck.cli @CliArgs
+& $Python -m sidecar.cli @CliArgs
 exit $LASTEXITCODE

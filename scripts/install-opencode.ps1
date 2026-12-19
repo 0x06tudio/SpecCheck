@@ -50,11 +50,11 @@ if ($Venv) {
     if (-not (Test-Path $VenvPython)) { & $Python -m venv (Join-Path $RepoRoot ".venv") }
     $Python = $VenvPython
     & $Python -m pip install --quiet --upgrade pip
-    & $Python -m pip install --quiet -r (Join-Path $RepoRoot "prototype\requirements.txt")
+    & $Python -m pip install --quiet -r (Join-Path $RepoRoot "requirements.txt")
 } else {
     & $Python -c "import jsonschema" 2>$null
     if ($LASTEXITCODE -ne 0) {
-        Write-Warning "Il pacchetto 'jsonschema' non è installato: rieseguire con -Venv oppure installare prototype\requirements.txt"
+        Write-Warning "Il pacchetto 'jsonschema' non è installato: rieseguire con -Venv oppure installare requirements.txt"
     }
 }
 
@@ -69,8 +69,8 @@ foreach ($dir in $Components) {
 }
 
 # 4. Puntatore al sidecar (evita di dover impostare SPECCHECK_ROOT)
-$env:PYTHONPATH = Join-Path $RepoRoot "prototype"
-$Version = & $Python -m speccheck.cli version 2>$null
+$env:PYTHONPATH = $RepoRoot
+$Version = & $Python -m sidecar.cli version 2>$null
 if (-not $Version) { $Version = "{}" }
 $Pointer = [ordered]@{ root = $RepoRoot; python = $Python; sidecar = ($Version | ConvertFrom-Json) }
 $Pointer | ConvertTo-Json -Depth 5 | Set-Content (Join-Path $OpenCodeRoot "speccheck.json") -Encoding utf8
@@ -81,6 +81,6 @@ Write-Host "Sidecar: $Version"
 # 5. Inizializzazione opzionale del progetto
 if ($Init -and -not $Global) {
     Push-Location $Target
-    try { & $Python -m speccheck.cli init } finally { Pop-Location }
+    try { & $Python -m sidecar.cli init } finally { Pop-Location }
 }
 Write-Host "Avviare OpenCode nel progetto ed eseguire /speccheck-init oppure /speccheck-uc-req."

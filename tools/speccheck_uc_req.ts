@@ -9,7 +9,7 @@ import { promisify } from "node:util"
 const execFileAsync = promisify(execFile)
 
 function isSpecCheckRoot(candidate: string | undefined): candidate is string {
-  return !!candidate && existsSync(path.join(candidate, "prototype", "speccheck", "cli.py"))
+  return !!candidate && existsSync(path.join(candidate, "sidecar", "cli.py"))
 }
 
 function resolveSpecCheckRoot(projectDir: string): string {
@@ -46,14 +46,14 @@ export default tool({
   async execute(args, context) {
     const projectDir = (context as { directory?: string } | undefined)?.directory ?? process.cwd()
     const repoRoot = resolveSpecCheckRoot(projectDir)
-    const cliArgs = ["-m", "speccheck.cli", "verify-uc-req", "--format", args.format ?? "terminal", "--no-color"]
+    const cliArgs = ["-m", "sidecar.cli", "verify-uc-req", "--format", args.format ?? "terminal", "--no-color"]
     for (const key of ["input", "requirements", "docs", "out", "html"] as const) {
       if (args[key]) cliArgs.push(`--${key}`, args[key] as string)
     }
     try {
       const { stdout, stderr } = await execFileAsync(resolvePython(repoRoot), cliArgs, {
         cwd: projectDir,
-        env: { ...process.env, PYTHONPATH: path.join(repoRoot, "prototype"), PYTHONIOENCODING: "utf-8" },
+        env: { ...process.env, PYTHONPATH: repoRoot, PYTHONIOENCODING: "utf-8" },
         maxBuffer: 20 * 1024 * 1024,
       })
       return stderr ? `${stdout}\n[stderr]\n${stderr}` : stdout

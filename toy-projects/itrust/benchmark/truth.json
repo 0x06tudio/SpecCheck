@@ -1,0 +1,192 @@
+{
+  "benchmark_id": "itrust-subset-uc-req-v2",
+  "description": "Expected outcomes on the iTrust subset (8 UC, English, declared traces) for the three specification variants.",
+  "variants": {
+    "healthy": {
+      "use_cases": "healthy/docs/use_cases",
+      "requirements": "healthy/docs/requirements/requirements.md",
+      "expected_gold_plating": [],
+      "expected_dangling_traces": []
+    },
+    "trimmed": {
+      "use_cases": "trimmed/docs/use_cases",
+      "requirements": "trimmed/docs/requirements/requirements.md",
+      "removed_use_cases": [
+        "UC33"
+      ],
+      "removed_requirements": [
+        "NFR-03",
+        "FR-07"
+      ],
+      "expected_gold_plating": [],
+      "expected_dangling_traces": [
+        {
+          "req_id": "FR-08",
+          "reason": "Declares Source: UC33, which was removed from the use cases."
+        }
+      ]
+    },
+    "anomalous": {
+      "use_cases": "healthy/docs/use_cases",
+      "requirements": "benchmark/requirements_anomalies.md",
+      "expected_gold_plating": [
+        {
+          "req_id": "FR-90",
+          "reason": "Monthly statistics export is not derived from any use case."
+        }
+      ],
+      "expected_dangling_traces": [
+        {
+          "req_id": "FR-91",
+          "reason": "Declares Source: UC99, which does not exist."
+        }
+      ]
+    }
+  },
+  "use_cases": [
+    {
+      "uc_id": "UC1",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-01",
+        "NFR-01"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "FR-01",
+        "NFR-01"
+      ],
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_anomalous": [
+        "FR-01",
+        "NFR-01"
+      ],
+      "defects_anomalous": [
+        "Omessa la validazione del data format 6.4 (alternativa E1)."
+      ]
+    },
+    {
+      "uc_id": "UC2",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-02"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "FR-02"
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "FR-02"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC3",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-03",
+        "NFR-02"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "FR-03",
+        "NFR-02"
+      ],
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_anomalous": [
+        "FR-03"
+      ],
+      "defects_anomalous": [
+        "La specifica nega il blocco del login dopo tentativi falliti (E1, QR-01); rimosso NFR-02."
+      ]
+    },
+    {
+      "uc_id": "UC4",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-04"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "FR-04"
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "FR-04"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC10",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-05"
+      ],
+      "expected_trimmed_status": "COVERED",
+      "matched_reqs_trimmed": [
+        "FR-05"
+      ],
+      "expected_anomalous_status": "CONTRADICTION",
+      "matched_reqs_anomalous": [
+        "FR-05"
+      ],
+      "defects_anomalous": [
+        "Inversione di attore: il flusso è attribuito al paziente invece che all'HCP."
+      ]
+    },
+    {
+      "uc_id": "UC22",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-06",
+        "NFR-03"
+      ],
+      "expected_trimmed_status": "PARTIAL",
+      "matched_reqs_trimmed": [
+        "FR-06"
+      ],
+      "defects_trimmed": [
+        "Removed NFR-03: appointment date and comment constraints are no longer specified."
+      ],
+      "expected_anomalous_status": "MISSING",
+      "matched_reqs_anomalous": [],
+      "defects_anomalous": [
+        "Rimossi FR-06 e NFR-03: caso d'uso orfano."
+      ]
+    },
+    {
+      "uc_id": "UC28",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-07"
+      ],
+      "expected_trimmed_status": "MISSING",
+      "matched_reqs_trimmed": [],
+      "defects_trimmed": [
+        "Removed FR-07: no requirement covers the patients list."
+      ],
+      "expected_anomalous_status": "COVERED",
+      "matched_reqs_anomalous": [
+        "FR-07"
+      ],
+      "defects_anomalous": []
+    },
+    {
+      "uc_id": "UC33",
+      "expected_healthy_status": "COVERED",
+      "matched_reqs_healthy": [
+        "FR-08"
+      ],
+      "expected_trimmed_status": null,
+      "matched_reqs_trimmed": [],
+      "expected_anomalous_status": "PARTIAL",
+      "matched_reqs_anomalous": [
+        "FR-08"
+      ],
+      "defects_anomalous": [
+        "Omessa la conferma della selezione dell'HCP ricevente (S01, E1)."
+      ]
+    }
+  ]
+}
