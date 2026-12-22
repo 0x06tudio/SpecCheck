@@ -27,8 +27,7 @@ compatibility: opencode
 3. `speccheck_lint` per i controlli di completezza e coerenza; elenca prima gli
    errori bloccanti.
 4. Per dubbi o lacune (es. caso d'uso senza scenario testuale, direzione di una
-   relazione incerta) **fai domande mirate all'utente** e aggiorna i file solo
-   con le risposte confermate; poi ripeti i passi 1–3.
+   relazione incerta) **fai domande mirate all'utente** e proponi il testo della correzione, senza modificare i file dei casi d'uso; quando l'utente li ha corretti, ripeti i passi 1–3. Fa eccezione la trascrizione Mermaid di un'immagine, che è un file prodotto da SpecCheck e puoi correggere con le risposte confermate.
 
 ## Diagrammi in formato immagine (sperimentale)
 
