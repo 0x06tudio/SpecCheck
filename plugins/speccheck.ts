@@ -1,7 +1,7 @@
 // SpecCheck — plugin OpenCode (API V2: Plugin.define / ctx.tool.transform).
 //
 // Il plugin è volutamente sottile: registra i tool deterministici e delega tutto
-// il lavoro al sidecar Python (`python -m speccheck.cli`). I percorsi passati
+// il lavoro al sidecar Python (`python -m sidecar.cli`). I percorsi passati
 // dall'agente sono risolti rispetto alla cartella del progetto analizzato
 // (ctx.location.directory), dove vive anche `.speccheck/config.json`.
 import { Plugin } from "@opencode/plugin"
@@ -42,7 +42,7 @@ function optionalBoolean(args: ToolArgs, key: string): boolean {
 }
 
 function isSpecCheckRoot(candidate: string | undefined): candidate is string {
-  return !!candidate && existsSync(path.join(candidate, "prototype", "speccheck", "cli.py"))
+  return !!candidate && existsSync(path.join(candidate, "sidecar", "cli.py"))
 }
 
 /**
@@ -96,16 +96,15 @@ function resolvePython(repoRoot: string): string {
 
 async function runSidecar(projectDir: string, cliArgs: string[]): Promise<SidecarResult> {
   const repoRoot = resolveSpecCheckRoot(projectDir)
-  const prototypeDir = path.join(repoRoot, "prototype")
   const env = {
     ...process.env,
-    PYTHONPATH: [prototypeDir, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
+    PYTHONPATH: [repoRoot, process.env.PYTHONPATH].filter(Boolean).join(path.delimiter),
     PYTHONIOENCODING: "utf-8",
   }
   try {
     const { stdout, stderr } = await execFileAsync(
       resolvePython(repoRoot),
-      ["-m", "speccheck.cli", ...cliArgs],
+      ["-m", "sidecar.cli", ...cliArgs],
       { cwd: projectDir, env, maxBuffer: 20 * 1024 * 1024, timeout: 10 * 60 * 1000 },
     )
     return { code: 0, stdout, stderr }

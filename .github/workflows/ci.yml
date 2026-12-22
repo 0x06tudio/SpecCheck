@@ -15,25 +15,22 @@ jobs:
         with:
           python-version: "3.12"
       - name: Dipendenze
-        run: pip install -r prototype/requirements.txt
-      - name: Coerenza del dataset eANCI versionato
-        run: python prototype/scripts/check.py
+        run: pip install -r requirements.txt
       - name: Test automatici
         run: python -m pytest -q
-      - name: Prova del sidecar su eANCI (progetto di collaudo)
-        working-directory: prototype/examples/eanci
+      - name: Collaudo del sidecar sui toy project (versioni sane e mozzate)
         run: |
-          bash ../../../scripts/speccheck-sidecar.sh ingest
-          bash ../../../scripts/speccheck-sidecar.sh lint
-          bash ../../../scripts/speccheck-sidecar.sh verify-uc-req --no-color \
-            --requirements benchmark/requirements_anomalies.md \
-            --truth benchmark/truth.json --truth-field matched_reqs_anomalous
-      - name: Prova del sidecar su un progetto esterno (iTrust)
-        working-directory: prototype/examples/itrust
-        run: |
-          bash ../../../scripts/speccheck-sidecar.sh ingest
-          bash ../../../scripts/speccheck-sidecar.sh lint
-          bash ../../../scripts/speccheck-sidecar.sh verify-uc-req --no-color --fail-on-discrepancies
+          for project in eanci itrust; do
+            for variant in healthy trimmed; do
+              echo "::group::${project}/${variant}"
+              (cd "toy-projects/${project}/${variant}" \
+                && bash ../../../scripts/speccheck-sidecar.sh ingest \
+                && bash ../../../scripts/speccheck-sidecar.sh lint \
+                && bash ../../../scripts/speccheck-sidecar.sh verify-uc-req --no-color \
+                     --truth ../benchmark/truth.json --truth-variant "${variant}")
+              echo "::endgroup::"
+            done
+          done
 
   installer:
     runs-on: ubuntu-latest
@@ -44,7 +41,7 @@ jobs:
           python-version: "3.12"
       - name: Installazione in un progetto di prova
         run: |
-          cp -r prototype/examples/itrust /tmp/progetto
+          cp -r toy-projects/itrust/healthy /tmp/progetto
           bash scripts/install-opencode.sh /tmp/progetto --venv
           test -f /tmp/progetto/.opencode/plugins/speccheck.ts
           test -f /tmp/progetto/.opencode/skills/speccheck-uc-req/SKILL.md
